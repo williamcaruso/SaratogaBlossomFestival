@@ -396,6 +396,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Photographer", names: "E. R. Freeman" },
     ],
     photo: "chorus-1919",
+    photos: ["crowd-1919", "panorama-1919"],
     sources: [{ label: "Photograph captions, reproduced from a published history" }],
   },
   1920: {

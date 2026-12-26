@@ -291,15 +291,18 @@ function Entry({ f }: { f: Festival }) {
                         key={m.src}
                         plates={set}
                         start={k + 1}
-                        className="w-full"
+                        className={m.w / m.h > 2.5 ? "col-span-4 w-full" : "w-full"}
                       >
-                        <span className="block aspect-[4/3] overflow-hidden bg-paper-deep">
+                        <span
+                          style={m.w / m.h > 2.5 ? { aspectRatio: `${m.w} / ${m.h}` } : undefined}
+                          className={`block overflow-hidden bg-paper-deep ${m.w / m.h > 2.5 ? "" : "aspect-[4/3]"}`}
+                        >
                           <Image
                             src={m.src}
                             width={m.w}
                             height={m.h}
                             alt={m.alt}
-                            sizes="150px"
+                            sizes={m.w / m.h > 2.5 ? "(min-width: 768px) 576px, 90vw" : "150px"}
                             className="photo h-full w-full object-cover"
                           />
                         </span>

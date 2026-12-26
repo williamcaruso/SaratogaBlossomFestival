@@ -126,6 +126,18 @@ export const PHOTOS: Photo[] = [
     credit: "Photograph by E. R. Freeman · reproduced from a published history",
   },
   {
+    id: "panorama-1919",
+    src: `${P}/1919-panorama.jpg`,
+    w: 2600,
+    h: 557,
+    title: "The valley in bloom",
+    date: "1919",
+    alt: "A wide sepia panorama from a grassy hillside: rows of fruit trees white with blossom fill the valley floor around a few farm buildings, with a town among trees beyond and hills fading into haze.",
+    caption:
+      "A panorama of orchards in full bloom, signed in the negative “© 1919 E. R. Freeman.” Freeman also photographed that spring's festival. The exact viewpoint is not recorded.",
+    credit: "Photograph by E. R. Freeman, 1919",
+  },
+  {
     id: "phelan-1913",
     src: `${P}/phelan-montalvo-1913.jpg`,
     w: 2400,
