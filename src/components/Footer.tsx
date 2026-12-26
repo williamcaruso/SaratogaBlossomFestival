@@ -16,12 +16,12 @@ export function Footer() {
               <Blossom id="ft2" x={36} y={8} r={17} look={LOOKS.peach} delay={0.4} turn={30} />
             </svg>
             <h2 data-reveal className="display mt-8 max-w-2xl text-[clamp(2.2rem,5vw,4rem)]">
-              This museum is <em className="text-blossom">unfinished</em> — on purpose.
+              This museum is <em className="text-blossom">unfinished</em>, on purpose.
             </h2>
             <p data-reveal style={{ "--i": 1 } as CSSProperties} className="mt-6 max-w-xl text-[1.14rem] leading-relaxed text-paper/70">
               Many festival years are still thin in the record. If your family kept a
-              program, a ribbon, a snapshot or a story, we would love to add it — with
-              credit — so the next visitor finds a fuller picture than you did.
+              program, a ribbon, a snapshot or a story, we would love to add it, with
+              credit, so the next visitor finds a fuller picture than you did.
             </p>
             {SITE.contactEmail && (
               <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-8">
@@ -52,7 +52,7 @@ export function Footer() {
                   ) : (
                     <span className="text-paper">{c.label}</span>
                   )}
-                  {c.note && <span> — {c.note}</span>}
+                  {c.note && <span> · {c.note}</span>}
                 </li>
               ))}
             </ul>

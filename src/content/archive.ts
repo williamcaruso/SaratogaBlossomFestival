@@ -28,7 +28,7 @@ export const PHOTOS: Photo[] = [
     date: "April 8, early 1900s",
     alt: "Sepia view from a hillside over the village of Saratoga, with orchards in bloom in the foreground and the valley beyond.",
     caption:
-      "Inscribed in the negative: “Birds-eye view of Saratoga, Blossom Festival Day, April 8” — the year is no longer legible. The archive's catalogue dates it about 1900, but the first festival was in March; the third fell on April 8, 1902. The village sits in a sea of young orchards.",
+      "Inscribed in the negative: “Birds-eye view of Saratoga, Blossom Festival Day, April 8.” The year is no longer legible. The archive's catalogue dates it about 1900, but the first festival was in March; the third fell on April 8, 1902. The village sits in a sea of young orchards.",
     credit: "Photograph by Mrs. Hare · California Historical Society collection (CHS-45523)",
   },
   {
@@ -40,7 +40,7 @@ export const PHOTOS: Photo[] = [
     date: "Undated, 1910s",
     alt: "Ox-drawn covered wagons, riders and early automobiles parade down a dirt main street lined with interurban tracks.",
     caption:
-      "Covered wagons and an ox team head down Lumber Street — today's Big Basin Way — past early automobiles. The 1912 program lists an “Overland Emigrant Train” in its Pageant of Early California Life.",
+      "Covered wagons and an ox team head down Lumber Street (today's Big Basin Way) past early automobiles. The 1912 program lists an “Overland Emigrant Train” in its Pageant of Early California Life.",
     credit: "Courtesy of the Saratoga Historical Foundation",
   },
   {
@@ -247,7 +247,7 @@ export const PHOTOS: Photo[] = [
     title: "“Blossoms, Saratoga”",
     date: "Undated",
     alt: "A lone figure in dark clothing walks a pale path winding between blossoming orchards.",
-    caption: "A solitary walker on a path between orchards — a real-photo postcard sold to visitors.",
+    caption: "A solitary walker on a path between orchards, on a real-photo postcard sold to visitors.",
     credit: "Tucker Photo",
   },
   {

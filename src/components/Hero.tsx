@@ -72,7 +72,7 @@ export function Hero({ branch, petals }: { branch: ReactNode; petals: ReactNode 
             className="max-w-xl text-[1.2rem] leading-relaxed text-ink-soft"
           >
             Each spring, beginning in 1900, a foothill village invited the world to walk
-            among its orchards in bloom. This is the story of that festival — who made
+            among its orchards in bloom. This is the story of that festival: who made
             it, what it looked like, and what remains.
             <a href="/story" className="label mt-5 flex w-fit items-center gap-2.5 text-blossom-ink transition-colors duration-300 hover:text-ink">
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>

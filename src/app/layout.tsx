@@ -23,13 +23,13 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://saratogablossomfestival.com"),
   alternates: { canonical: "/" },
-  title: "The Saratoga Blossom Festival — A Virtual Museum",
+  title: "The Saratoga Blossom Festival: A Virtual Museum",
   description:
     "A free virtual museum of the Saratoga Blossom Festival: its founding in 1900, every festival year by year, the people who ran it, original programs, photographs and film, and the orchards that made the Valley of Heart's Delight.",
   openGraph: {
-    title: "The Saratoga Blossom Festival — A Virtual Museum",
+    title: "The Saratoga Blossom Festival: A Virtual Museum",
     description:
-      "Walk through four decades of blossom time in Saratoga, California — from the first festival in 1900 to the orchards that still bloom today.",
+      "Walk through four decades of blossom time in Saratoga, California, from the first festival in 1900 to the orchards that still bloom today.",
     images: ["/archive/photos/poster.jpg"],
     type: "website",
     url: "/",

@@ -60,7 +60,7 @@ export function Origins() {
               </Zoomable>
             </Parallax>
             <figcaption data-reveal style={{ "--i": 3 } as CSSProperties} className="mt-4 max-w-lg text-[0.94rem] leading-snug text-ink-faint">
-              {birdseye.caption} <span className="whitespace-nowrap">— {birdseye.credit}</span>
+              {birdseye.caption} <span className="whitespace-nowrap">· {birdseye.credit}</span>
             </figcaption>
           </Reveal>
         </div>

@@ -61,7 +61,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     title: "The thanksgiving jollification",
     body: [
       "A praise service at the Christian church opened the day, with an address by the Rev. Dr. George C. Adams. Then came “a good dinner, speeches, music, athletics, games and a glad merrymaking.” Coffee was free, two barrels of soda water were promised, and cyclists were invited to bring their wheels.",
-      "Wagons met the train at Los Gatos — “the Hume Ranche alone will be responsible for fifty passengers, and the Sorosis for twenty-five.”",
+      "Wagons met the train at Los Gatos: “the Hume Ranche alone will be responsible for fifty passengers, and the Sorosis for twenty-five.”",
     ],
     facts: [
       { label: "Fare from San Francisco", value: "$1.65 round trip" },

@@ -20,7 +20,7 @@ export function People() {
       >
         <p>
           A minister with a nickname, a senator with a villa, a hall-keeper, a
-          schoolteacher, a Welsh tenor — and, behind them, most of the village. The
+          schoolteacher, a Welsh tenor and, behind them, most of the village. The
           festival was never one person&rsquo;s work.
         </p>
       </GalleryHeading>
@@ -39,7 +39,7 @@ export function People() {
             <span>From the printed programs</span>
           </div>
           <h3 data-reveal style={{ "--i": 1 } as CSSProperties} className="display mt-8 max-w-3xl text-[clamp(1.9rem,3.6vw,2.8rem)]">
-            It took a village — and the programs list it, name by name.
+            It took a village, and the programs list it, name by name.
           </h3>
           <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-4 max-w-2xl text-ink-soft">
             Transcribed from the originals in the archive. Spellings follow the printed

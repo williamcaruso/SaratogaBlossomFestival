@@ -22,7 +22,7 @@ export function Archive() {
       >
         <p>
           Three original programs, a handful of photographs and one reel of film. Open
-          anything to look closely — the programs can be read page by page.
+          anything to look closely. The programs can be read page by page.
         </p>
       </GalleryHeading>
 

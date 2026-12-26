@@ -19,7 +19,7 @@ export function Orchard() {
         }
       >
         <p>
-          The festival had no fixed date. It was held when the orchards said so — and
+          The festival had no fixed date. It was held when the orchards said so, and
           they spoke in sequence, one species after another, from the first almond in
           February to the last pear in April. Click any sprig to watch it open.
         </p>

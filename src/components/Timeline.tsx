@@ -40,7 +40,7 @@ export function Timeline() {
         <p>
           One entry for every spring. Where the record is rich, we tell the
           story; where it is thin, we say so. Years marked{" "}
-          <em>records wanted</em> are open invitations — if you hold a program,
+          <em>records wanted</em> are open invitations: if you hold a program,
           a clipping or a family photograph, it belongs here.
         </p>
       </GalleryHeading>
@@ -278,7 +278,7 @@ function Entry({ f }: { f: Festival }) {
                   style={{ "--i": 6 } as CSSProperties}
                   className="mt-2 text-[0.92rem] leading-snug text-ink-faint"
                 >
-                  {ph.caption} <span>— {ph.credit}</span>
+                  {ph.caption} <span>· {ph.credit}</span>
                 </figcaption>
                 {more.length > 0 && (
                   <div

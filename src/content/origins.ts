@@ -37,14 +37,14 @@ export const STATS: {
 }[] = [
   { value: 1900, format: false, label: "The first festival: Tuesday, March 20" },
   { value: 41, from: 0, label: "Springs from the first festival to the last, in 1941" },
-  { value: 8000, from: 0, suffix: "+", label: "Interurban fares into Saratoga on festival day, 1908 — a record" },
+  { value: 8000, from: 0, suffix: "+", label: "Interurban fares into Saratoga on festival day, 1908, a record" },
   { value: 20000, from: 0, label: "Visitors in the busiest year, by the Historical Foundation's account" },
 ];
 
 /** The running order of the third festival, from its printed program. */
 export const DAY_1902 = {
   intro:
-    "The third festival fell on a Tuesday. Guests came down from San Francisco and Oakland by train to Los Gatos, the nearest station until the electric cars reached Saratoga in 1904. There the village's own teams and wagons were waiting to carry them the last miles through the orchards — and then it fed everyone who came.",
+    "The third festival fell on a Tuesday. Guests came down from San Francisco and Oakland by train to Los Gatos, the nearest station until the electric cars reached Saratoga in 1904. There the village's own teams and wagons were waiting to carry them the last miles through the orchards, and then it fed everyone who came.",
   steps: [
     {
       time: "9 a.m.",
@@ -60,7 +60,7 @@ export const DAY_1902 = {
       time: "Noon",
       what: "Dinner at Kane's Hall, fifty cents",
       detail:
-        "Lemonade and pure water at the W.C.T.U. room on Main Street; coffee and tea, five cents a cup, at Mrs. Grover's. Congress water — from the mineral springs — free: “Ask for it.”",
+        "Lemonade and pure water at the W.C.T.U. room on Main Street; coffee and tea, five cents a cup, at Mrs. Grover's. Congress water, from the mineral springs, free: “Ask for it.”",
     },
     {
       time: "1 p.m.",

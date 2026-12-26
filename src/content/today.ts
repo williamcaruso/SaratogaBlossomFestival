@@ -7,7 +7,7 @@ import type { Source } from "./types";
  */
 export const TODAY = {
   title: "The orchard is still here",
-  lede: "The valley's orchards are almost all gone. But in the middle of Saratoga, beside the library, some nine hundred fruit trees still bloom every spring — and the festival has already come back once.",
+  lede: "The valley's orchards are almost all gone. But in the middle of Saratoga, beside the library, some nine hundred fruit trees still bloom every spring, and the festival has already come back once.",
   story: [
     "After the war, the Valley of Heart's Delight became Silicon Valley, and the blossoms the festival was named for disappeared under houses. Saratoga kept one piece. Between 1972 and 1977 the city bought the land at Saratoga and Fruitvale avenues, and in 2000 resolved that it be maintained as an orchard in perpetuity: the Heritage Orchard, about 13.9 acres of apricots, French prunes and cherries.",
     "In 2013 the Blossom Festival returned there, produced by the Saratoga Historical Foundation and sponsored by the city: a free day among the trees with antique cars, music, costumed figures from the town's past, and prune tasting.",
