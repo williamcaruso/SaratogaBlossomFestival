@@ -181,7 +181,7 @@ export const PHOTOS: Photo[] = [
     date: "March 17, 1934",
     alt: "A young woman in a crown and a long white gown stands framed by blossoming trees, holding a spray of flowers; in the foreground a man in a suit holds a branch out of the way.",
     caption: "The Examiner's slip for this negative names “Shirley Johnstone.” A man at the edge of the frame holds a branch aside for the photographer.",
-    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · Examiner negative file 92260.05",
+    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · San Francisco Examiner photograph archive, The Bancroft Library, UC Berkeley (BANC PIC 2006.029, 092260_05)",
   },
   {
     id: "crowning-1934",
@@ -192,7 +192,7 @@ export const PHOTOS: Photo[] = [
     date: "March 17, 1934",
     alt: "An older man in a suit places a crown on the head of a young woman seated on the grass among blossoming trees; two women in long dresses stand on either side.",
     caption: "A crown is set on the seated woman's head. The slip lists “Virginia Kent, Shirley Johnstone, Sibyl Lords and Burt Lyon.”",
-    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · Examiner negative file 92260.05",
+    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · San Francisco Examiner photograph archive, The Bancroft Library, UC Berkeley (BANC PIC 2006.029, 092260_05)",
   },
   {
     id: "orchard-trees-1934",
@@ -203,7 +203,7 @@ export const PHOTOS: Photo[] = [
     date: "March 17, 1934",
     alt: "Looking under the dark limb of an old fruit tree at rows of smaller trees white with blossom.",
     caption: "One of two views of the orchards the Examiner's photographer made the same day.",
-    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · Examiner negative file 92260.05",
+    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · San Francisco Examiner photograph archive, The Bancroft Library, UC Berkeley (BANC PIC 2006.029, 092260_05)",
   },
   {
     id: "orchard-valley-1934",
@@ -214,7 +214,7 @@ export const PHOTOS: Photo[] = [
     date: "March 17, 1934",
     alt: "Rows of blossoming fruit trees run down a gentle slope to a wide valley floor, framed by branches in bloom; a car is parked among the trees.",
     caption: "The valley floor, still orchard as far as the camera could see.",
-    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · Examiner negative file 92260.05",
+    credit: "Photograph by H. Ellwood, San Francisco Examiner, March 17, 1934 · San Francisco Examiner photograph archive, The Bancroft Library, UC Berkeley (BANC PIC 2006.029, 092260_05)",
   },
   {
     id: "slip-1934",
@@ -225,7 +225,7 @@ export const PHOTOS: Photo[] = [
     date: "March 17, 1934",
     alt: "A printed newspaper assignment slip, number 833, typed: Blossom Week festival at Saratoga, Shirley Johnstone; Virginia Kent, Shirley Johnstone, Sibyl Lords and Burt Lyon. Handwritten: Saturday, March 17, 1934, Santa Clara Blossom festival, ordered by City Desk, out 10:15, in 4:30, signed H. Ellwood.",
     caption: "The assignment slip filed with the negatives: ordered by the City Desk, out at 10:15, back at 4:30, five plates shot and one published.",
-    credit: "San Francisco Examiner, negative file 92260.05",
+    credit: "San Francisco Examiner photograph archive, The Bancroft Library, UC Berkeley (BANC PIC 2006.029, 092260_05)",
   },
   {
     id: "postcard",

@@ -83,10 +83,20 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1901: {
     status: "held",
     ordinal: "Second",
-    date: "March",
-    title: "The festival returns",
-    body: ["A printed program for the second festival survives in a California archive. We have not yet read it; the exact day is unconfirmed."],
-    sources: [{ label: "Calisphere: 1901 program", url: "https://calisphere.org/item/ark:/13030/kt6n39q9xc/" }],
+    date: "Friday, March 15",
+    title: "“Another Blossom Festival”",
+    body: [
+      "The Improvement Association “voted unanimously to invite our friends about the Bay to another Blossom Festival. The memory of our first experiment last year is very pleasant.” Williams was plain about the purpose: “The leading motive in this Blossom Festival is religious.”",
+      "The day was sunny. “Our county papers claimed an attendance of thousands,” more than 150 came down from the cities, athletes from Stanford and Santa Clara competed, and the books balanced.",
+    ],
+    people: [
+      { role: "President", names: "“Our President Pendleton,” of the Improvement Association" },
+    ],
+    sources: [
+      { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9" },
+      { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12" },
+      { label: "Calisphere: 1901 program", url: "https://calisphere.org/item/ark:/13030/kt6n39q9xc/" },
+    ],
   },
   1902: {
     status: "held",
@@ -110,21 +120,61 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     program: "1902",
     sources: [PROGRAM],
   },
+  1903: {
+    status: "held",
+    ordinal: "Fourth",
+    date: "Saturday, April 4",
+    title: "“The weather is perfect”",
+    body: [
+      "“Saratoga Blossom Fête … Thousands of people … weather is perfect,” the Oakland Tribune reported the same afternoon. The forenoon went to athletic sports, the afternoon to a banquet and speechmaking.",
+    ],
+    facts: [
+      { label: "Fare", value: "$2.00 round trip on the 8:15 narrow-gauge train" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Apr. 4, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-04" },
+      { label: "Oakland Tribune, Apr. 1, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-01" },
+    ],
+  },
   1904: {
     status: "held",
     ordinal: "Fifth",
-    date: "Spring",
+    date: "Tuesday, April 5",
     title: "The first festival by electric car",
     body: [
-      "The first car of the San Jose–Los Gatos Interurban Railway reached Saratoga in March 1904, just in time. The church weekly The Pacific noted the fifth festival was “voted but not yet programmed”; a Campbell paper reported that most of that town went.",
+      "The first car of the San Jose–Los Gatos Interurban Railway reached Saratoga in March 1904, just in time. “Five or six thousand people were present. Splendid day,” reported the Campbell paper, adding that “Campbell was about depopulated Tuesday.”",
+      "E. K. Johnston of the San Jose Mercury presided over the speaking, a quartet from the Antioch Baptist church sang, and three saloon-keepers were arrested.",
     ],
-    sources: [ia("The Pacific, Mar. 3, 1904", "pacific-san-francisco_1904-03-03_54_9", "pacific-1904-03-03"), ia("Campbell Visitor, Apr. 6, 1904", "cacblm_000027"), SHF],
+    facts: [
+      { label: "Attendance", value: "Four to six thousand, by three papers" },
+    ],
+    people: [
+      { role: "Presiding", names: "E. K. Johnston, San Jose Mercury" },
+    ],
+    sources: [
+      ia("The Pacific, Mar. 3, 1904", "pacific-san-francisco_1904-03-03_54_9", "pacific-1904-03-03"),
+      { label: "The Pacific, Apr. 14, 1904", url: "https://archive.org/details/pacific-san-francisco_1904-04-14_54_15" },
+      ia("Campbell Visitor, Apr. 6, 1904", "cacblm_000027"),
+      { label: "Oakland Tribune, Apr. 5, 1904", url: "https://archive.org/details/oakland-tribune-1904-04-05" },
+      SHF,
+    ],
   },
   1905: {
     status: "held",
+    ordinal: "Sixth",
+    date: "Saturday, March 18",
     title: "Cloud and shower",
-    body: ["No program or report found yet. Williams later wrote that this festival and the next were tried “by cloud and shower.”"],
-    sources: [ia("The Pacific, Mar. 14, 1907", "pacific-san-francisco_1907-03-14_57_11", "pacific-1907-03-14")],
+    body: [
+      "“More than a thousand enjoyed the day. Rain drove us into the school house.” Three hundred of them signed a petition to Governor Pardee before they went home.",
+    ],
+    people: [
+      { role: "President", names: "David C. Bell" },
+      { role: "Arrangements", names: "B. Grant Taylor" },
+    ],
+    sources: [
+      { label: "The Pacific, Mar. 23, 1905", url: "https://archive.org/details/pacific-san-francisco_1905-03-23_55_12" },
+      { label: "Oakland Tribune, Mar. 17, 1905", url: "https://archive.org/details/oakland-tribune-1905-03-17" },
+    ],
   },
   1906: {
     status: "held",
@@ -164,17 +214,51 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1909: {
     status: "held",
-    date: "March 27",
-    title: "Blossom day",
-    body: ["A farm paper announced that the “annual blossom day festival will be held at Saratoga March 27.” No report of the day found yet."],
-    sources: [ia("Pacific Rural Press, 1909", "pacruralpres7778unse")],
+    ordinal: "Tenth",
+    date: "Saturday, March 27",
+    title: "Ten happy years",
+    body: [
+      "The day itself is known only from a Southern Pacific notice offering round-trip tickets “account Blossom Festival.” That autumn the Overland Monthly looked back: “Ten happy years the people of the village have united to celebrate the perfection of the bloom by a ‘Blossom Day.’ … Thousands — as many as ten thousands — crowd the village street.”",
+    ],
+    sources: [
+      { label: "Oakland Tribune, Mar. 20, 1909", url: "https://archive.org/details/oakland-tribune-1909-03-20" },
+      { label: "Overland Monthly, Sept. 1909", url: "https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1909-09_54_3" },
+      ia("Pacific Rural Press, 1909", "pacruralpres7778unse"),
+    ],
+  },
+  1910: {
+    status: "held",
+    ordinal: "Eleventh Annual",
+    date: "Saturday, March 26",
+    title: "A windy day",
+    body: [
+      "“A windy day marred the entertainment.” The morning went to literary and religious exercises, the afternoon to races and drives through the orchards. The ladies of the Catholic church joined in serving the lunches, and Williams reckoned that the guests of past years had ranged “from two hundred to ten thousand.”",
+    ],
+    facts: [
+      { label: "Fare from the bay cities", value: "$2.50 round trip" },
+    ],
+    people: [
+      { role: "Arranged by", names: "Rev. E. Sidney Williams and B. Grant Taylor" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Mar. 27, 1910", url: "https://archive.org/details/oakland-tribune-1910-03-27" },
+      { label: "The Pacific, Mar. 24, 1910", url: "https://archive.org/details/pacific-san-francisco_1910-03-24_60_12" },
+    ],
   },
   1911: {
     status: "held",
+    ordinal: "Twelfth Annual",
     date: "Saturday, April 8",
     title: "A late bloom",
-    body: ["First announced for April 1, then advertised with $2.50 excursion tickets for April 8. We do not yet know why it moved."],
-    sources: [ia("Campbell Interurban Press, Mar. 24, 1911", "cacblm_000273"), ia("Oakland Tribune, Apr. 5, 1911", "oakland-tribune-1911-04-05", "tribune-1911-04-05")],
+    body: [
+      "First set for April 1, then put back a week to wait for the trees. A $2.50 ticket now took in the whole interurban loop and Congress Springs. “Ho for the Blossom Festival tomorrow!” cried the Campbell paper the day before.",
+    ],
+    sources: [
+      ia("Campbell Interurban Press, Mar. 24, 1911", "cacblm_000273"),
+      { label: "Campbell Interurban Press, Apr. 7, 1911", url: "https://archive.org/details/cacblm_000275" },
+      { label: "The Pacific, Mar. 29, 1911", url: "https://archive.org/details/pacific-san-francisco_1911-03-29_61_13" },
+      ia("Oakland Tribune, Apr. 5, 1911", "oakland-tribune-1911-04-05", "tribune-1911-04-05"),
+    ],
   },
   1912: {
     status: "held",
@@ -232,16 +316,37 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     sources: [NRHP, ia("Oakland Tribune, Mar. 22, 1914", "oakland-tribune-1914-03-22", "tribune-1914-03-22")],
   },
   1915: {
-    status: "undocumented",
-    title: "No date found. The Foothill Club's new clubhouse rose on the old Village Green this year, and the festival moved to the Glen.",
-    sources: [NRHP],
+    status: "held",
+    date: "Late March; rained off, held later",
+    title: "The Vice President and the rain",
+    body: [
+      "Set for Thursday, March 25, the festival was moved to Saturday the 27th so that Vice President Thomas R. Marshall could attend. Then it rained. Marshall “had planned to visit the Saratoga Blossom Festival which was, however, postponed on account of the rain.”",
+      "We have not found the day it was finally held, but a year later a newspaper recalled that “last year 25,000 people attended.” This was also the year the Foothill Club's clubhouse rose on the old Village Green.",
+    ],
+    sources: [
+      { label: "Oakland Tribune, Mar. 23, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-23" },
+      { label: "Oakland Tribune, Mar. 28, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-28" },
+      { label: "Township Register, Mar. 4, 1916", url: "https://archive.org/details/cafrwtm_000222" },
+      NRHP,
+    ],
   },
   1916: {
     status: "held",
+    ordinal: "Seventeenth",
     date: "Saturday, March 18",
-    title: "In the Glen",
-    body: ["Reported in the Campbell paper. No program found yet."],
-    sources: [ia("Campbell Interurban Press, 1916", "cacblm_000464")],
+    title: "A telegram from Chicago",
+    body: [
+      "The Saratoga Improvement Club arranged the program. A chorus of a hundred voices sang under Dean Warren Allen, and the College of the Pacific chorus performed at two o'clock “in the natural amphitheater.” There was a clay-pigeon shoot, basketball and quoits.",
+      "Williams, away in Chicago, wired: “God bless the 17th Annual Blossom Festival.”",
+    ],
+    people: [
+      { role: "Chorus director", names: "Dean Warren Allen" },
+    ],
+    sources: [
+      { label: "Campbell Interurban Press, Mar. 3, 1916", url: "https://archive.org/details/cacblm_000463" },
+      { label: "The Pacific, Mar. 23, 1916", url: "https://archive.org/details/pacific-san-francisco_1916-03-23_66_12" },
+      { label: "Oakland Tribune, Mar. 18, 1916", url: "https://archive.org/details/oakland-tribune-1916-03-18" },
+    ],
   },
   1917: {
     status: "held",
@@ -264,10 +369,20 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1918: {
     status: "held",
-    date: "March",
-    title: "A wartime program",
-    body: ["A printed program dated March 1918 survives, so a festival was at least planned in the last spring of the war. Its founder died that November, by the one record we have."],
-    sources: [{ label: "Calisphere: 1918 program", url: "https://calisphere.org/item/41cdeae6d3f810894d88d3c85c57296b/" }],
+    date: "Sunday, April 7",
+    title: "A wartime Sunday",
+    body: [
+      "With the country at war the festival became a single Sunday. A service flag was dedicated at 10:30, a sermon followed, and at 2:30 a patriotic meeting heard a blinded veteran of Gallipoli, with a military band from Camp Fremont.",
+      "That evening the village gathered at the clubhouse to meet Dr. E. S. Williams, “Father of Blossom Day.” It was his last festival. He died on November 11, the day of the Armistice.",
+    ],
+    facts: [
+      { label: "Organized by", value: "Saratoga Improvement Club" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Apr. 6, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-06" },
+      { label: "Oakland Tribune, Apr. 7, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-07" },
+      { label: "Calisphere: 1918 program", url: "https://calisphere.org/item/41cdeae6d3f810894d88d3c85c57296b/" },
+    ],
   },
   1919: {
     status: "held",
@@ -284,60 +399,173 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     sources: [{ label: "Photograph captions, reproduced from a published history" }],
   },
   1920: {
-    status: "undocumented",
-    title: "The Oakland Museum holds negatives filed as “Saratoga blossom festival, 1920.”",
-    sources: [{ label: "Oakland Museum of California", url: "https://portal.museumca.org/catalog/4b53f307-a40d-4144-b3c9-3192e3bc6a0e" }],
+    status: "held",
+    date: "March 27–28",
+    title: "Ten thousand guests",
+    body: [
+      "“The twenty-first spring since the late Rev. Edwin Sidney Williams called the people” together brought “10,000 guests.” A community chorus drawn from eleven towns sang under Alexander Stewart of Oakland, and the line of automobiles was said to be three miles long.",
+    ],
+    people: [
+      { role: "Chorus director", names: "Alexander Stewart" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Mar. 28, 1920", url: "https://archive.org/details/oakland-tribune-1920-03-28" },
+      { label: "Musical America, Apr. 24, 1920", url: "https://archive.org/details/sim_musical-america_1920-04-24_31_26" },
+      { label: "Oakland Museum of California", url: "https://portal.museumca.org/catalog/4b53f307-a40d-4144-b3c9-3192e3bc6a0e" },
+    ],
   },
-  1921: { status: "undocumented", title: "Mentioned in the Campbell paper in February; no date found." },
+  1921: {
+    status: "held",
+    ordinal: "“21st Annual”",
+    date: "March 19–20",
+    title: "“Floral trees charm 50,000”",
+    body: [
+      "So ran the headline, counting the whole valley. About 15,000 filled the natural amphitheater on Palm Sunday weekend to hear a chorus of 250 voices and an address by Dr. Tully C. Knoles, president of the College of the Pacific. The Campbell Grange ran a prune booth for “Prune Week.”",
+    ],
+    people: [
+      { role: "Speaker", names: "Dr. Tully C. Knoles" },
+      { role: "Chorus", names: "Dr. Charles M. Richards, Dean Howard M. Hanson, Prof. F. F. Jeffers" },
+    ],
+    sources: [
+      { label: "Richmond Terminal, Mar. 25, 1921", url: "https://archive.org/details/cric_007564" },
+      { label: "Oakland Tribune, Mar. 20, 1921", url: "https://archive.org/details/oakland-tribune-1921-03-20" },
+    ],
+  },
   1922: {
     status: "held",
-    date: "Weekend of April 1–2",
-    title: "“The big news”",
-    body: ["Town historian Willys Peck, reading the paper of March 31, 1922: “The big news was the Saratoga Blossom Festival scheduled that weekend.”"],
-    sources: [ia("Willys Peck, Saratoga Stereopticon", "saratogastereopt0000peck")],
+    ordinal: "Twenty-second Annual",
+    date: "April 1–2",
+    title: "Radio through a sixteen-foot horn",
+    body: [
+      "On Saturday the College of the Pacific chorus and orchestra performed; on Sunday the Peninsular Choral Society of San Mateo, seventy voices under Captain Festyn Davies. The Tribune counted 15,000 at the outdoor amphitheater that day; Musical America said 5,000.",
+      "Between numbers the crowd heard radio concerts played through a sixteen-foot horn. The blossoms were not yet at their height, and a traffic squad got everyone home without an accident.",
+    ],
+    people: [
+      { role: "Program", names: "Sheldon P. Patterson, for the Saratoga Improvement Club" },
+      { role: "Chorus director", names: "Captain Festyn Davies" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Apr. 3, 1922", url: "https://archive.org/details/oakland-tribune-1922-04-03" },
+      { label: "Musical America, Apr. 15, 1922", url: "https://archive.org/details/sim_musical-america_1922-04-15_35_25" },
+      ia("Willys Peck, Saratoga Stereopticon", "saratogastereopt0000peck"),
+    ],
   },
   1923: {
     status: "held",
-    date: "Late March",
-    title: "Host to thousands",
-    body: ["“Saratoga played host to thousands,” the Campbell paper reported."],
-    sources: [ia("Campbell Interurban Press, 1923", "cacblm_000701")],
+    ordinal: "Billed as the “twenty-fourth annual”",
+    date: "March 24–25",
+    title: "A Perfect Day",
+    body: [
+      "The songwriter Carrie Jacobs-Bond was guest of honor, and sat at the piano to accompany her own “A Perfect Day.” Alexander Stewart directed the music, with the College of the Pacific chorus and orchestra, the San Jose High School Orchestra and an American Legion quartet. Saratoga, said the Campbell paper, was “host to thousands.”",
+    ],
+    people: [
+      { role: "Guest of honor", names: "Carrie Jacobs-Bond" },
+      { role: "Music", names: "Alexander Stewart" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Mar. 24, 1923", url: "https://archive.org/details/oakland-tribune-1923-03-24" },
+      { label: "The Billboard, May 19, 1923", url: "https://archive.org/details/sim_billboard_1923-05-19_35_20" },
+      ia("Campbell Interurban Press, Mar. 30, 1923", "cacblm_000701"),
+    ],
   },
   1924: {
     status: "held",
+    ordinal: "Silver Jubilee",
     date: "March 22–23",
     title: "The crowning of twenty-five years",
-    body: ["A two-day jubilee, billed as “the crowning of 25 years.” A valley-wide blossom celebration was proposed to lead into it."],
-    sources: [ia("Campbell Interurban Press, 1924", "cacblm_000750")],
+    body: [
+      "The jubilee opened on Thursday, March 20, with a valley-wide celebration at the San Jose State Teachers College, where a queen was crowned before 2,500 students. Sunday began with a sunrise service at Three Oaks, Williams's old home.",
+      "The San Jose Chamber of Commerce had offered money if the celebration were moved from “Festival Glen, in the village of Saratoga,” to a golf course two miles south. We have not yet learned which ground was used.",
+    ],
+    people: [
+      { role: "President, Improvement Association", names: "Dr. Robert L. Hogg" },
+      { role: "Program chairman", names: "Col. R. N. Hayden" },
+    ],
+    sources: [
+      { label: "Oakland Tribune, Feb. 17, 1924", url: "https://archive.org/details/oakland-tribune-1924-02-17" },
+      { label: "Oakland Tribune, Mar. 22, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-22" },
+      ia("Campbell Interurban Press, Mar. 7, 1924", "cacblm_000750"),
+      { label: "Musical America, Apr. 19, 1924", url: "https://archive.org/details/sim_musical-america_1924-04-19_39_26" },
+    ],
   },
   1925: {
     status: "held",
+    ordinal: "Twenty-sixth Annual",
     date: "March 21–22",
-    title: "Two days again",
-    body: ["Announced in the Campbell paper. No program found yet."],
+    title: "The Promise of Spring",
+    body: [
+      "The festival commissioned its own music. Earl Towner's cantata “The Promise of Spring” was sung with a forty-piece orchestra before an audience put at 10,000, on a ground the papers now called “Blossom Park.”",
+    ],
+    people: [
+      { role: "Composer and conductor", names: "Earl Towner" },
+    ],
     photo: "orchards-1925",
-    sources: [ia("Campbell Interurban Press, 1925", "cacblm_000804")],
+    sources: [
+      { label: "Musical America, Apr. 4, 1925", url: "https://archive.org/details/sim_musical-america_1925-04-04_41_24" },
+      ia("Campbell Interurban Press, Mar. 20, 1925", "cacblm_000804"),
+      { label: "Sierra Educational News, Oct. 1934", url: "https://archive.org/details/sim_cta-journal_1934-10_30_8" },
+    ],
   },
   1926: {
     status: "held",
-    date: "March",
+    date: "March 27–28",
     title: "A symphony in the orchard",
     body: [
-      "“Probably the high point,” in the Historical Foundation's words: the San Francisco Symphony Orchestra, directed by Alfred Hertz, played a concert in the natural amphitheater on Saratoga Avenue.",
+      "“Probably the high point,” in the Historical Foundation's words. On Saturday, March 27, the San Francisco Symphony Orchestra under Alfred Hertz played Nicolai, Wagner and Massenet in the open air, and the Festival Chorus sang under Earl Towner.",
+      "The orchestra's own program book records a premiere: “The Cantata ‘Out of the West’ was written by Earl Towner for the 1926 Blossom Festival. This is the first performance anywhere of this work.” Sunday began with a sunrise service at Three Oaks. The blossoms had peaked a week early.",
     ],
-    people: [{ role: "Conductor", names: "Alfred Hertz, San Francisco Symphony Orchestra" }],
-    sources: [SHF],
+    people: [
+      { role: "Conductor", names: "Alfred Hertz, San Francisco Symphony Orchestra" },
+      { role: "Festival Chorus and composer", names: "Earl Towner" },
+      { role: "Tenor", names: "Allan Wilson" },
+    ],
+    sources: [
+      { label: "San Francisco Symphony program book, 1925–26", url: "https://archive.org/details/sfs-1925-1926-v-015" },
+      { label: "Menlo Park Recorder, Mar. 26, 1926", url: "https://archive.org/details/cmen_000075" },
+      { label: "Musical America, Apr. 10, 1926", url: "https://archive.org/details/sim_musical-america_1926-04-10_43_25" },
+      SHF,
+    ],
   },
   1927: {
     status: "held",
-    ordinal: "28th Annual",
-    date: "Saturday, March 26",
-    title: "A chorus from all around the bay",
-    body: ["“San Francisco and all the bay communities will be represented in the chorus of the fiesta, which will be featured with music,” The Billboard reported. LeRoy V. Brandt, the San Jose organist, was musical director."],
-    people: [{ role: "Musical director", names: "LeRoy V. Brandt" }],
-    sources: [{ label: "The Billboard, Feb. 26, 1927, p. 86", url: "https://archive.org/details/sim_billboard_1927-02-26_39_9", scan: "billboard-1927-02-26" }],
+    date: "Early April, after two postponements",
+    title: "Indoors, for the first time",
+    body: [
+      "Planned for March 26 with a chorus of 475 voices from around the bay, the festival was first put back a week “due to the slowness of nature in maturing of her blossoms.” Then it rained.",
+      "“Owing to rains, the twenty-ninth Santa Clara Valley Blossom Festival program was given indoors, after two postponements. This was the first time such a contingency has arisen.” The Saratoga School auditorium held several hundred, and the two ballets were dropped because the stage was too small.",
+    ],
+    people: [
+      { role: "Program director", names: "LeRoy V. Brant" },
+      { role: "Orchestra", names: "George T. Mathews" },
+      { role: "Dances", names: "Mrs. George Fontaine" },
+    ],
+    sources: [
+      { label: "The Billboard, Feb. 26, 1927, p. 86", url: "https://archive.org/details/sim_billboard_1927-02-26_39_9", scan: "billboard-1927-02-26" },
+      { label: "Campbell Interurban Press, Apr. 1, 1927", url: "https://archive.org/details/cacblm_000894" },
+      { label: "Musical America, Apr. 23, 1927", url: "https://archive.org/details/sim_musical-america_1927-04-23_46_1" },
+      { label: "Menlo Park Recorder, Mar. 25, 1927", url: "https://archive.org/details/cmen_000127" },
+    ],
   },
-  1928: { status: "undocumented", title: "A county budget line reads “Saratoga Blossom Festival, $1000.”", sources: [ia("Campbell Interurban Press, 1928", "cacblm_000939")] },
+  1928: {
+    status: "held",
+    date: "Saturday, March 24",
+    title: "A new ground near Fruitvale Avenue",
+    body: [
+      "The festival moved to a new site “approximately one mile southeast of Saratoga toward Los Gatos … near Fruitvale avenue, just north of the Odd Fellows Home,” with the platform on one knoll and the audience on the one opposite. A fifty-piece band played, the Scouts paraded, and the county put up $1,000.",
+    ],
+    facts: [
+      { label: "Organized by", value: "Saratoga Civic Center Council" },
+    ],
+    people: [
+      { role: "Band", names: "George T. Matthews" },
+      { role: "Treasurer", names: "F. J. Wessels" },
+    ],
+    sources: [
+      { label: "Campbell Interurban Press, Mar. 9, 1928", url: "https://archive.org/details/cacblm_000943" },
+      { label: "Campbell Interurban Press, Mar. 23, 1928", url: "https://archive.org/details/cacblm_000945" },
+      ia("Campbell Interurban Press, Feb. 10, 1928", "cacblm_000939"),
+    ],
+  },
   1929: {
     status: "held",
     ordinal: "30th Annual",
@@ -366,12 +594,45 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     film: true,
     sources: [{ label: "Pioneers Film Archive, California Pioneers of Santa Clara County", url: "https://www.californiapioneers.com/" }],
   },
+  1932: {
+    status: "held",
+    date: "Saturday, March 26",
+    title: "On a knoll above the valley",
+    body: [
+      "Held “with exercises on a knoll near Saratoga, commanding a view of the entire Santa Clara Valley.” The Saratoga Men's Club now ran the day, a small admission was charged for the first time we know of, and the pupils of Vivian Arnet Johnston danced a ballet, “The Enchanted Hill.”",
+    ],
+    facts: [
+      { label: "Organized by", value: "Saratoga Men's Club" },
+    ],
+    people: [
+      { role: "Director and chairman", names: "Frederick J. Wessels" },
+    ],
+    sources: [
+      { label: "The Canning Trade, Apr. 4, 1932", url: "https://archive.org/details/sim_food-production-management_1932-04-04_54_34" },
+      { label: "Campbell Press, Mar. 22, 1932", url: "https://archive.org/details/cacblm_001151" },
+    ],
+  },
   1933: {
     status: "held",
-    date: "Saturday, about April 1",
+    ordinal: "Thirty-fourth Annual",
+    date: "Saturday, April 1",
     title: "Played in luck",
-    body: ["The festival “played in luck this year,” with prune and cherry in bloom together. The interurban had made its last run through Saratoga that March."],
-    sources: [ia("Campbell Interurban Press, 1933", "cacblm_001205"), SHF],
+    body: [
+      "“The Santa Clara Valley's thirty-fourth annual blossom festival was observed at Saratoga on April 1st under ideal conditions,” with the San Jose Municipal Band “and a dance ballet in which a hundred girls participated.” The festival “played in luck this year,” said the Campbell paper, with prune and cherry in bloom together.",
+      "A wildflower show ran alongside at the Foothill Clubhouse. The interurban had made its last run through Saratoga that March.",
+    ],
+    facts: [
+      { label: "Organized by", value: "Saratoga Men's Club" },
+    ],
+    people: [
+      { role: "Director and chairman", names: "Frederick J. Wessels" },
+      { role: "Assisting", names: "Dr. Louis Mendelsohn, Harry E. Smith, Burt W. Lyon" },
+    ],
+    sources: [
+      { label: "The Canning Trade, Apr. 17, 1933", url: "https://archive.org/details/sim_food-production-management_1933-04-17_55_36" },
+      ia("Campbell Press, Apr. 5, 1933", "cacblm_001205"),
+      SHF,
+    ],
   },
   1934: {
     status: "held",
@@ -380,6 +641,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     body: [
       "On Saturday, March 17, the San Francisco Examiner's city desk sent photographer H. Ellwood to the “Blossom Week festival at Saratoga.” He was out from 10:15 until 4:30 and came back with these negatives: a young woman crowned among the blossoming trees, and the orchards themselves.",
       "His slip names Shirley Johnstone, Virginia Kent, Sibyl Lords and Burt Lyon. That spring the Los Gatos High School band also “performed for community affairs such as … the Blossom Festival.”",
+      "The library catalogues these negatives as March 17, 1935. The slip filed with them is written “Sat., Mar. 17, 1934” and stamped March 19, 1934, and March 17 fell on a Saturday only in 1934, so we follow the slip.",
     ],
     facts: [
       { label: "Photographed", value: "Saturday, March 17" },
@@ -388,25 +650,55 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     photo: "crowning-1934",
     photos: ["crowned-1934", "orchard-trees-1934", "orchard-valley-1934", "slip-1934"],
     sources: [
-      { label: "San Francisco Examiner negative file 92260.05, with assignment slip" },
+      { label: "San Francisco Examiner negatives, The Bancroft Library (BANC PIC 2006.029, sleeve 092260_05)", url: "https://calisphere.org/item/440fbc0cde1c5e6e6d45b23831ddb5d0/" },
       ia("Los Gatos High School yearbook, 1934", "classmates-yearbook-6207-1934-los-gatos-high-school"),
     ],
   },
   1935: {
     status: "held",
-    date: "Sunday, March 17",
-    title: "The “Santa Clara Blossom Festival”",
-    body: ["Photographed for the San Francisco Examiner."],
-    sources: [{ label: "Calisphere: Examiner photograph", url: "https://calisphere.org/item/440fbc0cde1c5e6e6d45b23831ddb5d0/" }],
+    date: "Late March, two days",
+    title: "Wildflowers and starry fields",
+    body: [
+      "The festival opened on a Friday afternoon with a wildflower exhibit at the Foothill Clubhouse and an address by Dr. Robert G. Aitken, the retired director of Lick Observatory. On Saturday Mrs. Vivian Arnet Johnston presented her dance pupils.",
+    ],
+    sources: [
+      { label: "Menlo Park Recorder, Mar. 22, 1935", url: "https://archive.org/details/cmen_000506" },
+    ],
   },
   1936: {
     status: "held",
+    ordinal: "37th Annual",
     date: "March 21–22",
     title: "Another Examiner spring",
-    body: ["Listed in a statewide calendar and photographed again for the Examiner."],
-    sources: [{ label: "Calisphere: Examiner photograph", url: "https://calisphere.org/item/f3372ec9f04bf19abf966a5dd708fa47/" }],
+    body: [
+      "Announced for the weekend with a wildflower exhibit, a conservation forum and a tennis tournament. The San Francisco Examiner sent its photographer again; the library dates those negatives March 22.",
+    ],
+    sources: [
+      { label: "Campbell Press, Mar. 12, 1936", url: "https://archive.org/details/cacblm_001357" },
+      { label: "Calisphere: Examiner photograph", url: "https://calisphere.org/item/f3372ec9f04bf19abf966a5dd708fa47/" },
+    ],
   },
-  1937: { status: "undocumented", title: "A magazine bills a “Santa Clara Valley Blossom Festival” at Saratoga for April 4; the year is not confirmed." },
+  1937: {
+    status: "undocumented",
+    title: "Only a “blossom festival golf tournament” at La Rinconada turns up in the Campbell paper.",
+    sources: [{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414" }],
+  },
+  1938: {
+    status: "held",
+    ordinal: "Thirty-ninth",
+    date: "Sunday, April 3",
+    title: "Put back a week",
+    body: [
+      "The Saratoga Chamber of Commerce first scheduled the day for March 27, “without a guest speaker.” Held a week later, “the thirty-ninth presentation of the Saratoga Blossom Festival … was a complete success, with visitors from widely distant points,” with “music and a blossom ballet.”",
+    ],
+    facts: [
+      { label: "Organized by", value: "Saratoga Chamber of Commerce" },
+    ],
+    sources: [
+      { label: "The Canning Trade, Apr. 11, 1938", url: "https://archive.org/details/sim_food-production-management_1938-04-11_60_36" },
+      { label: "Campbell Press, Mar. 17, 1938", url: "https://archive.org/details/cacblm_001462" },
+    ],
+  },
   1939: {
     status: "held",
     date: "Sunday, April 2",
@@ -414,17 +706,29 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     body: ["“April 2 has been set,” the Campbell paper announced."],
     sources: [ia("Campbell Press, 1939", "cacblm_001514")],
   },
-  1940: { status: "undocumented", title: "An April newspaper mentions the “annual Saratoga Blossom Festival”; no details yet. One source gives this as the final year." },
+  1940: {
+    status: "held",
+    ordinal: "41st Annual",
+    date: "Sunday, April 7",
+    title: "Three thousand at Festival Glen",
+    body: [
+      "“Some 3000 persons gathered at Festival Glen on the edge of Saratoga.” The crowds of the 1920s were gone, but the festival was still being held.",
+    ],
+    sources: [
+      { label: "Times Gazette, Apr. 12, 1940", url: "https://archive.org/details/cdc_001920" },
+    ],
+  },
   1941: {
     status: "held",
     ordinal: "The last",
-    date: "A Sunday in March",
+    date: "March 29–30",
     title: "The white and gold gate",
     body: [
+      "Announced as “California's outstanding orchard festival event,” with music by the Los Gatos High School orchestra, glee clubs and singers of the San Jose Light Opera Association.",
       "The last festival “as such” was held in the spring of 1941, behind “a large, pillared entrance gate, white with gold lettering” on Saratoga Avenue.",
       "After Pearl Harbor that December, two batteries of field artillery camped on the festival grounds and painted the arch in camouflage brown and green. “So ended the formal trappings of the celebration.”",
     ],
-    sources: [SHF],
+    sources: [SHF, { label: "The Canning Trade, Mar. 31, 1941", url: "https://archive.org/details/sim_food-production-management_1941-03-31_63_35" }],
   },
 };
 
@@ -441,7 +745,7 @@ export const FESTIVALS: Festival[] = Array.from({ length: 1941 - 1900 + 1 }, (_,
 
 /** What came after 1941. */
 export const AFTER = [
-  { year: "1951", text: "A Blossom Festival “by that name” is staged once more, with a parade on April 14." },
+  { year: "1950–51", text: "The town holds a Blossom Festival again, at Wildwood Park. In 1951 a parade runs up Saratoga Avenue and Big Basin Way on April 14." },
   { year: "1956", text: "Saratoga votes to incorporate as a city." },
   { year: "1960s", text: "Orchards across the valley give way to homes and industry. The Valley of Heart's Delight becomes Silicon Valley." },
   { year: "1972–77", text: "The city buys the land that becomes the Heritage Orchard, to be kept in perpetuity." },
