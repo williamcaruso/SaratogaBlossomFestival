@@ -74,8 +74,10 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-        solid || menu ? "bg-paper/90 shadow-[0_1px_0_var(--color-rule)] backdrop-blur-md" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,backdrop-filter] duration-500 before:absolute before:inset-x-0 before:bottom-full before:h-40 before:transition-colors before:duration-500 ${
+        solid || menu
+          ? "bg-paper shadow-[0_1px_0_var(--color-rule)] before:bg-paper lg:bg-paper/90 lg:backdrop-blur-md"
+          : "bg-transparent before:bg-transparent"
       }`}
     >
       <a href="#main" className="skip-link label">

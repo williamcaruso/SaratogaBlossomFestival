@@ -598,6 +598,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "The only moving pictures we know of: dancers in white on a stage of garlanded columns, a hillside of spectators, and a field of parked automobiles where the interurban crowds once walked.",
     ],
     film: true,
+    photo: "film-stage-1931",
+    photos: ["film-cars-1931", "film-valley-1931"],
     sources: [{ label: "Pioneers Film Archive, California Pioneers of Santa Clara County", url: "https://www.californiapioneers.com/" }],
   },
   1932: {

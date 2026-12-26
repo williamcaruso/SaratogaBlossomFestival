@@ -68,7 +68,7 @@ export function MiniTimeline({ marks }: { marks: Mark[] }) {
       {/* Phones and tablets: the same map, laid along the top under the header. */}
       <div
         aria-hidden
-        className={`fixed inset-x-0 top-14 z-40 border-b border-rule bg-paper/92 backdrop-blur-md transition-[transform,opacity] duration-500 ease-[var(--ease-bloom)] xl:hidden ${
+        className={`fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-40 border-b border-rule bg-paper transition-[transform,opacity] duration-500 ease-[var(--ease-bloom)] xl:hidden ${
           inView
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"

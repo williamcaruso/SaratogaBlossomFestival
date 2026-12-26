@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces, Newsreader } from "next/font/google";
 import "./globals.css";
 
@@ -19,6 +19,12 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
 });
+
+/** Colours the phone's status bar to match the page, and lets the header reach under the notch. */
+export const viewport: Viewport = {
+  themeColor: "#f7f1e6",
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://saratogablossomfestival.com"),
