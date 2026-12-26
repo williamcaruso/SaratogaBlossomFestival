@@ -41,7 +41,7 @@ export function Today() {
           </Reveal>
 
           <Reveal as="figure" className="lg:col-span-6">
-            <Parallax amount={18}>
+            <Parallax amount={18} className="bleed">
               <Zoomable plates={ORCHARD_PHOTOS} start={0} className="w-full">
                 <span data-reveal="image" className="block overflow-hidden shadow-[0_24px_60px_-30px_rgba(43,34,29,0.5)]">
                   <Image src={lead.src} width={lead.w} height={lead.h} alt={lead.alt} sizes="(min-width: 1024px) 600px, 92vw" className="photo h-auto w-full" />

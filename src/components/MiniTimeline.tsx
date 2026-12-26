@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Mark = { year: number; held: boolean; eraStart: boolean };
 
@@ -13,6 +13,20 @@ type Mark = { year: number; held: boolean; eraStart: boolean };
  */
 export function MiniTimeline({ marks }: { marks: Mark[] }) {
   const [now, setNow] = useState<number | null>(null);
+  const [inView, setInView] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
+
+  // Keep the current year centred in the phone strip.
+  useEffect(() => {
+    const box = strip.current;
+    const el = box?.querySelector<HTMLElement>(`[data-year="${now}"]`);
+    if (!box || !el) return;
+    const still = document.documentElement.classList.contains("still");
+    box.scrollTo({
+      left: el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2,
+      behavior: still ? "auto" : "smooth",
+    });
+  }, [now, inView]);
 
   useEffect(() => {
     let frame = 0;
@@ -27,6 +41,14 @@ export function MiniTimeline({ marks }: { marks: Mark[] }) {
         else break;
       }
       setNow(current ?? marks[0].year);
+      const rail = document
+        .querySelector(".timeline-rail")
+        ?.getBoundingClientRect();
+      setInView(
+        !!rail &&
+          rail.top < window.innerHeight * 0.5 &&
+          rail.bottom > window.innerHeight * 0.4,
+      );
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(read);
@@ -42,44 +64,106 @@ export function MiniTimeline({ marks }: { marks: Mark[] }) {
   }, [marks]);
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-full mr-2 hidden w-24 xl:block 2xl:mr-10">
-      <div className="pointer-events-auto sticky top-24 flex h-[calc(100vh-8rem)] max-h-[46rem] flex-col py-2">
-        {marks.map((m) => {
-          const active = m.year === now;
-          const past = now !== null && m.year < now;
-          const decade = m.year % 10 === 0;
-          return (
-            <a
-              key={m.year}
-              href={`#y${m.year}`}
-              tabIndex={-1}
-              title={m.held ? String(m.year) : `${m.year} · records wanted`}
-              className={`group flex min-h-0 flex-1 items-center justify-end gap-2 ${m.eraStart && m.year !== marks[0].year ? "mt-2" : ""}`}
-            >
-              <span
-                className={`font-sans leading-none tabular-nums transition-all duration-300 ${
-                  active
-                    ? "text-[0.95rem] font-semibold text-blossom-ink"
-                    : decade
-                      ? "text-[0.68rem] text-ink-faint group-hover:text-ink"
-                      : "text-[0.68rem] text-ink opacity-0 group-hover:opacity-100"
-                }`}
+    <>
+      {/* Phones and tablets: the same map, laid along the top under the header. */}
+      <div
+        aria-hidden
+        className={`fixed inset-x-0 top-14 z-40 border-b border-rule bg-paper/92 backdrop-blur-md transition-[transform,opacity] duration-500 ease-[var(--ease-bloom)] xl:hidden ${
+          inView
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-full opacity-0"
+        }`}
+      >
+        <div
+          ref={strip}
+          className="no-scrollbar flex items-end gap-0 overflow-x-auto px-[45vw]"
+        >
+          {marks.map((m) => {
+            const active = m.year === now;
+            const past = now !== null && m.year < now;
+            return (
+              <a
+                key={m.year}
+                href={`#y${m.year}`}
+                tabIndex={-1}
+                data-year={m.year}
+                className={`flex h-11 shrink-0 flex-col items-center justify-end gap-1 pb-1.5 font-sans tabular-nums transition-all duration-300 ${
+                  m.eraStart && m.year !== marks[0].year ? "ml-3" : ""
+                } ${active ? "w-14" : "w-9"}`}
               >
-                {m.year}
-              </span>
-              <span
-                className={`block h-[2px] rounded-full transition-all duration-300 ${
-                  active
-                    ? "w-7 bg-blossom-deep"
-                    : `${decade ? "w-4" : "w-2.5"} group-hover:w-6 group-hover:bg-ink ${
-                        past ? "bg-blossom-deep/70" : m.held ? "bg-ink-faint/60" : "bg-rule"
-                      }`
-                }`}
-              />
-            </a>
-          );
-        })}
+                <span
+                  className={`leading-none transition-all duration-300 ${
+                    active
+                      ? "text-[1rem] font-semibold text-blossom-ink"
+                      : m.held
+                        ? "text-[0.7rem] text-ink-soft"
+                        : "text-[0.7rem] text-ink-faint"
+                  }`}
+                >
+                  {active ? m.year : `’${String(m.year).slice(2)}`}
+                </span>
+                <span
+                  className={`block w-[2px] rounded-full transition-all duration-300 ${
+                    active
+                      ? "h-3 bg-blossom-deep"
+                      : past
+                        ? "h-1.5 bg-blossom-deep/70"
+                        : m.held
+                          ? "h-1.5 bg-ink-faint/60"
+                          : "h-1.5 bg-rule"
+                  }`}
+                />
+              </a>
+            );
+          })}
+        </div>
       </div>
-    </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-full mr-2 hidden w-24 xl:block 2xl:mr-10"
+      >
+        <div className="pointer-events-auto sticky top-24 flex h-[calc(100vh-8rem)] max-h-[46rem] flex-col py-2">
+          {marks.map((m) => {
+            const active = m.year === now;
+            const past = now !== null && m.year < now;
+            const decade = m.year % 10 === 0;
+            return (
+              <a
+                key={m.year}
+                href={`#y${m.year}`}
+                tabIndex={-1}
+                title={m.held ? String(m.year) : `${m.year} · records wanted`}
+                className={`group flex min-h-0 flex-1 items-center justify-end gap-2 ${m.eraStart && m.year !== marks[0].year ? "mt-2" : ""}`}
+              >
+                <span
+                  className={`font-sans leading-none tabular-nums transition-all duration-300 ${
+                    active
+                      ? "text-[0.95rem] font-semibold text-blossom-ink"
+                      : decade
+                        ? "text-[0.68rem] text-ink-faint group-hover:text-ink"
+                        : "text-[0.68rem] text-ink opacity-0 group-hover:opacity-100"
+                  }`}
+                >
+                  {m.year}
+                </span>
+                <span
+                  className={`block h-[2px] rounded-full transition-all duration-300 ${
+                    active
+                      ? "w-7 bg-blossom-deep"
+                      : `${decade ? "w-4" : "w-2.5"} group-hover:w-6 group-hover:bg-ink ${
+                          past
+                            ? "bg-blossom-deep/70"
+                            : m.held
+                              ? "bg-ink-faint/60"
+                              : "bg-rule"
+                        }`
+                  }`}
+                />
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </>
   );
 }

@@ -68,7 +68,7 @@ export function Timeline() {
           <MiniTimeline marks={marks} />
           <TimelineRail>
             {ERAS.map((era) => (
-              <div key={era.id} id={`era-${era.id}`} className="scroll-mt-20">
+              <div key={era.id} id={`era-${era.id}`} className="scroll-mt-28 xl:scroll-mt-20">
                 <Reveal className="relative pb-10 pl-10 pt-14 md:pl-[calc(9rem+2.5rem+1.5rem)]">
                   <p data-reveal className="label text-blossom-ink">
                     {era.from}–{era.to}
@@ -138,7 +138,7 @@ function Entry({ f }: { f: Festival }) {
       as="li"
       id={`y${f.year}`}
       margin="0px 0px -20% 0px"
-      className={`relative grid scroll-mt-24 grid-cols-[28px_1fr] gap-x-3 md:grid-cols-[9rem_2.5rem_1fr] md:gap-x-0 ${
+      className={`relative grid scroll-mt-28 xl:scroll-mt-24 grid-cols-[28px_minmax(0,1fr)] gap-x-3 md:grid-cols-[9rem_2.5rem_1fr] md:gap-x-0 ${
         isHeld ? "py-9" : "py-4"
       }`}
     >
@@ -257,7 +257,7 @@ function Entry({ f }: { f: Festival }) {
 
             {ph && (
               <figure className="mt-6 max-w-xl">
-                <Zoomable plates={set} className="w-full">
+                <Zoomable plates={set} className="bleed-entry w-full">
                   <span
                     data-reveal="image"
                     style={{ "--i": 4 } as CSSProperties}
@@ -291,7 +291,7 @@ function Entry({ f }: { f: Festival }) {
                         key={m.src}
                         plates={set}
                         start={k + 1}
-                        className={m.w / m.h > 2.5 ? "col-span-4 w-full" : "w-full"}
+                        className={m.w / m.h > 2.5 ? "bleed-entry col-span-4 w-full" : "w-full"}
                       >
                         <span
                           style={m.w / m.h > 2.5 ? { aspectRatio: `${m.w} / ${m.h}` } : undefined}

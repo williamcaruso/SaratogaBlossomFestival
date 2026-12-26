@@ -208,7 +208,7 @@ export function Archive() {
         <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
           {PHOTOS.map((ph, i) => (
             <Reveal key={ph.id} as="figure" className="mb-8 break-inside-avoid" margin="0px 0px -8% 0px">
-              <Zoomable plates={PHOTOS} start={i} className="w-full">
+              <Zoomable plates={PHOTOS} start={i} className="bleed w-full">
                 <span data-reveal="image" className="block overflow-hidden bg-paper-deep">
                   <Image
                     src={ph.src}
@@ -261,7 +261,7 @@ export function Archive() {
                 )}
               </p>
             </div>
-            <div data-reveal="image" style={{ "--i": 2 } as CSSProperties} className="lg:col-span-8">
+            <div data-reveal="image" style={{ "--i": 2 } as CSSProperties} className="bleed lg:col-span-8">
               <FilmPlayer src={film.src} poster={film.poster} title={film.title} />
             </div>
           </Reveal>

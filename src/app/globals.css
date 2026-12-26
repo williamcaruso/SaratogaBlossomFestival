@@ -564,3 +564,30 @@ html.still .fx-note {
     display: none;
   }
 }
+
+/* Phones: media runs edge to edge. Assumes a centred, padded container. */
+@media (max-width: 639px) {
+  .bleed {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+  /* Inside a timeline entry the text column starts 60px in (20px gutter, 28px rail, 12px gap). */
+  .bleed-entry {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: -60px;
+  }
+}
+html,
+body {
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

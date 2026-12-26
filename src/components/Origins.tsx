@@ -45,7 +45,7 @@ export function Origins() {
 
         <div className="lg:col-span-6">
           <Reveal as="figure">
-            <Parallax amount={18}>
+            <Parallax amount={18} className="bleed">
               <Zoomable plates={[birdseye]} className="w-full">
                 <span data-reveal="image" className="block overflow-hidden bg-paper-deep shadow-[0_24px_60px_-30px_rgba(43,34,29,0.5)]">
                   <Image
@@ -60,7 +60,7 @@ export function Origins() {
               </Zoomable>
             </Parallax>
             <figcaption data-reveal style={{ "--i": 3 } as CSSProperties} className="mt-4 max-w-lg text-[0.94rem] leading-snug text-ink-faint">
-              {birdseye.caption} <span className="whitespace-nowrap">· {birdseye.credit}</span>
+              {birdseye.caption} <span>· {birdseye.credit}</span>
             </figcaption>
           </Reveal>
         </div>
