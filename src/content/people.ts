@@ -1,0 +1,145 @@
+import type { Person, Source } from "./types";
+
+export { ROLLS } from "./rolls";
+
+const SHF: Source = { label: "Saratoga Historical Foundation", url: "https://www.saratogahistory.com/History/called_saratoga.htm" };
+const NRHP: Source = { label: "National Register form", url: "https://npgallery.nps.gov/GetAsset/b34587e2-7a62-48aa-a8aa-964a26c272c6" };
+const OVERLAND: Source = { label: "Overland Monthly, May 1912", url: "https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1912-05_59_5", scan: "overland-1912-05" };
+const PROGRAMS: Source = { label: "Festival programs" };
+
+export const PEOPLE: Person[] = [
+  {
+    name: "Rev. Edwin Sidney Williams",
+    role: "Founder · “Father of the Blossom Festival”",
+    years: "c. 1837–1918 (dates unconfirmed)",
+    featured: true,
+    bio: "A Congregationalist minister known, from his initials, as “Everlasting Sunshine.” He conceived the festival at his home, Three Oaks, wrote each year's invitation in the church weekly The Pacific under the name “Aloha,” and held sunrise services on what is still called Sunshine Hill. In 1912 he calculated that the valley's eight million fruit trees carried a hundred billion blossoms — enough to pave a path five feet wide around the world. He was also an early member of the Sempervirens Club, which saved Big Basin.",
+    sources: [SHF, OVERLAND, { label: "SHF newsletter, Jan. 2018", url: "https://www.saratogahistory.com/newsletters/2018_January.pdf" }],
+  },
+  {
+    name: "The Committee of 1900",
+    role: "First organizers",
+    years: "1900",
+    bio: "Dr. F. S. Lowell, E. S. Williams, E. J. Lawrence, Geo. O. Kinney and John McElroy: the five names printed under the first announcement, promising “a good dinner, speeches, music, athletics, games and a glad merrymaking.”",
+    sources: [{ label: "Pacific Rural Press, 1900", url: "https://archive.org/details/pacrurualpre59unse" }],
+  },
+  {
+    name: "Martin Kane",
+    role: "President, 1902",
+    years: "Active 1902–1912",
+    bio: "President of the Saratoga Improvement Society for the third festival and chairman of its program committee. Dinner was served in Kane's Hall; Mrs. Kane stood on the reception line. An “M. Kane” is still on the Information committee ten years later.",
+    sources: [PROGRAMS],
+  },
+  {
+    name: "Dr. Robert L. Hogg",
+    role: "Director of the festival",
+    years: "Active 1902–1912",
+    bio: "The village physician. A 1922 county history credits him with two terms as president of the Improvement Association and as director of the Blossom Festival; the programs show him on Reception in 1902 and Information in 1912.",
+    sources: [{ label: "Sawyer, History of Santa Clara County (1922)", url: "https://archive.org/details/historyofsantacl00sawy" }, PROGRAMS],
+  },
+  {
+    name: "J. A. Kerr",
+    role: "President, 1912",
+    years: "Active 1912",
+    bio: "Led the Saratoga Improvement Association in the year of the great pageant, also serving on its Program and Transportation committees. Mrs. Kerr served on Hospitality.",
+    sources: [PROGRAMS],
+  },
+  {
+    name: "B. E. Knapp",
+    role: "Secretary, 1912 · President, 1913",
+    years: "Active 1912–1913",
+    bio: "Secretary under Kerr, then president for the fourteenth festival and its children's fête. Mrs. Knapp chaired Music and worked on Guides, Badges and Pennants.",
+    sources: [PROGRAMS],
+  },
+  {
+    name: "The Saratoga Foothill Club",
+    role: "Co-sponsor throughout",
+    years: "Founded 1907",
+    bio: "Begun as the Foothill Study Club, its members proposed the 1912 history pageant and co-sponsored the festival with the Improvement Club for the rest of its life. Their Julia Morgan clubhouse of 1915 stands on the old Village Green, where the early festivals were held.",
+    sources: [NRHP, { label: "saratogafoothillclub.org", url: "https://saratogafoothillclub.org/" }],
+  },
+  {
+    name: "Sarah Brown",
+    role: "In the covered wagon, 1912",
+    years: "1912",
+    bio: "Daughter of John Brown of Harper's Ferry and a member of the Foothill Club. She rode through the 1912 pageant in an ox-drawn prairie schooner, in the calico dress and sunbonnet she had worn crossing the plains in 1864. Williams asked that the next year's memorial tree be planted for her.",
+    sources: [OVERLAND, NRHP],
+  },
+  {
+    name: "Mrs. J. E. Bell",
+    role: "Vice-president and orator, 1912",
+    years: "Active 1912",
+    bio: "A vice-president of the Improvement Association who also served on the Pageant, Pennants and Publicity committees, gave greetings from the platform, and delivered the dedication when the village planted an oak for Williams: “a living memorial of appreciation of you as a neighbor, citizen and friend.”",
+    sources: [PROGRAMS, OVERLAND],
+  },
+  {
+    name: "David C. Bell",
+    role: "Chairman of arrangements, 1912",
+    years: "Active 1912",
+    bio: "“One of the leading business men of the village.” He chaired the tree-planting for Williams, calling him the man “whose persistent efforts started our little community along this happy Blossom way.”",
+    sources: [OVERLAND, PROGRAMS],
+  },
+  {
+    name: "Senator James D. Phelan",
+    role: "Vice-president, 1912",
+    years: "1861–1930",
+    bio: "Former mayor of San Francisco and future U.S. senator, who built Villa Montalvo above Saratoga in 1912. That year's program lists him as a vice-president of the Improvement Association and names him on the afternoon's platform.",
+    sources: [PROGRAMS, SHF],
+  },
+  {
+    name: "Robert Loosemore",
+    role: "Schoolmaster",
+    years: "Active 1902–1913",
+    bio: "On the Flowers and Reception committees in 1902, “Prof. Robert Loosemore” by 1912, and in 1913 the teacher who, with Miss Marion Smith and Miss Georgia McCrone, directed the children's Blossom Fête.",
+    sources: [PROGRAMS],
+  },
+  {
+    name: "Gov. Hiram Johnson",
+    role: "Orator, 1914",
+    years: "1914",
+    bio: "The Governor of California came as honored guest of the fifteenth festival and delivered the oration.",
+    sources: [NRHP],
+  },
+  {
+    name: "Captain Festyn Davies",
+    role: "Director of the Festival Chorus",
+    years: "1919",
+    bio: "“Noted Welsh tenor,” who conducted the massed chorus that filled the grandstand on April 5, 1919, opposite the San José Municipal Band.",
+    sources: [{ label: "Photograph caption, 1919" }],
+  },
+  {
+    name: "Alfred Hertz",
+    role: "Conductor, 1926",
+    years: "1926",
+    bio: "Brought the San Francisco Symphony Orchestra to play in the natural amphitheater on Saratoga Avenue: “probably the high point” of the festival's history.",
+    sources: [SHF],
+  },
+  {
+    name: "LeRoy V. Brandt",
+    role: "Musical director, 1927",
+    years: "1927",
+    bio: "San Jose organist who directed the 28th festival's music, with a chorus drawn from San Francisco and the bay communities.",
+    sources: [{ label: "The Billboard, Feb. 26, 1927", url: "https://archive.org/details/sim_billboard_1927-02-26_39_9", scan: "billboard-1927-02-26" }],
+  },
+  {
+    name: "Lillian Fontaine",
+    role: "Director of festival performances",
+    years: "c. 1930",
+    bio: "A Foothill Club member who directed performances at the festival in which her daughters often starred. The daughters were Olivia de Havilland and Joan Fontaine.",
+    sources: [NRHP],
+  },
+  {
+    name: "Clarence Urmy",
+    role: "Poet",
+    years: "",
+    bio: "Saratoga's poet, whose verses “The Blossom Way” were handed to festival visitors. The programs are full of such poems: Earl B. Morris's “Blossom Day” in 1912, Katherine Kennedy's “The Feast of the Blossoms” in 1913.",
+    sources: [{ label: "SHF newsletter, Mar. 2014", url: "https://www.saratogahistory.com/newsletters/2014_March.pdf" }, PROGRAMS],
+  },
+  {
+    name: "Florence Cunningham",
+    role: "Committee member, then historian",
+    years: "Active 1912 · book 1967",
+    bio: "“Miss Florence Cunningham” served on the Pageant and Reception committees in 1912. Half a century later she wrote Saratoga's First Hundred Years, the source of most of what is known about the festival.",
+    sources: [PROGRAMS, { label: "Saratoga's First Hundred Years", url: "https://archive.org/details/saratogasfirsthu0000cunn" }],
+  },
+];
