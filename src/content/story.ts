@@ -24,7 +24,7 @@ export type Scene = {
  * ready, put one file per line at public/story/audio/<scene id>-<line number>.mp3
  * (for example rain-1.mp3) and set this to true.
  */
-export const STORY_AUDIO = false;
+export const STORY_AUDIO = true;
 
 export const STORY: Scene[] = [
   {
