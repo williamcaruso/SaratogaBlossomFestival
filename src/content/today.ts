@@ -11,7 +11,6 @@ export const TODAY = {
   story: [
     "After the war, the Valley of Heart's Delight became Silicon Valley, and the blossoms the festival was named for disappeared under houses. Saratoga kept one piece. Between 1972 and 1977 the city bought the land at Saratoga and Fruitvale avenues, and in 2000 resolved that it be maintained as an orchard in perpetuity: the Heritage Orchard, about 13.9 acres of apricots, French prunes and cherries.",
     "In 2013 the Blossom Festival returned there, produced by the Saratoga Historical Foundation and sponsored by the city: a free day among the trees with antique cars, music, costumed figures from the town's past, and prune tasting.",
-    "The 2026 festival was scheduled for June and then cancelled. Neighbors are now working to bring it back — and this museum is part of that effort. If the story on these walls moves you, the best thing you can do is stand in the orchard next March and see it for yourself.",
   ],
   facts: [
     { label: "Heritage Orchard", value: "About 13.9 acres" },

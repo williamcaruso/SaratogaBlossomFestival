@@ -448,3 +448,119 @@ html.still .animate-ping {
     animation: none !important;
   }
 }
+
+/* ---------- The narrated story (/story) ---------- */
+
+.kenburns {
+  animation: kenburns 38s ease-out both;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.16) translate(-1.5%, -1%);
+  }
+}
+.kenburns-b {
+  animation: kenburns-b 38s ease-out both;
+}
+@keyframes kenburns-b {
+  from {
+    transform: scale(1.16) translate(1.5%, 1%);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+.story-tick {
+  animation: story-tick linear both;
+}
+@keyframes story-tick {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fx-rain {
+  position: absolute;
+  top: -120px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #dfeaf0);
+  transform: rotate(12deg);
+  animation: fx-rain var(--t) linear var(--dl) infinite;
+}
+@keyframes fx-rain {
+  to {
+    translate: -22vh 115vh;
+  }
+}
+.fx-tram {
+  left: 0;
+  animation: fx-tram 16s linear infinite;
+}
+@keyframes fx-tram {
+  from {
+    transform: translateX(-260px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+.fx-note {
+  opacity: 0;
+  animation: fx-note var(--t) ease-out var(--dl) infinite;
+}
+@keyframes fx-note {
+  10% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), -46vh) rotate(14deg);
+  }
+}
+.story-scene > .label,
+.story-scene > h1 {
+  animation: story-rise 0.9s var(--ease-bloom) both;
+}
+.story-scene > h1 {
+  animation-delay: 0.12s;
+}
+.story-line {
+  animation: story-rise 0.7s var(--ease-bloom) both;
+}
+@keyframes story-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.story :focus-visible {
+  outline-color: var(--color-blossom);
+}
+html.still .kenburns,
+html.still .kenburns-b,
+html.still .story-scene > *,
+html.still .story-line,
+html.still .story-tick {
+  animation: none !important;
+}
+html.still .fx-rain,
+html.still .fx-tram,
+html.still .fx-note {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .kenburns-b,
+  .story-scene > *,
+  .story-line,
+  .story-tick {
+    animation: none !important;
+  }
+  .fx-rain,
+  .fx-tram,
+  .fx-note {
+    display: none;
+  }
+}

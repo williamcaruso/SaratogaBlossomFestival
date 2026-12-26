@@ -65,7 +65,7 @@ export function Hero({ branch, petals }: { branch: ReactNode; petals: ReactNode 
         </h1>
 
         <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.75 }}
@@ -74,7 +74,13 @@ export function Hero({ branch, petals }: { branch: ReactNode; petals: ReactNode 
             Each spring, beginning in 1900, a foothill village invited the world to walk
             among its orchards in bloom. This is the story of that festival — who made
             it, what it looked like, and what remains.
-          </motion.p>
+            <a href="/story" className="label mt-5 flex w-fit items-center gap-2.5 text-blossom-ink transition-colors duration-300 hover:text-ink">
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
+                <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
+              </svg>
+              Watch the story · 5 min
+            </a>
+          </motion.div>
 
           <motion.a
             href="#origins"
