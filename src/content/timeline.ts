@@ -282,6 +282,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Children's songs", names: "Mrs. Fred Otis, Mothers' Club of the Pageant Committee" },
     ],
     program: "1912",
+    photo: "wagons-left-1912",
+    photos: ["wagons-right-1912", "admission-1912", "padres-1912", "motoring-1912", "hill-corner-1912"],
     sources: [PROGRAM, OVERLAND, NRHP],
   },
   1913: {
@@ -358,7 +360,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
     people: [{ role: "Speaker", names: "Ray Lyman Wilbur, president of Stanford University" }],
     photo: "candy-kids-1917",
-    photos: ["auto-party-1917"],
+    photos: ["auto-party-1917", "crossroads-1917", "tonneau-1917", "rowell-1917"],
     sources: [
       ia("Oakland Tribune, Mar. 24 & 25, 1917", "oakland-tribune-1917-03-25", "oakland-tribune-1917-03-25"),
       ia("Campbell Interurban Press, Mar. 16 & 30, 1917", "cacblm_000519", "cacblm-000519"),
@@ -407,6 +409,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     people: [
       { role: "Chorus director", names: "Alexander Stewart" },
     ],
+    photo: "chorus-1920",
     sources: [
       { label: "Oakland Tribune, Mar. 28, 1920", url: "https://archive.org/details/oakland-tribune-1920-03-28", scan: "oakland-tribune-1920-03-28" },
       { label: "Musical America, Apr. 24, 1920", url: "https://archive.org/details/sim_musical-america_1920-04-24_31_26", scan: "sim-musical-america-1920-04-24-31-26" },
@@ -425,6 +428,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Speaker", names: "Dr. Tully C. Knoles" },
       { role: "Chorus", names: "Dr. Charles M. Richards, Dean Howard M. Hanson, Prof. F. F. Jeffers" },
     ],
+    photo: "tree-1921",
     sources: [
       { label: "Richmond Terminal, Mar. 25, 1921", url: "https://archive.org/details/cric_007564", scan: "cric-007564" },
       { label: "Oakland Tribune, Mar. 20, 1921", url: "https://archive.org/details/oakland-tribune-1921-03-20", scan: "oakland-tribune-1921-03-20" },
@@ -480,6 +484,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "President, Improvement Association", names: "Dr. Robert L. Hogg" },
       { role: "Program chairman", names: "Col. R. N. Hayden" },
     ],
+    photo: "college-1924",
+    photos: ["queen-1924"],
     sources: [
       { label: "Oakland Tribune, Feb. 17, 1924", url: "https://archive.org/details/oakland-tribune-1924-02-17", scan: "oakland-tribune-1924-02-17" },
       { label: "Oakland Tribune, Mar. 22, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-22", scan: "oakland-tribune-1924-03-22" },
@@ -518,6 +524,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Festival Chorus and composer", names: "Earl Towner" },
       { role: "Tenor", names: "Allan Wilson" },
     ],
+    photo: "hertz-towner-1926",
     sources: [
       { label: "San Francisco Symphony program book, 1925–26", url: "https://archive.org/details/sfs-1925-1926-v-015", scan: "sfs-1925-1926-v-015" },
       { label: "Menlo Park Recorder, Mar. 26, 1926", url: "https://archive.org/details/cmen_000075", scan: "cmen-000075" },

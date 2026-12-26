@@ -49,3 +49,9 @@ next-env.d.ts
 # private reference copies of other people's web pages (the repo is public)
 /assets/research/web/
 .DS_Store
+
+# Held by Los Gatos Library; permission needed before publishing
+/assets/research/photo-candidates/*los-gatos-library*
+
+# Research downloads stay local (large); MANIFEST.md is tracked
+/assets/research/photo-candidates/*.jpg
