@@ -44,7 +44,7 @@ export const STATS: {
 /** The running order of the third festival, from its printed program. */
 export const DAY_1902 = {
   intro:
-    "The third festival fell on a Tuesday. Guests came by train as far as Los Gatos, where the village's own teams and wagons were waiting to carry them through the orchards — and then it fed everyone who came.",
+    "The third festival fell on a Tuesday. Guests came down from San Francisco and Oakland by train to Los Gatos, the nearest station until the electric cars reached Saratoga in 1904. There the village's own teams and wagons were waiting to carry them the last miles through the orchards — and then it fed everyone who came.",
   steps: [
     {
       time: "9 a.m.",

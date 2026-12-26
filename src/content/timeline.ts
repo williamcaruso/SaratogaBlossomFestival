@@ -73,9 +73,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Address", names: "Rev. Dr. George C. Adams" },
     ],
     sources: [
-      ia("Pacific Rural Press, 1900", "pacrurualpre59unse"),
+      ia("Pacific Rural Press, 1900", "pacrurualpre59unse", "pacrurualpre59unse"),
       ia("The Pacific, Mar. 15, 1900", "the-pacific_1900-03-15_49_11", "pacific-1900-03-15"),
-      ia("The Pacific, Apr. 5, 1900", "the-pacific_1900-04-05_49_14"),
+      ia("The Pacific, Apr. 5, 1900", "the-pacific_1900-04-05_49_14", "the-pacific-1900-04-05-49-14"),
       SHF,
       NRHP,
     ],
@@ -93,8 +93,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "President", names: "“Our President Pendleton,” of the Improvement Association" },
     ],
     sources: [
-      { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9" },
-      { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12" },
+      { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9", scan: "the-pacific-1901-02-28-50-9" },
+      { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12", scan: "the-pacific-1901-03-21-50-12" },
       { label: "Calisphere: 1901 program", url: "https://calisphere.org/item/ark:/13030/kt6n39q9xc/" },
     ],
   },
@@ -132,8 +132,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { label: "Fare", value: "$2.00 round trip on the 8:15 narrow-gauge train" },
     ],
     sources: [
-      { label: "Oakland Tribune, Apr. 4, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-04" },
-      { label: "Oakland Tribune, Apr. 1, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-01" },
+      { label: "Oakland Tribune, Apr. 4, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-04", scan: "oakland-tribune-1903-04-04" },
+      { label: "Oakland Tribune, Apr. 1, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-01", scan: "oakland-tribune-1903-04-01" },
     ],
   },
   1904: {
@@ -153,9 +153,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
     sources: [
       ia("The Pacific, Mar. 3, 1904", "pacific-san-francisco_1904-03-03_54_9", "pacific-1904-03-03"),
-      { label: "The Pacific, Apr. 14, 1904", url: "https://archive.org/details/pacific-san-francisco_1904-04-14_54_15" },
-      ia("Campbell Visitor, Apr. 6, 1904", "cacblm_000027"),
-      { label: "Oakland Tribune, Apr. 5, 1904", url: "https://archive.org/details/oakland-tribune-1904-04-05" },
+      { label: "The Pacific, Apr. 14, 1904", url: "https://archive.org/details/pacific-san-francisco_1904-04-14_54_15", scan: "pacific-san-francisco-1904-04-14-54-15" },
+      ia("Campbell Visitor, Apr. 6, 1904", "cacblm_000027", "cacblm-000027"),
+      { label: "Oakland Tribune, Apr. 5, 1904", url: "https://archive.org/details/oakland-tribune-1904-04-05", scan: "oakland-tribune-1904-04-05" },
       SHF,
     ],
   },
@@ -172,8 +172,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Arrangements", names: "B. Grant Taylor" },
     ],
     sources: [
-      { label: "The Pacific, Mar. 23, 1905", url: "https://archive.org/details/pacific-san-francisco_1905-03-23_55_12" },
-      { label: "Oakland Tribune, Mar. 17, 1905", url: "https://archive.org/details/oakland-tribune-1905-03-17" },
+      { label: "The Pacific, Mar. 23, 1905", url: "https://archive.org/details/pacific-san-francisco_1905-03-23_55_12", scan: "pacific-san-francisco-1905-03-23-55-12" },
+      { label: "Oakland Tribune, Mar. 17, 1905", url: "https://archive.org/details/oakland-tribune-1905-03-17", scan: "oakland-tribune-1905-03-17" },
     ],
   },
   1906: {
@@ -221,9 +221,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "The day itself is known only from a Southern Pacific notice offering round-trip tickets “account Blossom Festival.” That autumn the Overland Monthly looked back: “Ten happy years the people of the village have united to celebrate the perfection of the bloom by a ‘Blossom Day.’ … Thousands — as many as ten thousands — crowd the village street.”",
     ],
     sources: [
-      { label: "Oakland Tribune, Mar. 20, 1909", url: "https://archive.org/details/oakland-tribune-1909-03-20" },
-      { label: "Overland Monthly, Sept. 1909", url: "https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1909-09_54_3" },
-      ia("Pacific Rural Press, 1909", "pacruralpres7778unse"),
+      { label: "Oakland Tribune, Mar. 20, 1909", url: "https://archive.org/details/oakland-tribune-1909-03-20", scan: "oakland-tribune-1909-03-20" },
+      { label: "Overland Monthly, Sept. 1909", url: "https://archive.org/details/sim_overland-monthly-and-out-west-magazine_1909-09_54_3", scan: "sim-overland-monthly-and-out-west-magazine-1909-09-54-3" },
+      ia("Pacific Rural Press, 1909", "pacruralpres7778unse", "pacruralpres7778unse"),
     ],
   },
   1910: {
@@ -241,8 +241,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Arranged by", names: "Rev. E. Sidney Williams and B. Grant Taylor" },
     ],
     sources: [
-      { label: "Oakland Tribune, Mar. 27, 1910", url: "https://archive.org/details/oakland-tribune-1910-03-27" },
-      { label: "The Pacific, Mar. 24, 1910", url: "https://archive.org/details/pacific-san-francisco_1910-03-24_60_12" },
+      { label: "Oakland Tribune, Mar. 27, 1910", url: "https://archive.org/details/oakland-tribune-1910-03-27", scan: "oakland-tribune-1910-03-27" },
+      { label: "The Pacific, Mar. 24, 1910", url: "https://archive.org/details/pacific-san-francisco_1910-03-24_60_12", scan: "pacific-san-francisco-1910-03-24-60-12" },
     ],
   },
   1911: {
@@ -254,9 +254,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "First set for April 1, then put back a week to wait for the trees. A $2.50 ticket now took in the whole interurban loop and Congress Springs. “Ho for the Blossom Festival tomorrow!” cried the Campbell paper the day before.",
     ],
     sources: [
-      ia("Campbell Interurban Press, Mar. 24, 1911", "cacblm_000273"),
-      { label: "Campbell Interurban Press, Apr. 7, 1911", url: "https://archive.org/details/cacblm_000275" },
-      { label: "The Pacific, Mar. 29, 1911", url: "https://archive.org/details/pacific-san-francisco_1911-03-29_61_13" },
+      ia("Campbell Interurban Press, Mar. 24, 1911", "cacblm_000273", "cacblm-000273"),
+      { label: "Campbell Interurban Press, Apr. 7, 1911", url: "https://archive.org/details/cacblm_000275", scan: "cacblm-000275" },
+      { label: "The Pacific, Mar. 29, 1911", url: "https://archive.org/details/pacific-san-francisco_1911-03-29_61_13", scan: "pacific-san-francisco-1911-03-29-61-13" },
       ia("Oakland Tribune, Apr. 5, 1911", "oakland-tribune-1911-04-05", "tribune-1911-04-05"),
     ],
   },
@@ -324,9 +324,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "We have not found the day it was finally held, but a year later a newspaper recalled that “last year 25,000 people attended.” This was also the year the Foothill Club's clubhouse rose on the old Village Green.",
     ],
     sources: [
-      { label: "Oakland Tribune, Mar. 23, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-23" },
-      { label: "Oakland Tribune, Mar. 28, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-28" },
-      { label: "Township Register, Mar. 4, 1916", url: "https://archive.org/details/cafrwtm_000222" },
+      { label: "Oakland Tribune, Mar. 23, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-23", scan: "oakland-tribune-1915-03-23" },
+      { label: "Oakland Tribune, Mar. 28, 1915", url: "https://archive.org/details/oakland-tribune-1915-03-28", scan: "oakland-tribune-1915-03-28" },
+      { label: "Township Register, Mar. 4, 1916", url: "https://archive.org/details/cafrwtm_000222", scan: "cafrwtm-000222" },
       NRHP,
     ],
   },
@@ -343,9 +343,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus director", names: "Dean Warren Allen" },
     ],
     sources: [
-      { label: "Campbell Interurban Press, Mar. 3, 1916", url: "https://archive.org/details/cacblm_000463" },
-      { label: "The Pacific, Mar. 23, 1916", url: "https://archive.org/details/pacific-san-francisco_1916-03-23_66_12" },
-      { label: "Oakland Tribune, Mar. 18, 1916", url: "https://archive.org/details/oakland-tribune-1916-03-18" },
+      { label: "Campbell Interurban Press, Mar. 3, 1916", url: "https://archive.org/details/cacblm_000463", scan: "cacblm-000463" },
+      { label: "The Pacific, Mar. 23, 1916", url: "https://archive.org/details/pacific-san-francisco_1916-03-23_66_12", scan: "pacific-san-francisco-1916-03-23-66-12" },
+      { label: "Oakland Tribune, Mar. 18, 1916", url: "https://archive.org/details/oakland-tribune-1916-03-18", scan: "oakland-tribune-1916-03-18" },
     ],
   },
   1917: {
@@ -362,9 +362,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     photo: "candy-kids-1917",
     photos: ["auto-party-1917"],
     sources: [
-      ia("Oakland Tribune, Mar. 24 & 25, 1917", "oakland-tribune-1917-03-25"),
-      ia("Campbell Interurban Press, Mar. 16 & 30, 1917", "cacblm_000519"),
-      ia("Richmond Terminal, Mar. 9, 1917", "cric_007393"),
+      ia("Oakland Tribune, Mar. 24 & 25, 1917", "oakland-tribune-1917-03-25", "oakland-tribune-1917-03-25"),
+      ia("Campbell Interurban Press, Mar. 16 & 30, 1917", "cacblm_000519", "cacblm-000519"),
+      ia("Richmond Terminal, Mar. 9, 1917", "cric_007393", "cric-007393"),
     ],
   },
   1918: {
@@ -379,8 +379,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { label: "Organized by", value: "Saratoga Improvement Club" },
     ],
     sources: [
-      { label: "Oakland Tribune, Apr. 6, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-06" },
-      { label: "Oakland Tribune, Apr. 7, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-07" },
+      { label: "Oakland Tribune, Apr. 6, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-06", scan: "oakland-tribune-1918-04-06" },
+      { label: "Oakland Tribune, Apr. 7, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-07", scan: "oakland-tribune-1918-04-07" },
       { label: "Calisphere: 1918 program", url: "https://calisphere.org/item/41cdeae6d3f810894d88d3c85c57296b/" },
     ],
   },
@@ -410,8 +410,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus director", names: "Alexander Stewart" },
     ],
     sources: [
-      { label: "Oakland Tribune, Mar. 28, 1920", url: "https://archive.org/details/oakland-tribune-1920-03-28" },
-      { label: "Musical America, Apr. 24, 1920", url: "https://archive.org/details/sim_musical-america_1920-04-24_31_26" },
+      { label: "Oakland Tribune, Mar. 28, 1920", url: "https://archive.org/details/oakland-tribune-1920-03-28", scan: "oakland-tribune-1920-03-28" },
+      { label: "Musical America, Apr. 24, 1920", url: "https://archive.org/details/sim_musical-america_1920-04-24_31_26", scan: "sim-musical-america-1920-04-24-31-26" },
       { label: "Oakland Museum of California", url: "https://portal.museumca.org/catalog/4b53f307-a40d-4144-b3c9-3192e3bc6a0e" },
     ],
   },
@@ -428,8 +428,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus", names: "Dr. Charles M. Richards, Dean Howard M. Hanson, Prof. F. F. Jeffers" },
     ],
     sources: [
-      { label: "Richmond Terminal, Mar. 25, 1921", url: "https://archive.org/details/cric_007564" },
-      { label: "Oakland Tribune, Mar. 20, 1921", url: "https://archive.org/details/oakland-tribune-1921-03-20" },
+      { label: "Richmond Terminal, Mar. 25, 1921", url: "https://archive.org/details/cric_007564", scan: "cric-007564" },
+      { label: "Oakland Tribune, Mar. 20, 1921", url: "https://archive.org/details/oakland-tribune-1921-03-20", scan: "oakland-tribune-1921-03-20" },
     ],
   },
   1922: {
@@ -446,8 +446,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus director", names: "Captain Festyn Davies" },
     ],
     sources: [
-      { label: "Oakland Tribune, Apr. 3, 1922", url: "https://archive.org/details/oakland-tribune-1922-04-03" },
-      { label: "Musical America, Apr. 15, 1922", url: "https://archive.org/details/sim_musical-america_1922-04-15_35_25" },
+      { label: "Oakland Tribune, Apr. 3, 1922", url: "https://archive.org/details/oakland-tribune-1922-04-03", scan: "oakland-tribune-1922-04-03" },
+      { label: "Musical America, Apr. 15, 1922", url: "https://archive.org/details/sim_musical-america_1922-04-15_35_25", scan: "sim-musical-america-1922-04-15-35-25" },
       ia("Willys Peck, Saratoga Stereopticon", "saratogastereopt0000peck"),
     ],
   },
@@ -464,9 +464,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Music", names: "Alexander Stewart" },
     ],
     sources: [
-      { label: "Oakland Tribune, Mar. 24, 1923", url: "https://archive.org/details/oakland-tribune-1923-03-24" },
-      { label: "The Billboard, May 19, 1923", url: "https://archive.org/details/sim_billboard_1923-05-19_35_20" },
-      ia("Campbell Interurban Press, Mar. 30, 1923", "cacblm_000701"),
+      { label: "Oakland Tribune, Mar. 24, 1923", url: "https://archive.org/details/oakland-tribune-1923-03-24", scan: "oakland-tribune-1923-03-24" },
+      { label: "The Billboard, May 19, 1923", url: "https://archive.org/details/sim_billboard_1923-05-19_35_20", scan: "sim-billboard-1923-05-19-35-20" },
+      ia("Campbell Interurban Press, Mar. 30, 1923", "cacblm_000701", "cacblm-000701"),
     ],
   },
   1924: {
@@ -483,10 +483,10 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Program chairman", names: "Col. R. N. Hayden" },
     ],
     sources: [
-      { label: "Oakland Tribune, Feb. 17, 1924", url: "https://archive.org/details/oakland-tribune-1924-02-17" },
-      { label: "Oakland Tribune, Mar. 22, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-22" },
-      ia("Campbell Interurban Press, Mar. 7, 1924", "cacblm_000750"),
-      { label: "Musical America, Apr. 19, 1924", url: "https://archive.org/details/sim_musical-america_1924-04-19_39_26" },
+      { label: "Oakland Tribune, Feb. 17, 1924", url: "https://archive.org/details/oakland-tribune-1924-02-17", scan: "oakland-tribune-1924-02-17" },
+      { label: "Oakland Tribune, Mar. 22, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-22", scan: "oakland-tribune-1924-03-22" },
+      ia("Campbell Interurban Press, Mar. 7, 1924", "cacblm_000750", "cacblm-000750"),
+      { label: "Musical America, Apr. 19, 1924", url: "https://archive.org/details/sim_musical-america_1924-04-19_39_26", scan: "sim-musical-america-1924-04-19-39-26" },
     ],
   },
   1925: {
@@ -502,9 +502,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
     photo: "orchards-1925",
     sources: [
-      { label: "Musical America, Apr. 4, 1925", url: "https://archive.org/details/sim_musical-america_1925-04-04_41_24" },
-      ia("Campbell Interurban Press, Mar. 20, 1925", "cacblm_000804"),
-      { label: "Sierra Educational News, Oct. 1934", url: "https://archive.org/details/sim_cta-journal_1934-10_30_8" },
+      { label: "Musical America, Apr. 4, 1925", url: "https://archive.org/details/sim_musical-america_1925-04-04_41_24", scan: "sim-musical-america-1925-04-04-41-24" },
+      ia("Campbell Interurban Press, Mar. 20, 1925", "cacblm_000804", "cacblm-000804"),
+      { label: "Sierra Educational News, Oct. 1934", url: "https://archive.org/details/sim_cta-journal_1934-10_30_8", scan: "sim-cta-journal-1934-10-30-8" },
     ],
   },
   1926: {
@@ -521,9 +521,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Tenor", names: "Allan Wilson" },
     ],
     sources: [
-      { label: "San Francisco Symphony program book, 1925–26", url: "https://archive.org/details/sfs-1925-1926-v-015" },
-      { label: "Menlo Park Recorder, Mar. 26, 1926", url: "https://archive.org/details/cmen_000075" },
-      { label: "Musical America, Apr. 10, 1926", url: "https://archive.org/details/sim_musical-america_1926-04-10_43_25" },
+      { label: "San Francisco Symphony program book, 1925–26", url: "https://archive.org/details/sfs-1925-1926-v-015", scan: "sfs-1925-1926-v-015" },
+      { label: "Menlo Park Recorder, Mar. 26, 1926", url: "https://archive.org/details/cmen_000075", scan: "cmen-000075" },
+      { label: "Musical America, Apr. 10, 1926", url: "https://archive.org/details/sim_musical-america_1926-04-10_43_25", scan: "sim-musical-america-1926-04-10-43-25" },
       SHF,
     ],
   },
@@ -542,9 +542,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
     sources: [
       { label: "The Billboard, Feb. 26, 1927, p. 86", url: "https://archive.org/details/sim_billboard_1927-02-26_39_9", scan: "billboard-1927-02-26" },
-      { label: "Campbell Interurban Press, Apr. 1, 1927", url: "https://archive.org/details/cacblm_000894" },
-      { label: "Musical America, Apr. 23, 1927", url: "https://archive.org/details/sim_musical-america_1927-04-23_46_1" },
-      { label: "Menlo Park Recorder, Mar. 25, 1927", url: "https://archive.org/details/cmen_000127" },
+      { label: "Campbell Interurban Press, Apr. 1, 1927", url: "https://archive.org/details/cacblm_000894", scan: "cacblm-000894" },
+      { label: "Musical America, Apr. 23, 1927", url: "https://archive.org/details/sim_musical-america_1927-04-23_46_1", scan: "sim-musical-america-1927-04-23-46-1" },
+      { label: "Menlo Park Recorder, Mar. 25, 1927", url: "https://archive.org/details/cmen_000127", scan: "cmen-000127" },
     ],
   },
   1928: {
@@ -562,9 +562,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Treasurer", names: "F. J. Wessels" },
     ],
     sources: [
-      { label: "Campbell Interurban Press, Mar. 9, 1928", url: "https://archive.org/details/cacblm_000943" },
-      { label: "Campbell Interurban Press, Mar. 23, 1928", url: "https://archive.org/details/cacblm_000945" },
-      ia("Campbell Interurban Press, Feb. 10, 1928", "cacblm_000939"),
+      { label: "Campbell Interurban Press, Mar. 9, 1928", url: "https://archive.org/details/cacblm_000943", scan: "cacblm-000943" },
+      { label: "Campbell Interurban Press, Mar. 23, 1928", url: "https://archive.org/details/cacblm_000945", scan: "cacblm-000945" },
+      ia("Campbell Interurban Press, Feb. 10, 1928", "cacblm_000939", "cacblm-000939"),
     ],
   },
   1929: {
@@ -609,8 +609,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Director and chairman", names: "Frederick J. Wessels" },
     ],
     sources: [
-      { label: "The Canning Trade, Apr. 4, 1932", url: "https://archive.org/details/sim_food-production-management_1932-04-04_54_34" },
-      { label: "Campbell Press, Mar. 22, 1932", url: "https://archive.org/details/cacblm_001151" },
+      { label: "The Canning Trade, Apr. 4, 1932", url: "https://archive.org/details/sim_food-production-management_1932-04-04_54_34", scan: "sim-food-production-management-1932-04-04-54-34" },
+      { label: "Campbell Press, Mar. 22, 1932", url: "https://archive.org/details/cacblm_001151", scan: "cacblm-001151" },
     ],
   },
   1933: {
@@ -630,8 +630,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Assisting", names: "Dr. Louis Mendelsohn, Harry E. Smith, Burt W. Lyon" },
     ],
     sources: [
-      { label: "The Canning Trade, Apr. 17, 1933", url: "https://archive.org/details/sim_food-production-management_1933-04-17_55_36" },
-      ia("Campbell Press, Apr. 5, 1933", "cacblm_001205"),
+      { label: "The Canning Trade, Apr. 17, 1933", url: "https://archive.org/details/sim_food-production-management_1933-04-17_55_36", scan: "sim-food-production-management-1933-04-17-55-36" },
+      ia("Campbell Press, Apr. 5, 1933", "cacblm_001205", "cacblm-001205"),
       SHF,
     ],
   },
@@ -652,7 +652,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     photos: ["crowned-1934", "orchard-trees-1934", "orchard-valley-1934", "slip-1934"],
     sources: [
       { label: "San Francisco Examiner negatives, The Bancroft Library (BANC PIC 2006.029, sleeve 092260_05)", url: "https://calisphere.org/item/440fbc0cde1c5e6e6d45b23831ddb5d0/" },
-      ia("Los Gatos High School yearbook, 1934", "classmates-yearbook-6207-1934-los-gatos-high-school"),
+      ia("Los Gatos High School yearbook, 1934", "classmates-yearbook-6207-1934-los-gatos-high-school", "classmates-yearbook-6207-1934-los-gatos-high-school"),
     ],
   },
   1935: {
@@ -663,7 +663,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "The festival opened on a Friday afternoon with a wildflower exhibit at the Foothill Clubhouse and an address by Dr. Robert G. Aitken, the retired director of Lick Observatory. On Saturday Mrs. Vivian Arnet Johnston presented her dance pupils.",
     ],
     sources: [
-      { label: "Menlo Park Recorder, Mar. 22, 1935", url: "https://archive.org/details/cmen_000506" },
+      { label: "Menlo Park Recorder, Mar. 22, 1935", url: "https://archive.org/details/cmen_000506", scan: "cmen-000506" },
     ],
   },
   1936: {
@@ -675,14 +675,14 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "Announced for the weekend with a wildflower exhibit, a conservation forum and a tennis tournament. The San Francisco Examiner sent its photographer again; the library dates those negatives March 22.",
     ],
     sources: [
-      { label: "Campbell Press, Mar. 12, 1936", url: "https://archive.org/details/cacblm_001357" },
+      { label: "Campbell Press, Mar. 12, 1936", url: "https://archive.org/details/cacblm_001357", scan: "cacblm-001357" },
       { label: "Calisphere: Examiner photograph", url: "https://calisphere.org/item/f3372ec9f04bf19abf966a5dd708fa47/" },
     ],
   },
   1937: {
     status: "undocumented",
     title: "Only a “blossom festival golf tournament” at La Rinconada turns up in the Campbell paper.",
-    sources: [{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414" }],
+    sources: [{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414", scan: "cacblm-001414" }],
   },
   1938: {
     status: "held",
@@ -696,7 +696,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { label: "Organized by", value: "Saratoga Chamber of Commerce" },
     ],
     sources: [
-      { label: "The Canning Trade, Apr. 11, 1938", url: "https://archive.org/details/sim_food-production-management_1938-04-11_60_36" },
+      { label: "The Canning Trade, Apr. 11, 1938", url: "https://archive.org/details/sim_food-production-management_1938-04-11_60_36", scan: "sim-food-production-management-1938-04-11-60-36" },
       { label: "Campbell Press, Mar. 17, 1938", url: "https://archive.org/details/cacblm_001462" },
     ],
   },
@@ -705,7 +705,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "Sunday, April 2",
     title: "“The annual Saratoga Blossom Festival”",
     body: ["“April 2 has been set,” the Campbell paper announced."],
-    sources: [ia("Campbell Press, 1939", "cacblm_001514")],
+    sources: [ia("Campbell Press, 1939", "cacblm_001514", "cacblm-001514")],
   },
   1940: {
     status: "held",
@@ -716,7 +716,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "“Some 3000 persons gathered at Festival Glen on the edge of Saratoga.” The crowds of the 1920s were gone, but the festival was still being held.",
     ],
     sources: [
-      { label: "Times Gazette, Apr. 12, 1940", url: "https://archive.org/details/cdc_001920" },
+      { label: "Times Gazette, Apr. 12, 1940", url: "https://archive.org/details/cdc_001920", scan: "cdc-001920" },
     ],
   },
   1941: {
@@ -729,7 +729,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "The last festival “as such” was held in the spring of 1941, behind “a large, pillared entrance gate, white with gold lettering” on Saratoga Avenue.",
       "After Pearl Harbor that December, two batteries of field artillery camped on the festival grounds and painted the arch in camouflage brown and green. “So ended the formal trappings of the celebration.”",
     ],
-    sources: [SHF, { label: "The Canning Trade, Mar. 31, 1941", url: "https://archive.org/details/sim_food-production-management_1941-03-31_63_35" }],
+    sources: [SHF, { label: "The Canning Trade, Mar. 31, 1941", url: "https://archive.org/details/sim_food-production-management_1941-03-31_63_35", scan: "sim-food-production-management-1941-03-31-63-35" }],
   },
 };
 

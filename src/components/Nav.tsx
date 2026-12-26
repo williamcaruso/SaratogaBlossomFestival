@@ -125,6 +125,11 @@ export function Nav() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/library" className="label py-2 text-ink-soft transition-colors duration-300 hover:text-ink">
+                Library
+              </a>
+            </li>
           </ul>
           <span aria-hidden className="h-4 w-px bg-rule" />
           {motionButton}
@@ -169,6 +174,11 @@ export function Nav() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/library" className="flex items-center justify-between border-b border-rule py-3.5 font-display text-[1.35rem]">
+                  Library
+                </a>
+              </li>
               <li className="py-2">{motionButton}</li>
             </ul>
           </motion.div>
