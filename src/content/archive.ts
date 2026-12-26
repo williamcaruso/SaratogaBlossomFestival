@@ -28,7 +28,7 @@ export const PHOTOS: Photo[] = [
     date: "April 8, early 1900s",
     alt: "Sepia view from a hillside over the village of Saratoga, with orchards in bloom in the foreground and the valley beyond.",
     caption:
-      "Inscribed in the negative: “Birds-eye view of Saratoga, Blossom Festival Day, April 8.” The year is no longer legible. The archive's catalogue dates it about 1900, but the first festival was in March; the third fell on April 8, 1902. The village sits in a sea of young orchards.",
+      "Inscribed in the negative: “Birds-eye view of Saratoga, Blossom Festival Day, April 8.” The year is no longer legible. The archive's catalogue dates it about 1900, but the first festival was in March; the festival fell on April 8 in both 1902 and 1911, so the year is one of those two. The village sits in a sea of young orchards.",
     credit: "Photograph by Mrs. Hare · California Historical Society collection (CHS-45523)",
   },
   {
