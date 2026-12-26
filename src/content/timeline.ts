@@ -226,8 +226,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ordinal: "Fifteenth Annual",
     date: "Saturday, March 21",
     title: "The governor comes",
-    body: ["Governor Hiram Johnson was the honored guest and gave the oration. Newspapers reported a 32-piece band greeting excursionists at the Saratoga station at nine in the morning."],
+    body: ["Governor Hiram Johnson was the honored guest and gave the oration. Newspapers reported a 32-piece band greeting excursionists at the Saratoga station at nine in the morning.", "Games and music “preceded the parade of the ships of nations through the Panama canal. The ships were represented by automobiles bedecked in blossoms and driven along a deep ditch representing the canal.”"],
     people: [{ role: "Orator", names: "Gov. Hiram Johnson" }],
+    photo: "float-1914",
     sources: [NRHP, ia("Oakland Tribune, Mar. 22, 1914", "oakland-tribune-1914-03-22", "tribune-1914-03-22")],
   },
   1915: {
@@ -243,9 +244,23 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     sources: [ia("Campbell Interurban Press, 1916", "cacblm_000464")],
   },
   1917: {
-    status: "undocumented",
-    title: "A festival is mentioned in a March 1917 newspaper; no details yet.",
-    sources: [ia("Newspaper mention, Mar. 9, 1917", "cric_007393")],
+    status: "held",
+    ordinal: "“Seventeenth annual,” by the Tribune's count",
+    date: "Saturday, March 24",
+    title: "Blossom Day, two weeks before the war",
+    body: [
+      "First announced for March 17, the festival was put back a week in the hope “that the valley will be a mass of bloom by that time.” The Stanford band of forty pieces and exercises by schoolchildren opened the afternoon.",
+      "Ray Lyman Wilbur, president of Stanford, gave the address, on “The International Questions Confronting America.” He “took a strong stand for the entente allies and for war if necessary.” The United States declared war thirteen days later.",
+      "The new Prune and Apricot Association drove to the festival in procession: “there being 750 autos in the procession when it arrived.”",
+    ],
+    people: [{ role: "Speaker", names: "Ray Lyman Wilbur, president of Stanford University" }],
+    photo: "candy-kids-1917",
+    photos: ["auto-party-1917"],
+    sources: [
+      ia("Oakland Tribune, Mar. 24 & 25, 1917", "oakland-tribune-1917-03-25"),
+      ia("Campbell Interurban Press, Mar. 16 & 30, 1917", "cacblm_000519"),
+      ia("Richmond Terminal, Mar. 9, 1917", "cric_007393"),
+    ],
   },
   1918: {
     status: "held",
@@ -357,6 +372,25 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     title: "Played in luck",
     body: ["The festival “played in luck this year,” with prune and cherry in bloom together. The interurban had made its last run through Saratoga that March."],
     sources: [ia("Campbell Interurban Press, 1933", "cacblm_001205"), SHF],
+  },
+  1934: {
+    status: "held",
+    date: "March: “Blossom Week”",
+    title: "A crown among the trees",
+    body: [
+      "On Saturday, March 17, the San Francisco Examiner's city desk sent photographer H. Ellwood to the “Blossom Week festival at Saratoga.” He was out from 10:15 until 4:30 and came back with these negatives: a young woman crowned among the blossoming trees, and the orchards themselves.",
+      "His slip names Shirley Johnstone, Virginia Kent, Sibyl Lords and Burt Lyon. That spring the Los Gatos High School band also “performed for community affairs such as … the Blossom Festival.”",
+    ],
+    facts: [
+      { label: "Photographed", value: "Saturday, March 17" },
+      { label: "Named on the slip", value: "Shirley Johnstone, Virginia Kent, Sibyl Lords, Burt Lyon" },
+    ],
+    photo: "crowning-1934",
+    photos: ["crowned-1934", "orchard-trees-1934", "orchard-valley-1934", "slip-1934"],
+    sources: [
+      { label: "San Francisco Examiner negative file 92260.05, with assignment slip" },
+      ia("Los Gatos High School yearbook, 1934", "classmates-yearbook-6207-1934-los-gatos-high-school"),
+    ],
   },
   1935: {
     status: "held",

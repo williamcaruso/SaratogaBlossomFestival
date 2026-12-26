@@ -31,7 +31,7 @@ uncertain the text says so; please keep it that way.
 
 ## Assets
 
-- `assets/` — the original source files (scans, photos, film). Not served.
+- `assets/` — the original source files (scans, photos, film), named for preservation. Not served. See `assets/INVENTORY.md`.
 - `public/archive/` — web-ready copies: `photos/`, `programs/` (one JPEG per
   page of the program PDF) and `film/`.
 

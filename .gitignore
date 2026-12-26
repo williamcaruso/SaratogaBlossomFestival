@@ -40,11 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw source assets (large; web copies live in public/archive)
-/assets/*.pdf
-/assets/*.mov
-/assets/View*.jpeg
-/assets/DeliveryManagerServlet.jpeg
+# raw source assets too large for the repository (see assets/INVENTORY.md)
+/assets/programs/*.pdf
+/assets/film/*.mov
+/assets/photographs/1913_*andrew-p-hill*.jpeg
+/assets/photographs/undated_orchard-road-in-bloom_source-unconfirmed.jpeg
 
 # private reference copies of other people's web pages (the repo is public)
 /assets/research/web/

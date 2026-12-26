@@ -2,7 +2,7 @@ import type { Roll } from "./types";
 
 /**
  * Committee rolls, transcribed from the original printed programs in
- * /assets/SaratogaBlossomFestival.pdf. Spellings follow the printed page.
+ * /assets/programs/1902-1913_blossom-festival-programs_three-originals_scan.pdf. Spellings follow the printed page.
  */
 export const ROLLS: Roll[] = [
   {

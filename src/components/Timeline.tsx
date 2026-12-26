@@ -99,6 +99,8 @@ export function Timeline() {
 function Entry({ f }: { f: Festival }) {
   const isHeld = f.status === "held";
   const ph = f.photo ? photo(f.photo) : null;
+  const more = (f.photos ?? []).map(photo);
+  const set = ph ? [ph, ...more] : more;
   const pr = f.program ? program(f.program) : null;
 
   return (
@@ -185,14 +187,25 @@ function Entry({ f }: { f: Festival }) {
 
             {ph && (
               <figure className="mt-6 max-w-xl">
-                <Zoomable plates={[ph]} className="w-full">
+                <Zoomable plates={set} className="w-full">
                   <span data-reveal="image" style={{ "--i": 4 } as CSSProperties} className="block overflow-hidden bg-paper-deep">
                     <Image src={ph.src} width={ph.w} height={ph.h} alt={ph.alt} sizes="(min-width: 768px) 576px, 90vw" className="photo h-auto w-full" />
                   </span>
                 </Zoomable>
                 <figcaption data-reveal style={{ "--i": 6 } as CSSProperties} className="mt-2 text-[0.92rem] leading-snug text-ink-faint">
-                  {ph.caption} <span className="whitespace-nowrap">— {ph.credit}</span>
+                  {ph.caption} <span>— {ph.credit}</span>
                 </figcaption>
+                {more.length > 0 && (
+                  <div data-reveal style={{ "--i": 6 } as CSSProperties} className="mt-3 grid grid-cols-4 gap-2">
+                    {more.map((m, k) => (
+                      <Zoomable key={m.src} plates={set} start={k + 1} className="w-full">
+                        <span className="block aspect-[4/3] overflow-hidden bg-paper-deep">
+                          <Image src={m.src} width={m.w} height={m.h} alt={m.alt} sizes="150px" className="photo h-full w-full object-cover" />
+                        </span>
+                      </Zoomable>
+                    ))}
+                  </div>
+                )}
               </figure>
             )}
 

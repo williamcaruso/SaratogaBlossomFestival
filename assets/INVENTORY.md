@@ -1,0 +1,79 @@
+# Asset inventory
+
+The original source files for the museum, kept as received. Nothing here is served to visitors; the web-sized copies the site uses live in `public/`.
+
+## Naming
+
+`date_subject_creator-or-source_identifier.ext`
+
+- **Date** comes first so files sort in time order: `1934-03-17`, `1913`, `1910s`, `c1902` (circa), or `undated`.
+- **Identifier** keeps the holding institution's own catalogue or negative number wherever one exists, so a file can always be traced back.
+- Lower case, hyphens within a part, underscores between parts. Files are never edited; crops and conversions are made as new files in `public/`.
+
+## Folders
+
+- `programs/` — scans of original printed programs
+- `photographs/` — photographs, postcards and posters
+- `film/` — moving images
+- `orchard-today/` — present-day photographs of the Heritage Orchard
+- `research/` — transcripts of newspaper and magazine articles; `research/web/` holds private captures of web pages we cite
+
+## Files
+
+### film/
+
+| File | Received as | What it is | Date | Creator / source | Used on the site as |
+|---|---|---|---|---|---|
+| `1920s_blossom-festival-saratoga-and-palo-alto_oddball-films-90003-12801-11_preview.mov` | `90003_12801_11.mov` | “1920s Blossom Festival in Saratoga and the Town of Palo Alto”; preview copy with burned-in reference | 1920s | Oddball Films, clip 90003_12801_11 | public/archive/film/festival-crowd.mp4 |
+| `1931-03_saratoga-blossom-festival_california-pioneers-film-archive.mov` | `Saratoga1931.mov` | Home-movie footage of the March 1931 festival | March 1931 | Pioneers Film Archive, California Pioneers of Santa Clara County; donated by James Carter | public/archive/film/saratoga-1931.mp4 |
+### orchard-today/
+
+| File | Received as | What it is | Date | Creator / source | Used on the site as |
+|---|---|---|---|---|---|
+| `heritage-orchard_somesh-kumar_01_autumn-rows.jpg` | `unnamed.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/autumn-rows.jpg |
+| `heritage-orchard_somesh-kumar_02_autumn-path.jpg` | `unnamed-2.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/autumn-path.jpg |
+| `heritage-orchard_somesh-kumar_03_rows-mountains.jpg` | `unnamed-3.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/rows-mountains.jpg |
+| `heritage-orchard_somesh-kumar_04.jpg` | `unnamed-4.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | Not used |
+| `heritage-orchard_somesh-kumar_05_blossom-close.jpg` | `unnamed-5.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/blossom-close.jpg |
+| `heritage-orchard_somesh-kumar_06.jpg` | `unnamed-6.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | Not used |
+| `heritage-orchard_somesh-kumar_07_blossom-sky.jpg` | `unnamed-7.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/blossom-sky.jpg |
+| `heritage-orchard_somesh-kumar_08.jpg` | `unnamed-8.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | Not used |
+| `heritage-orchard_somesh-kumar_09.jpg` | `unnamed-9.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | Not used |
+| `heritage-orchard_somesh-kumar_10_spring-grass.jpg` | `unnamed-10.jpg` | Saratoga Heritage Orchard, present day | Recent, undated | Somesh Kumar (downloaded from Google) | public/today/spring-grass.jpg |
+### photographs/
+
+| File | Received as | What it is | Date | Creator / source | Used on the site as |
+|---|---|---|---|---|---|
+| `1910s_festival-parade-covered-wagons-lumber-street_saratoga-historical-foundation.jpeg` | `images-2.jpeg` | Festival parade with ox-drawn covered wagons on Lumber Street (Big Basin Way) | 1910s | Courtesy Saratoga Historical Foundation | public/archive/photos/parade-wagons.jpg |
+| `1910s_festival-parade-covered-wagons-lumber-street_saratoga-historical-foundation_caption-overlay.jpeg` | `images.jpeg` | Same parade photograph, wider crop, with a caption printed over it | 1910s | Courtesy Saratoga Historical Foundation | Not used (kept for its caption) |
+| `1913_phelan-residence-from-orchards_andrew-p-hill_csl-2010-5379.jpeg` | `View 1. Phelan's residence (2010-5379) .jpeg` | “View 1. Phelan's residence”: Villa Montalvo across blossoming orchards | 1913 | Andrew P. Hill; Sempervirens Club of California collection, California State Library, 2010-5379 | public/archive/photos/phelan-montalvo-1913.jpg |
+| `1913_saratoga-foothills_andrew-p-hill_csl-2010-5380.jpeg` | `View 2. Saratoga foothills (2010-5380).jpeg` | “View 2. Saratoga foothills”: an orchard home, with Phelan's villa in the distance | 1913 | Andrew P. Hill; Sempervirens Club of California collection, California State Library, 2010-5380 | public/archive/photos/foothills-1913.jpg |
+| `1914_blossom-festival-parade-float_real-photo-postcard_dealer-scan.jpg` | `s-l1600-4.jpg` | Real-photo postcard inscribed “Blossom Festival – Saratoga 1914”: a ship float hung with American flags. Dealer's scan with watermark | 1914 | Photographer's mark “W” in a circle; scan from a postcard dealer's listing | public/archive/photos/1914-float.jpg |
+| `1917_blossom-day-automobile-party_real-photo-postcard_dealer-scan.jpg` | `s-l1600-5.jpg` | Real-photo postcard inscribed “Blossom Day, Saratoga 1917”: the same party and automobile from further back, in an orchard. Dealer's scan with watermark | 1917 | Photographer's mark “W” in a circle; scan from a postcard dealer's listing | public/archive/photos/1917-auto-party.jpg |
+| `1917_blossom-day-candy-kids-automobile_real-photo-postcard_dealer-scan.jpg` | `s-l1600.jpg` | Real-photo postcard inscribed “Blossom Day, ‘Candy Kids’, Saratoga 1917”: women with baskets around an open automobile. Dealer's scan with watermark | 1917 | Photographer's mark “W” in a circle; scan from a postcard dealer's listing | public/archive/photos/1917-candy-kids.jpg |
+| `1919-04-05_festival-chorus_e-r-freeman_book-reproduction.jpeg` | `images-7.jpeg` | The Festival Chorus in the grandstand; photographed from a printed book | April 5, 1919 | E. R. Freeman; reproduced from a published history | public/archive/photos/1919-chorus.jpg |
+| `1919-04-05_festival-crowd-and-band_e-r-freeman_book-reproduction.jpeg` | `images-6.jpeg` | The crowd and the San José Municipal Band; photographed from a printed book | April 5, 1919 | E. R. Freeman; reproduced from a published history | public/archive/photos/1919-crowd.jpg |
+| `1925_santa-clara-county-orchards-in-bloom.jpeg` | `1925-Santa-Clara-County-Orchards-in-bloom-1024x815.jpeg` | Orchard rows in bloom, Santa Clara County | 1925 | Unknown | public/archive/photos/orchards-1925.jpg |
+| `1934-03-17_sf-examiner_92260-05/1934-03-17_blossom-week-saratoga_sf-examiner_csfex092260-05-00_assignment-slip.jpg` | `005-Csfex092260_05_00_k.jpg` | Photographer's assignment slip no. 833: “Blossom Week festival at Saratoga — Shirley Johnstone; Virginia Kent, Shirley Johnstone, Sibyl Lords and Burt Lyon.” Sat. Mar. 17, 1934, out 10:15, in 4:30 | March 17, 1934 | H. Ellwood, San Francisco Examiner; negative file 92260.05 | public/archive/photos/1934-slip.jpg |
+| `1934-03-17_sf-examiner_92260-05/1934-03-17_blossom-week-saratoga_sf-examiner_csfex092260-05-01_orchard-view.jpg` | `004-Csfex092260_05_01_k.jpg` | Orchard in bloom across the valley floor (negative) | March 17, 1934 | H. Ellwood, San Francisco Examiner; negative file 92260.05 | public/archive/photos/1934-orchard-valley.jpg |
+| `1934-03-17_sf-examiner_92260-05/1934-03-17_blossom-week-saratoga_sf-examiner_csfex092260-05-02_crowning.jpg` | `003-Csfex092260_05_02_k.jpg` | A man sets a crown on a seated young woman among blossoming trees, two women beside them (negative) | March 17, 1934 | H. Ellwood, San Francisco Examiner; negative file 92260.05 | public/archive/photos/1934-crowning.jpg |
+| `1934-03-17_sf-examiner_92260-05/1934-03-17_blossom-week-saratoga_sf-examiner_csfex092260-05-03_orchard-trees.jpg` | `002-Csfex092260_05_03_k.jpg` | Blossoming trees, close view (negative) | March 17, 1934 | H. Ellwood, San Francisco Examiner; negative file 92260.05 | public/archive/photos/1934-orchard-trees.jpg |
+| `1934-03-17_sf-examiner_92260-05/1934-03-17_blossom-week-saratoga_sf-examiner_csfex092260-05-04_shirley-johnstone.jpg` | `001-Csfex092260_05_04_k.jpg` | A young woman in a crown and white gown stands among the blossoms while a man holds a branch aside (negative) | March 17, 1934 | H. Ellwood, San Francisco Examiner; negative file 92260.05 | public/archive/photos/1934-crowned.jpg |
+| `c1902_birdseye-view-saratoga-blossom-festival-day_mrs-hare_chs-45523.jpeg` | `CHS-45523.jpeg` | Bird's-eye view of Saratoga on Blossom Festival Day, April 8 | c. 1902 (catalogued c. 1900) | Mrs. Hare; California Historical Society, CHS-45523 | public/archive/photos/birdseye-1900s.jpg |
+| `undated_blossom-festival-poster_signed-haste.jpeg` | `blossom-fest.jpeg` | Color promotional poster, “Blossom Festival, Saratoga, Santa Clara County” | Undated | Signed “Haste” | public/archive/photos/poster.jpg |
+| `undated_blossoms-saratoga-postcard_tucker-photo.jpeg` | `images-5.jpeg` | Real-photo postcard “Blossoms, Saratoga”: a walker on an orchard path | Undated | Tucker Photo | public/archive/photos/blossoms-postcard.jpg |
+| `undated_children-procession-saratoga-avenue_arcadia-postcard_back.jpg` | `s-l1600-3.jpg` | Back of the same postcard, with its printed caption and credit | Card © 2009 | Arcadia Publishing | Caption source only |
+| `undated_children-procession-saratoga-avenue_arcadia-postcard_front.jpg` | `s-l1600-2.jpg` | Oak Street School children parading to the festival along Saratoga Avenue; modern postcard, front | Undated photograph; card © 2009 | Saratoga History Museum; Arcadia Publishing postcard from Images of America: Saratoga | public/archive/photos/children-procession.jpg |
+| `undated_children-procession-saratoga-avenue_arcadia-postcard_front_small.jpeg` | `images-3.jpeg` | Smaller copy of the same postcard front | Undated | As above | Superseded by the larger scan |
+| `undated_interurban-cars-at-saratoga.jpeg` | `images-4.jpeg` | Electric interurban cars and a festival crowd at Saratoga | Undated | Unknown | public/archive/photos/interurban.jpg |
+| `undated_orchard-road-in-bloom_source-unconfirmed.jpeg` | `DeliveryManagerServlet.jpeg` | A dirt road through an orchard in bloom, with misty ridges behind | Undated | Not yet confirmed (downloaded from a library catalogue) | public/archive/photos/orchard-road.jpg |
+| `undated_pack-burros-in-saratoga-village.jpeg` | `historic-downtown.jpeg` | Pack burros in the village street | Undated | Unknown | public/archive/photos/downtown-burros.jpg |
+### programs/
+
+| File | Received as | What it is | Date | Creator / source | Used on the site as |
+|---|---|---|---|---|---|
+| `1902-1913_blossom-festival-programs_three-originals_scan.pdf` | `SaratogaBlossomFestival.pdf` | Scan of three original printed programs: 1902 (pp. 1–2), 1912 (pp. 3–12), 1913 (pp. 13–16) | 1902, 1912, 1913 | Saratoga Improvement Society / Association; organizers' collection | public/archive/programs/p1–p16.jpg |
+
+## Not in the public repository
+
+The large originals (the program PDF, both films, the two State Library scans and the orchard-road scan) and `research/web/` are excluded from git. Keep a separate backup of them.

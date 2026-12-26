@@ -24,6 +24,8 @@ export type Festival = {
   people?: { role: string; names: string }[];
   /** id of a photo in content/archive.ts */
   photo?: string;
+  /** More photos for the same year, shown beside the first. */
+  photos?: string[];
   /** id of a program in content/archive.ts */
   program?: string;
   /** Show a link to the film in the archive. */
