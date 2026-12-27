@@ -1,1 +1,305 @@
-[]
+[
+ {
+  "id": "a1939",
+  "group": "aerial",
+  "year": "1939",
+  "area": "Saratoga and Quito",
+  "label": "Fairchild Aerial Surveys for the U.S. Department of Agriculture, 1939",
+  "fit": "Six frames from the 1939 flight, each fitted to between seven and ten road junctions that still exist, to within about 30 metres on the valley floor (70 metres on the village frame). In the hills, where there are no junctions to fit, it can be 100 to 200 metres off.",
+  "parts": [
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-quito-east.jpg",
+    "corners": [
+     [
+      -122.035824,
+      37.267626
+     ],
+     [
+      -121.993612,
+      37.294526
+     ],
+     [
+      -121.959958,
+      37.261854
+     ],
+     [
+      -122.00217,
+      37.234953
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-quito-saratoga-ave.jpg",
+    "corners": [
+     [
+      -122.047066,
+      37.282736
+     ],
+     [
+      -122.004588,
+      37.307927
+     ],
+     [
+      -121.972613,
+      37.273195
+     ],
+     [
+      -122.015091,
+      37.248004
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-saratoga-nw.jpg",
+    "corners": [
+     [
+      -122.094451,
+      37.272803
+     ],
+     [
+      -122.049347,
+      37.299562
+     ],
+     [
+      -122.016227,
+      37.264524
+     ],
+     [
+      -122.061332,
+      37.237766
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-saratoga-se-montalvo.jpg",
+    "corners": [
+     [
+      -122.069765,
+      37.248214
+     ],
+     [
+      -122.027225,
+      37.27623
+     ],
+     [
+      -121.994017,
+      37.240693
+     ],
+     [
+      -122.036558,
+      37.212677
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-sunnyvale-saratoga-rd.jpg",
+    "corners": [
+     [
+      -122.058263,
+      37.293718
+     ],
+     [
+      -122.01585,
+      37.319374
+     ],
+     [
+      -121.983881,
+      37.2851
+     ],
+     [
+      -122.026294,
+      37.259443
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1939-aerial-fairchild-saratoga-village.jpg",
+    "corners": [
+     [
+      -122.08202,
+      37.262315
+     ],
+     [
+      -122.037925,
+      37.287778
+     ],
+     [
+      -122.005918,
+      37.251312
+     ],
+     [
+      -122.050013,
+      37.225848
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a1948",
+  "group": "aerial",
+  "year": "1948",
+  "area": "Saratoga to Los Gatos",
+  "label": "California Division of Forestry flight, 1948",
+  "fit": "Five frames, fitted to road junctions to within about 30 metres on the valley floor. The two hill frames are rough: expect up to 150 metres off there.",
+  "parts": [
+   {
+    "src": "/archive/maps/aerial/1948-aerial-cdf-saratoga-south-montalvo.jpg",
+    "corners": [
+     [
+      -122.053919,
+      37.254956
+     ],
+     [
+      -121.999997,
+      37.25868
+     ],
+     [
+      -121.996972,
+      37.21493
+     ],
+     [
+      -122.050894,
+      37.211206
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1948-aerial-cdf-saratoga-west-hills.jpg",
+    "corners": [
+     [
+      -122.086425,
+      37.274172
+     ],
+     [
+      -122.035357,
+      37.274656
+     ],
+     [
+      -122.035767,
+      37.23277
+     ],
+     [
+      -122.086835,
+      37.232286
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1948-aerial-cdf-quito-east.jpg",
+    "corners": [
+     [
+      -122.019416,
+      37.281065
+     ],
+     [
+      -121.965969,
+      37.283028
+     ],
+     [
+      -121.963682,
+      37.241118
+     ],
+     [
+      -122.017129,
+      37.239154
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1948-aerial-cdf-saratoga-north.jpg",
+    "corners": [
+     [
+      -122.052774,
+      37.293311
+     ],
+     [
+      -121.99939,
+      37.294181
+     ],
+     [
+      -121.997536,
+      37.250381
+     ],
+     [
+      -122.050919,
+      37.249511
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1948-aerial-cdf-saratoga-village.jpg",
+    "corners": [
+     [
+      -122.053103,
+      37.27446
+     ],
+     [
+      -121.999634,
+      37.274445
+     ],
+     [
+      -121.999141,
+      37.232087
+     ],
+     [
+      -122.05261,
+      37.232102
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a1956",
+  "group": "aerial",
+  "year": "1956",
+  "area": "Village and north",
+  "label": "Aero Service for the U.S. Department of Agriculture, 1956",
+  "fit": "Two frames covering the village and the land north of it, fitted to road junctions to within about 25 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/aerial/1956-aerial-usda-saratoga-north.jpg",
+    "corners": [
+     [
+      -122.066971,
+      37.286879
+     ],
+     [
+      -122.01156,
+      37.287305
+     ],
+     [
+      -122.011252,
+      37.244063
+     ],
+     [
+      -122.066663,
+      37.243637
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/aerial/1956-aerial-usda-saratoga-village.jpg",
+    "corners": [
+     [
+      -122.068153,
+      37.271453
+     ],
+     [
+      -122.012616,
+      37.272065
+     ],
+     [
+      -122.012829,
+      37.229002
+     ],
+     [
+      -122.068365,
+      37.22839
+     ]
+    ]
+   }
+  ]
+ }
+]

@@ -32,6 +32,24 @@ export const partsOf = (o: Overlay) => o.parts ?? (o.src && o.corners ? [{ src: 
 
 const OWNERS: Omit<Overlay, "group">[] = [
   {
+    id: "1876",
+    area: "Saratoga and west",
+    year: "1876",
+    label: "Thompson & West farm map",
+    src: `${P}/aerial/1876-thompson-west-farm-map-4-saratoga-crop.jpg`,
+    corners: [[-122.11626, 37.308441], [-121.995038, 37.309421], [-121.994466, 37.244503], [-122.115688, 37.243523]],
+    fit: "Fitted to eight survey section corners north and west of the village, to within about 30 metres there. The village and the rancho land south-east of it have no such corners, and the map may be 100 to 150 metres off.",
+  },
+  {
+    id: "1885v",
+    area: "Village and east",
+    year: "1885",
+    label: "Brainard farm map, vicinity of Saratoga",
+    src: `${P}/aerial/1885-brainard-atlas-map-vicinity-of-saratoga.jpg`,
+    corners: [[-122.036734, 37.283869], [-121.996772, 37.283003], [-121.995393, 37.237765], [-122.035356, 37.238631]],
+    fit: "A hand-drawn map, fitted to seven present-day road junctions, to within about 45 metres. Two of the junctions rest on our reading of which road is which.",
+  },
+  {
     id: "1885lg",
     area: "Los Gatos side",
     year: "1885",

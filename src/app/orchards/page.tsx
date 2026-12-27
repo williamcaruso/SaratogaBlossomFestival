@@ -73,7 +73,7 @@ export default function OrchardsPage() {
           </div>
           <p className="mt-3 max-w-3xl text-[0.86rem] leading-snug text-ink-faint">
             Lot lines: County of Santa Clara, public parcel data, 2026. Survey sections: U.S.
-            Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Lot lines
+            Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Aerial photographs of 1939, 1948 and 1956: UC Santa Barbara Library, Special Research Collections. Lot lines
             are shown for comparison only and carry no owner information.
           </p>
         </section>
@@ -83,8 +83,8 @@ export default function OrchardsPage() {
             All ten maps and aerials
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
-            Each sheet on its own, at full size. The two aerial photographs and two of the
-            early maps are not yet lined up with the modern map, so they appear only here.
+            Ten of the sheets on their own, at full size, for reading the names and the
+            fine print.
           </p>
           <div className="mt-8" />
           <MapViewer maps={MAPS} />

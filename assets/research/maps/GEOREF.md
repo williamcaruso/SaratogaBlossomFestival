@@ -45,3 +45,12 @@ Mercator on NAD27 for 1991); `_scripts/topo_overlays.py` crops each sheet to its
 lon -122.17..-121.93, lat 37.20..37.345, and converts the crop's corners to WGS84 with the local
 NAD27 shift (lon -0.00106, lat -0.00007). Checked by eye against the present street map for the
 1895 and 1991 sets; roads coincide.
+
+## Aerials of 1939, 1948 and 1956, the 1876 farm map and Brainard's "vicinity" sheet, added 2026-12-27
+
+Fitted by road junctions (aerials, Brainard) or survey section corners (1876), least-squares affine.
+Thirteen frames good, two 1948 hill frames rough, one 1939 hill frame (286-98) failed and is not shown.
+Maximum residuals: 1939 20 to 69 m; 1948 20 to 44 m; 1956 12 to 26 m; 1876 29 m; Brainard 44 m.
+Hill parts of the frames have no control and may be 100 to 200 m off. The 1939 frames are rotated
+about 35 degrees. Web copies are in `public/archive/maps/aerial/`; corners are in
+`src/content/overlays-aerial.json` and `src/content/overlays.ts`.
