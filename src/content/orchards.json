@@ -494,7 +494,7 @@
    "walnuts"
   ],
   "years": "c.1870-c.2013",
-  "notes": "Purchase date conflicts: SHF newsletter says 1920; the city's 2009 record says 'in the 1920s'; the 1993 survey says the family 'purchased the ranch from earlier owners in the 1940's'. The 1993 survey calls it 'the remains of a large fruit ranch first developed in the 1870's'. Citrus and walnuts were on additional land the family bought later (location not stated). Before buying, Angelo worked in the Saratoga orchards of Henry Guinchard, whose daughter he married in 1917 (Guinchard orchard not located). Harry later replaced the prunes and apricots with grapes and bottled under a 'Bellicitti Vineyard' label; the land 'stands vacant' in 2013.",
+  "notes": "Purchase date conflicts: SHF newsletter says 1920; the city's 2009 record says 'in the 1920s'; the 1993 survey says the family 'purchased the ranch from earlier owners in the 1940's'. The 1993 survey calls it 'the remains of a large fruit ranch first developed in the 1870's'. Citrus and walnuts were on additional land the family bought later (location not stated). Before buying, Angelo worked in the Saratoga orchards of Henry Guinchard, whose daughter he married in 1917 (see the Guinchard orchard entry). Harry later replaced the prunes and apricots with grapes and bottled under a 'Bellicitti Vineyard' label; the land 'stands vacant' in 2013.",
   "sources": [
    {
     "label": "Saratoga Historical Foundation newsletter, September 2013",
@@ -3290,6 +3290,33 @@
    "lon": -121.98411,
    "lat": 37.30679,
    "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
+ },
+ {
+  "name": "Guinchard orchard (Wardell Road)",
+  "owners": [
+   "Henry Guinchard (by 1917)"
+  ],
+  "where": "Believed to be the land of the present Guichard Vineyard, 21130 Wardell Road, in the hills north-west of the village.",
+  "placed": "approximate",
+  "acres": null,
+  "crops": [
+   "orchard fruits (kinds not recorded)"
+  ],
+  "cats": [],
+  "years": "by 1917-1920+",
+  "notes": "Angelo Bellicitti worked in Henry Guinchard's Saratoga orchards, married his daughter Isabelle in 1917 and left in 1920 for his own ranch on Marshall Lane. The Wardell Road location comes from local knowledge passed to the museum, not from a document: no map or record read so far letters the name there, and the 1890 county map shows that ground under other owners. The family name is spelled Guinchard in the Historical Foundation newsletter and Guichard on the vineyard today. See also Bellicitti Ranch.",
+  "sources": [
+   {
+    "label": "Saratoga Historical Foundation newsletter, September 2013",
+    "url": "https://www.saratogahistory.com/newsletters/2013_September.pdf",
+    "quote": "In 1920, he left the Guinchard orchard and purchased about 20 acres at 18500 Marshall Lane in Saratoga, part of the original Rancho Quito grant."
+   }
+  ],
+  "pin": {
+   "lon": -122.04219,
+   "lat": 37.2821,
+   "basis": "Placed at the present-day address from local knowledge (not yet confirmed in a source)"
   }
  },
  {
