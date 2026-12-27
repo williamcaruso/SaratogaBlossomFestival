@@ -205,6 +205,22 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
   }, [ready, which, opacity, lots, sections, pins, base, overlays]);
 
   const current = overlays.find((o) => o.id === which);
+  /** Choose a sheet and, when it lies off screen, move the map to it. */
+  const pick = (o: (typeof overlays)[number]) => {
+    setWhich(o.id);
+    const m = map.current;
+    if (!m) return;
+    const lons = o.corners.map((c) => c[0]);
+    const lats = o.corners.map((c) => c[1]);
+    const w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
+    const v = m.getBounds();
+    const centre: [number, number] = [(w + e) / 2, (s + n) / 2];
+    const inView = v.contains(centre) && (v.contains([w, n]) || v.contains([e, s]) || v.contains([w, s]) || v.contains([e, n]));
+    if (!inView) {
+      const still = document.documentElement.classList.contains("still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      m.fitBounds([[w, s], [e, n]], { padding: 24, duration: still ? 0 : 900, essential: false });
+    }
+  };
   const chip = (on: boolean) =>
     `rounded-full border px-3.5 py-2 text-left transition-colors duration-300 ${
       on ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink hover:text-ink"
@@ -218,8 +234,9 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
           <legend className="label text-ink-faint">Lay an old map over today</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {overlays.map((o) => (
-              <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => setWhich(o.id)} className={chip(which === o.id)}>
+              <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => pick(o)} className={chip(which === o.id)}>
                 <span className="display block text-[1.1rem] leading-none tabular-nums">{o.year}</span>
+                <span className="label mt-1 block text-[0.58rem]">{o.area}</span>
               </button>
             ))}
             <button type="button" aria-pressed={which === null} onClick={() => setWhich(null)} className={chip(which === null)}>

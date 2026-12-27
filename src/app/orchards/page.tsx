@@ -59,7 +59,7 @@ export default function OrchardsPage() {
             Then, over now
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
-            Four of the old maps have been lined up with the ground as it is today. Fade one
+            Six of the old maps have been lined up with the ground as it is today. Fade one
             in over the present-day aerial photograph, switch on today&rsquo;s lot lines, and
             see whose orchard a street now runs through. The old maps print each owner&rsquo;s
             name and boundary; tap a pink marker for what the orchard grew, and follow it
@@ -77,11 +77,11 @@ export default function OrchardsPage() {
 
         <section aria-labelledby="maps" className="mt-24">
           <h2 id="maps" className="display text-[clamp(1.9rem,4vw,3rem)]">
-            All eight maps and aerials
+            All ten maps and aerials
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
-            Each sheet on its own, at full size. The two aerial photographs and the two
-            earliest maps are not yet lined up with the modern map, so they appear only here.
+            Each sheet on its own, at full size. The two aerial photographs and two of the
+            early maps are not yet lined up with the modern map, so they appear only here.
           </p>
           <div className="mt-8" />
           <MapViewer maps={MAPS} />

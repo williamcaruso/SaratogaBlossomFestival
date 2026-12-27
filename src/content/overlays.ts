@@ -8,6 +8,8 @@ export type Overlay = {
   id: string;
   year: string;
   label: string;
+  /** Short name of the area covered, shown on the button. */
+  area: string;
   src: string;
   corners: [[number, number], [number, number], [number, number], [number, number]];
   /** How closely the fit matched its reference points. */
@@ -18,7 +20,26 @@ const P = "/archive/maps";
 
 export const OVERLAYS: Overlay[] = [
   {
+    id: "1885lg",
+    area: "Los Gatos side",
+    year: "1885",
+    label: "Brainard farm map, Los Gatos and vicinity",
+    src: `${P}/1885-brainard-los-gatos.jpg`,
+    corners: [[-121.998904, 37.256491], [-121.956198, 37.256305], [-121.955884, 37.209513], [-121.99859, 37.209699]],
+    fit: "A hand-drawn map, fitted to five present-day road junctions. Expect it to be within about 30 metres near them and up to 150 metres off elsewhere.",
+  },
+  {
+    id: "1886q",
+    area: "Quito",
+    year: "1886",
+    label: "Brainard farm map, the old Quito rancho",
+    src: `${P}/1886-brainard-quito.jpg`,
+    corners: [[-122.010467, 37.325425], [-121.945264, 37.326606], [-121.943313, 37.254061], [-122.008517, 37.252881]],
+    fit: "A hand-drawn map, fitted to eight present-day road junctions, to within about 70 metres.",
+  },
+  {
     id: "1888",
+    area: "West hills",
     year: "1888",
     label: "Brainard farm map, west and south of the village",
     src: `${P}/1888-brainard-saratoga-park.jpg`,
@@ -27,6 +48,7 @@ export const OVERLAYS: Overlay[] = [
   },
   {
     id: "1890",
+    area: "All Saratoga",
     year: "1890",
     label: "Official county map, owners from the 1889 tax list",
     src: `${P}/1890-herrmann.jpg`,
@@ -35,6 +57,7 @@ export const OVERLAYS: Overlay[] = [
   },
   {
     id: "1914",
+    area: "All Saratoga",
     year: "1914",
     label: "County map, owners from the 1914 tax list",
     src: `${P}/1914-mcmillan.jpg`,
@@ -43,6 +66,7 @@ export const OVERLAYS: Overlay[] = [
   },
   {
     id: "1953",
+    area: "Valley floor",
     year: "1953",
     label: "USGS survey map, orchards in green",
     src: `${P}/1953-usgs.jpg`,
