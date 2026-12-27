@@ -62,7 +62,8 @@ export default function OrchardsPage() {
             Four of the old maps have been lined up with the ground as it is today. Fade one
             in over the present-day aerial photograph, switch on today&rsquo;s lot lines, and
             see whose orchard a street now runs through. The old maps print each owner&rsquo;s
-            name and boundary; tap a pink marker for what the orchard grew.
+            name and boundary; tap a pink marker for what the orchard grew, and follow it
+            down to the registry for the sources.
           </p>
           <div className="mt-8">
             <InteractiveMap overlays={OVERLAYS} orchards={entries} />
@@ -92,15 +93,18 @@ export default function OrchardsPage() {
           </h2>
           <div className="mt-4 max-w-2xl space-y-4 text-ink-soft">
             <p>
-              Each entry is drawn from a period source: the owners&rsquo; maps above, the
-              county histories of 1888 and 1922, and Brainard&rsquo;s farm-by-farm tree counts.
-              Open an entry to read the passage it rests on.
+              Each entry is drawn from a source you can check: the owners&rsquo; maps above,
+              Brainard&rsquo;s farm-by-farm tree counts, the county histories of 1888 and 1922,
+              the farm press and directories of the day, and the city&rsquo;s heritage
+              inventory. Open an entry to read the passages it rests on, or press
+              &ldquo;Show on the map&rdquo; to see where it stood.
             </p>
             <p>
-              It is a beginning, not a census. The sources name the large ranches and the
-              families who paid for a biography; hundreds of small family orchards left
-              fainter traces, and almost nothing here is later than 1922. Names on the maps
-              are as we read them and may be misread.
+              It is a beginning, not a census. The sources favour the large ranches and the
+              families who paid for a biography; many small family orchards left fainter
+              traces, and the growers of the 1920s to 1950s are still thinly covered. Names
+              and figures read off the maps and the hand-set atlas pages are as we read them
+              and may be misread.
             </p>
           </div>
           <div className="mt-10">

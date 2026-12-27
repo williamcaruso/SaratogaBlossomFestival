@@ -1,0 +1,538 @@
+[
+ {
+  "name": "Glen Una Ranch (Handy ranch; later the Hume ranch)",
+  "map": "1914",
+  "x": 1740,
+  "y": 2320,
+  "label_as_read": "G. W. Hume Co. [160] (sec. 13); also G. W. Hume 80 and Geo. W. Hume Co. 70.6 to the north",
+  "confident": true
+ },
+ {
+  "name": "San Tomas Orchard",
+  "map": "1914",
+  "x": 2850,
+  "y": 200,
+  "label_as_read": "Mrs. M. M. & F. Mitchell 95.",
+  "confident": true
+ },
+ {
+  "name": "Wakefield Ranch",
+  "map": "1914",
+  "x": 2490,
+  "y": 690,
+  "label_as_read": "L. H. Wakefield",
+  "confident": true
+ },
+ {
+  "name": "Henry C. Hogg ranch",
+  "map": "1914",
+  "x": 1730,
+  "y": 450,
+  "label_as_read": "Est. H. Hogg",
+  "confident": true
+ },
+ {
+  "name": "Dr. Robert L. Hogg orchard",
+  "map": "1914",
+  "x": 1840,
+  "y": 540,
+  "label_as_read": "R. C. Hogg 22.3 (initial C., not L.; acreage 22.3 against 30)",
+  "confident": false
+ },
+ {
+  "name": "Lawrence Russell orchard",
+  "map": "1914",
+  "x": 1415,
+  "y": 340,
+  "label_as_read": "L. Russell 79.5",
+  "confident": true
+ },
+ {
+  "name": "Rawdon Dell",
+  "map": "1914",
+  "x": 1975,
+  "y": 430,
+  "label_as_read": "John Smith 32 (common name; matched on name and acreage; the 1890 map has J. H. & S. Ellsworth 56.63 on this side of Saratoga Avenue, and the city file makes Smith successor to the Ellsworths)",
+  "confident": false
+ },
+ {
+  "name": "Carmichael orchards",
+  "map": "1914",
+  "x": 1400,
+  "y": 790,
+  "label_as_read": "N. Carmichael 20",
+  "confident": true
+ },
+ {
+  "name": "La Cresta (Paul Masson Mountain Winery); earlier the Rodoni place",
+  "map": "1914",
+  "x": 240,
+  "y": 1240,
+  "label_as_read": "Paul Masson Champ. Co 160",
+  "confident": true
+ },
+ {
+  "name": "Villa Montalvo",
+  "map": "1914",
+  "x": 1620,
+  "y": 2050,
+  "label_as_read": "James Phelan 80",
+  "confident": true
+ },
+ {
+  "name": "Farwell ranch (later Blaney)",
+  "map": "1914",
+  "x": 1905,
+  "y": 1300,
+  "label_as_read": "C. D. Blaney 68.2",
+  "confident": true
+ },
+ {
+  "name": "John Cox farm",
+  "map": "1914",
+  "x": 2000,
+  "y": 120,
+  "label_as_read": "John Cox. 123.",
+  "confident": true
+ },
+ {
+  "name": "Loyst Brothers ranch",
+  "map": "1914",
+  "x": 690,
+  "y": 540,
+  "label_as_read": "A. J. Loyst 65 (with L. J. 54.2 and J. W. 64 to the west)",
+  "confident": true
+ },
+ {
+  "name": "Corpstein ranch",
+  "map": "1914",
+  "x": 1000,
+  "y": 170,
+  "label_as_read": "J. P. Corpstein 40 / L. Corpstein 40 / J. Corpstein 40 / A. Cor. 40 (centre of the four)",
+  "confident": true
+ },
+ {
+  "name": "Odd Fellows Home tract",
+  "map": "1914",
+  "x": 2500,
+  "y": 1300,
+  "label_as_read": "Odd Fellows Home of Cal. 80",
+  "confident": true
+ },
+ {
+  "name": "Saratoga Park (Haswell place; incl. the 'John Brown place')",
+  "map": "1888",
+  "x": 1540,
+  "y": 2560,
+  "label_as_read": "F. B. Haswell (with the Saratoga Park lots to the west)",
+  "confident": true
+ },
+ {
+  "name": "Springer Brothers orchard",
+  "map": "1888",
+  "x": 1790,
+  "y": 230,
+  "label_as_read": "Springer Bros.",
+  "confident": true
+ },
+ {
+  "name": "O. B. Kimball orchard",
+  "map": "1888",
+  "x": 1600,
+  "y": 240,
+  "label_as_read": "O. B. Kimball 28",
+  "confident": true
+ },
+ {
+  "name": "Diseren place (Pierce Road)",
+  "map": "1888",
+  "x": 1100,
+  "y": 590,
+  "label_as_read": "I. S. Disaren 40",
+  "confident": true
+ },
+ {
+  "name": "Doidge orchard (Pierce Road)",
+  "map": "1888",
+  "x": 850,
+  "y": 735,
+  "label_as_read": "R. Doidge 25",
+  "confident": true
+ },
+ {
+  "name": "E. H. Guppy vineyard",
+  "map": "1888",
+  "x": 400,
+  "y": 225,
+  "label_as_read": "E. H. Guppy 24",
+  "confident": true
+ },
+ {
+  "name": "William Rice orchard",
+  "map": "1888",
+  "x": 1730,
+  "y": 570,
+  "label_as_read": "Wm. Rice 30",
+  "confident": true
+ },
+ {
+  "name": "William Cox ranch (Cox home place, Saratoga Avenue at Cox Avenue)",
+  "map": "1890",
+  "x": 2380,
+  "y": 330,
+  "label_as_read": "W. Cox 312.38A",
+  "confident": true
+ },
+ {
+  "name": "John Hourecan farm",
+  "map": "1890",
+  "x": 2270,
+  "y": 1170,
+  "label_as_read": "J. Hourecan 79A.",
+  "confident": true
+ },
+ {
+  "name": "Titus ranch",
+  "map": "1890",
+  "x": 2270,
+  "y": 60,
+  "label_as_read": "[H. W. Titus &] J. H. Langtry 392.6[2] (top edge of the sheet; first line cut off)",
+  "confident": true
+ },
+ {
+  "name": "W. D. Pollard orchard (Pollard Ranch)",
+  "map": "1890",
+  "x": 1900,
+  "y": 865,
+  "label_as_read": "W. D. Pollard 41, north side of Herriman Ave. (the 1914 map has 'W. D. Pollard Sub.' at about 1400,860 west of the road instead)",
+  "confident": true
+ },
+ {
+  "name": "Fairview Farm",
+  "map": "1890",
+  "x": 2510,
+  "y": 1580,
+  "label_as_read": "A. N. Van Fleet 30A.",
+  "confident": true
+ },
+ {
+  "name": "Oakwood",
+  "map": "1890",
+  "x": 2640,
+  "y": 1560,
+  "label_as_read": "F. Dexter 81.35A.",
+  "confident": true
+ },
+ {
+  "name": "Hutton ranch",
+  "map": "1890",
+  "x": 2880,
+  "y": 790,
+  "label_as_read": "H. Hutto[n] 56 (right edge of the sheet; only the remnant after the 1886 subdivision)",
+  "confident": true
+ },
+ {
+  "name": "Cunningham orchards (Saratoga Avenue)",
+  "map": "1890",
+  "x": 2080,
+  "y": 1180,
+  "label_as_read": "[Cu]nningham, lettered diagonally in the angle of Saratoga Avenue north-east of the village; partly hidden by the township lettering",
+  "confident": false
+ },
+ {
+  "name": "Mascot Villa",
+  "map": "1890",
+  "x": 2670,
+  "y": 1880,
+  "label_as_read": "Mrs. E. P. Maynard 40 (initials E. P., not H. G.)",
+  "confident": false
+ },
+ {
+  "name": "Capt. William Warren ranch ('Warren Brand' prunes)",
+  "map": "1890",
+  "x": 2055,
+  "y": 1740,
+  "label_as_read": "W. Warren 10 (a 10-acre lot only, against 120 acres in the registry)",
+  "confident": false
+ },
+ {
+  "name": "C. A. Eberlin place (Pierce Road)",
+  "map": "1888",
+  "x": 1150,
+  "y": 440,
+  "label_as_read": "E. A. Eberlin 17",
+  "confident": true
+ },
+ {
+  "name": "D. W. Miller peach orchard",
+  "map": "1888",
+  "x": 1290,
+  "y": 520,
+  "label_as_read": "D. W. Miller 18",
+  "confident": true
+ },
+ {
+  "name": "Mrs. G. C. Taylor orchard",
+  "map": "1888",
+  "x": 1405,
+  "y": 525,
+  "label_as_read": "Mrs. G. C. Taylor 8",
+  "confident": true
+ },
+ {
+  "name": "R. Maher place (Pierce Road)",
+  "map": "1888",
+  "x": 1270,
+  "y": 310,
+  "label_as_read": "R. Maher 80",
+  "confident": true
+ },
+ {
+  "name": "J. Thodt (Taudt) winery",
+  "map": "1888",
+  "x": 350,
+  "y": 2435,
+  "label_as_read": "Winery (three buildings) in J. Thodt 160",
+  "confident": true
+ },
+ {
+  "name": "Bernard and Baille winery",
+  "map": "1888",
+  "x": 275,
+  "y": 2565,
+  "label_as_read": "Winery (two buildings) in Bernard and Baille 160",
+  "confident": true
+ },
+ {
+  "name": "J. Maclay place and winery (Saratoga Creek)",
+  "map": "1888",
+  "x": 1470,
+  "y": 1340,
+  "label_as_read": "Winery, at the north end of J. Maclay 40",
+  "confident": true
+ },
+ {
+  "name": "N. Wadsworth winery (Saratoga village)",
+  "map": "1888",
+  "x": 1965,
+  "y": 1135,
+  "label_as_read": "Winery, beside N. Wadsworth 100",
+  "confident": true
+ },
+ {
+  "name": "Mt. Eden Orchard & Vineyard Land Co. tract",
+  "map": "1890",
+  "x": 790,
+  "y": 460,
+  "label_as_read": "Mt. Eden Orchard Vineyard & Land Co. 280A.",
+  "confident": true
+ },
+ {
+  "name": "Dr. J. J. Shaner fruit ranch (Quito Road)",
+  "map": "1914",
+  "x": 2720,
+  "y": 1660,
+  "label_as_read": "Mrs. M. M. Shaner 149.A",
+  "confident": true
+ },
+ {
+  "name": "M. S. Bowdish orchard",
+  "map": "1890",
+  "x": 2850,
+  "y": 2440,
+  "label_as_read": "M. S. Bowdish 42.27",
+  "confident": true
+ },
+ {
+  "name": "Alfred Malpas ranch",
+  "map": "1888",
+  "x": 1900,
+  "y": 1690,
+  "label_as_read": "A. Malpas 185",
+  "confident": true
+ },
+ {
+  "name": "Capt. Charles A. French ranch",
+  "map": "1888",
+  "x": 1960,
+  "y": 560,
+  "label_as_read": "Chas. A. French 20½",
+  "confident": true
+ },
+ {
+  "name": "Lyman McGuire orchard",
+  "map": "1914",
+  "x": 1710,
+  "y": 350,
+  "label_as_read": "L. McGuire 33 (east of the road; in 1890 'L. McGuire 26A' was west of it)",
+  "confident": true
+ },
+ {
+  "name": "James M. Kenyon orchard",
+  "map": "1914",
+  "x": 2390,
+  "y": 1010,
+  "label_as_read": "J. M. Kenyon 50.",
+  "confident": true
+ },
+ {
+  "name": "Rev. Benjamin V. Bazata ranch",
+  "map": "1914",
+  "x": 560,
+  "y": 490,
+  "label_as_read": "M. Bazata 62 (initial M., not B. V.)",
+  "confident": false
+ },
+ {
+  "name": "Dent orchard at Saratoga",
+  "map": "1890",
+  "x": 1740,
+  "y": 330,
+  "label_as_read": "R. E. Dent 46.51",
+  "confident": true
+ },
+ {
+  "name": "Klotz ranch (Mrs. Christina Allen)",
+  "map": "1890",
+  "x": 1960,
+  "y": 350,
+  "label_as_read": "Mrs. E. Klotz 20.45",
+  "confident": true
+ },
+ {
+  "name": "Rispaud ranch (Long Bridge)",
+  "map": "1890",
+  "x": 420,
+  "y": 1810,
+  "label_as_read": "J. Rispaud 112",
+  "confident": true
+ },
+ {
+  "name": "Congress Hall (Pacific Congress Springs)",
+  "map": "1888",
+  "x": 760,
+  "y": 1365,
+  "label_as_read": "Congress Hall (building), on land lettered L. A. Sage",
+  "confident": true
+ },
+ {
+  "name": "Daniel Gardner ranch",
+  "map": "1914",
+  "x": 2290,
+  "y": 840,
+  "label_as_read": "S. F. Gardner 29.5 (initials not among the family members named by Sawyer)",
+  "confident": false
+ },
+ {
+  "name": "Shady Oak Glen (Shumer Ranch; later Gloyd, then Nelson Gardens)",
+  "map": "1888",
+  "x": 1600,
+  "y": 670,
+  "label_as_read": "J. Shumer 49",
+  "confident": true
+ },
+ {
+  "name": "James P. Springer orchard",
+  "map": "1888",
+  "x": 1350,
+  "y": 960,
+  "label_as_read": "Mrs. Mary Springer 160 (the widow's tract, 1880s; the orchard itself dates from the 1850s)",
+  "confident": true
+ },
+ {
+  "name": "James T. Richards orchard (Piedmont Ranch)",
+  "map": "1914",
+  "x": 1780,
+  "y": 1750,
+  "label_as_read": "J. T. Richards (beside the 'Piedmont' subdivision)",
+  "confident": true
+ },
+ {
+  "name": "Johnson Kerr ranch (later Miljevich ranch)",
+  "map": "1914",
+  "x": 1700,
+  "y": 300,
+  "label_as_read": "J. A. Kerr 30",
+  "confident": true
+ },
+ {
+  "name": "Cherrymount (Brolly farm)",
+  "map": "1914",
+  "x": 2325,
+  "y": 1210,
+  "label_as_read": "A. B. Brolly 40",
+  "confident": true
+ },
+ {
+  "name": "George E. Pinder orchard",
+  "map": "1888",
+  "x": 1385,
+  "y": 815,
+  "label_as_read": "G. E. Pinder 24",
+  "confident": true
+ },
+ {
+  "name": "J. E. Abbott orchard (Imperial / Epineuse prunes)",
+  "map": "1890",
+  "x": 1750,
+  "y": 220,
+  "label_as_read": "J. E. Abbott 34.90",
+  "confident": true
+ },
+ {
+  "name": "Mrs. K. C. W. Post ranch",
+  "map": "1914",
+  "x": 1760,
+  "y": 160,
+  "label_as_read": "Mrs. K. C. Post 35 (same acreage as the 1903 notice)",
+  "confident": true
+ },
+ {
+  "name": "Bartholomew Sheehan vineyard",
+  "map": "1888",
+  "x": 1420,
+  "y": 1450,
+  "label_as_read": "B. Sheehan 16",
+  "confident": true
+ },
+ {
+  "name": "Edward Norton orchard",
+  "map": "1888",
+  "x": 1590,
+  "y": 2170,
+  "label_as_read": "E. Norton 70",
+  "confident": true
+ },
+ {
+  "name": "Hans A. Boysen orchard",
+  "map": "1890",
+  "x": 2580,
+  "y": 650,
+  "label_as_read": "H. A. Boysen 38A.",
+  "confident": true
+ },
+ {
+  "name": "William Pfeffer hillside orchard and vineyard",
+  "map": "1890",
+  "x": 1000,
+  "y": 240,
+  "label_as_read": "W. Pfeiffer 160 (map spelling differs; same man assumed)",
+  "confident": false
+ },
+ {
+  "name": "Ellsworth Brothers orchard and vineyard",
+  "map": "1890",
+  "x": 2250,
+  "y": 850,
+  "label_as_read": "J. H. & S. Ellsworth 56.63",
+  "confident": true
+ },
+ {
+  "name": "Dover ranch (Bonney-Abernathy House)",
+  "map": "1914",
+  "x": 1120,
+  "y": 600,
+  "label_as_read": "B. Bonny (taken to be Bruce Bonney's summer home; the E. S. Gloyd 30.5 lot adjoins to the north-east)",
+  "confident": false
+ }
+]

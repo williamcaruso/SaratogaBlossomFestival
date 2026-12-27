@@ -31,6 +31,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
   const [fruit, setFruit] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [lit, setLit] = useState<string | null>(null);
+  const [mapped, setMapped] = useState(false);
 
   // The map asks for an entry by name: clear the filters so it is listed, then go to it.
   useEffect(() => {
@@ -38,6 +39,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       const name = (e as CustomEvent<string>).detail;
       setFruit(null);
       setQ("");
+      setMapped(false);
       setLit(name);
       requestAnimationFrame(() => {
         const el = document.getElementById(orchardSlug(name));
@@ -56,9 +58,10 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
     return entries.filter(
       (e) =>
         (!fruit || e.cats.includes(fruit)) &&
+        (!mapped || !!e.pin) &&
         (!needle || `${e.name} ${e.owners.join(" ")} ${e.where}`.toLowerCase().includes(needle)),
     );
-  }, [entries, fruit, q]);
+  }, [entries, fruit, q, mapped]);
 
   const chip = (on: boolean) =>
     `label rounded-full border px-3.5 py-2 transition-colors duration-300 ${
@@ -90,9 +93,15 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         </label>
       </div>
 
-      <p aria-live="polite" className="label mt-6 text-ink-faint">
-        {shown.length} of {entries.length} orchards
-      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <p aria-live="polite" className="label text-ink-faint">
+          {shown.length} of {entries.length} orchards
+        </p>
+        <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
+          <input type="checkbox" checked={mapped} onChange={(e) => setMapped(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Only those marked on the map
+        </label>
+      </div>
 
       <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
         {shown.map((e) => (

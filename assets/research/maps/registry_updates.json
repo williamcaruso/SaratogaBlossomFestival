@@ -1,0 +1,1291 @@
+[
+ {
+  "name": "W. D. Pollard orchard (Pollard Ranch)",
+  "add_owners": [
+   "Lyman McGuire (owner of Pollard's 'old orchard' by 1887)"
+  ],
+  "add_crops": [
+   "prunes",
+   "apricots",
+   "peaches",
+   "prunes (French)",
+   "nuts",
+   "pears"
+  ],
+  "add_notes": "Brainard's Quito canvass (Feb. 1886) lists a W. D. Pollard with two adjoining places on the north side of Pollard Road east of Quito Road ('W. D. Pollard 26' and 'W. D. Pollard 30' on Map 12; the text says 26 and 20 acres), about 2.5 miles east of this entry's Mountain View road ranch. Presumably the same Rev. W. D. Pollard, but no source read says so: treat as a possible second holding, not as the crop list of the Mountain View road ranch. Pollard's own figures (San Jose Mercury, reprinted Aug. 1887): the old orchard 'one and a half miles north of Saratoga' was then about 12 years old (planted c.1875) and had passed to Lyman McGuire ('L. M. McGuire' is a Saratoga grape grower in the 1888 directory; 'McGuire, Lyman, orchardist' in 1899-1900). Note the distance differs slightly from the 'two miles' in the existing entry. Pollard was still running a prune drier in 1898. Farmhouse of the 40-acre ranch survives at 20271 Merrick Drive (c.1880). In 1891 Pollard laid out the W. D. Pollard subdivision (house at 20731 Marion Road).",
+  "add_sources": [
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), text \"Our County No. 12: The Old Quito Rancho\" (continued) p.185 (Feb. 1886) — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/88",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "W. D. Pollard—Two adjoining places, of 26 and 20 acres respectively; the larger place is planted ½ in prunes and the remainder in apricots and peaches; the smaller one-half planted in trees, mostly prunes."
+   },
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), Map No. 12 \"Quito\", Feb. 1886 — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "W. D. Pollard 26 / W. D. Pollard 30"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 34 (July-Dec. 1887)",
+    "url": "https://archive.org/details/pacruralpres34unse/page/n145",
+    "ia_id": "pacruralpres34unse",
+    "leaf": 145,
+    "quote": "The French prunes on the old orchard of W. D. Pollard, one and a half miles north of Saratoga, yielded in 1886"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 34 (July-Dec. 1887)",
+    "url": "https://archive.org/details/pacruralpres34unse/page/n145",
+    "ia_id": "pacruralpres34unse",
+    "leaf": 145,
+    "quote": "The orchard is now owned by Lyman McGuire and is 12 years old."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 20271 Merrick Drive (Rev. Pollard Ranch House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/866",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "This house was the original farmhouse for the 40-acre ranch."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory and historic context statement (Archives & Architecture, adopted Dec. 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/968",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "bought 40 acres of land and planted pears, peaches, apricots, and prunes."
+   }
+  ]
+ },
+ {
+  "name": "Quito Ranch",
+  "add_owners": [
+   "Mrs. C. Randol (Quito Farm, 1886)",
+   "Heirs of J. B. Randol (1914 map)"
+  ],
+  "add_crops": [
+   "grain",
+   "hay"
+  ],
+  "add_notes": "Brainard's Quito map (Feb. 1886) letters the 418-acre block east of Saratoga Avenue 'Mrs. C. Randol / Quito Farm / 418' and his text says it was then all grain, hay and stock, i.e. not yet orchard. The 1914 map still shows 'Heirs of J. B. Randol 418' beside 'E. T. Fellows 36' and 'E. Fellows'. How Fellows' 'Quito Ranch' of 550 acres relates to the Randol land is not stated in anything read.",
+  "add_sources": [
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), text \"Our County No. 12: The Old Quito Rancho\" p.181 (Feb. 1886) — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/87",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Mrs. C. Randol—About 418 acres devoted to grain, hay and stock."
+   },
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), Map No. 12 \"Quito\", Feb. 1886 — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Mrs. C. Randol / Quito Farm / 418"
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914 — Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Heirs of J. B. Randol 418 / E. T. Fellows 36 / E. Fellows"
+   }
+  ]
+ },
+ {
+  "name": "Hutton ranch",
+  "add_owners": [
+   "Henry Hutton (bought 1870; d. July 1896) and Eleanor (Foster) Hutton (d. 1911)",
+   "Hiram C. Hutton",
+   "Laura (Hutton) Kieth and Parker Kieth"
+  ],
+  "add_crops": [
+   "orchard fruit (kinds not stated)",
+   "grain",
+   "hay"
+  ],
+  "add_notes": "Position reconciled: Brainard's Quito map (Map 12, Feb. 1886) letters 'H. Hutton 227' on the WEST side of Quito Road south of T. W. Mitchell, with San Tomas Aquino/Wild Cat Creek crossing it, and his text speaks of 'the places of T. W. Mitchell, H. Hutton and others along the west side of the Quito Road'. So the ranch ran from the creek east of Fruitvale Avenue across to Quito Road, which agrees with Sawyer's 'on the Quito Road'. The 1890 map shows only 'H. Hutton 56' at Quito Road, consistent with the 1886 subdivision Sawyer reports. Sawyer (1922) places the ranch 'on the Quito Road in the vicinity of Saratoga': Henry Hutton bought 240 acres at $20 an acre in 1870, raised grain and hay, began planting fruit trees in 1873 and subdivided among his children in 1886; Warner got the home place, Hiram an adjoining orchard, Laura Kieth another part. The fruit is not named. (The existing location text puts the ranch east of Fruitvale Avenue; Sawyer's road is Quito Road - reconcile on the maps.) 1993 survey: the Warner Hutton house stood at the end of Sousa Lane on 'the 200 acre ranch he acquired from his parents'; moved 1990 to 13777 Fruitvale Avenue.",
+  "add_sources": [
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), text \"Our County No. 12: The Old Quito Rancho\" p.181 (Feb. 1886) — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/87",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The places of T. W. Mitchell, H. Hutton and others along the west side of the Quito Road were described in \"The Santa Clara Valley\" for May 1885."
+   },
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), Map No. 12 \"Quito\", Feb. 1886 — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "H. Hutton 227"
+   },
+   {
+    "label": "Herrmann Bros., Official Map of the County of Santa Clara (1890) — Library of Congress",
+    "url": "https://www.loc.gov/item/2012592102/",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "H. Hutton 56"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1321",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1321,
+    "quote": "purchased 240 acres of land for twenty dollars per acre on the Quito Road and here he raised grain and hay"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1321",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1321,
+    "quote": "in 1886 he subdivided his place for the children."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n553",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 553,
+    "quote": "the father bought a ranch on the Quito Road in the vicinity of Saratoga and improved it to orchard"
+   },
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Saratoga's Heritage: A Survey of Historic Resources (Jan. 1993), entry for 13777 Fruitvale Avenue (Warner Hutton House) [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=425080&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "It was built by bachelor rancher Warner Hutton on the 200 acre ranch he acquired from his parents"
+   }
+  ]
+ },
+ {
+  "name": "Quito Olive and Vine Farm (Quito Olive Farm)",
+  "add_owners": [
+   "L. Gaddi (manager, 1886)",
+   "Ludovico Gaddi (on the premises, 1884-85)",
+   "Chauncy Goodrich (son; house burned 1919)"
+  ],
+  "add_crops": [
+   "olives",
+   "peaches",
+   "grapes"
+  ],
+  "add_notes": "Brainard, Feb. 1886: Goodrich was in Europe and the place was managed by Mr. L. Gaddi; the 1885 olive crop was about 25 tons. The 1914 map still letters 'E. E. Goodrich 82.25' here. Through 1884-85 the Pacific Rural Press carried a standing advertisement for rooted olive trees and cuttings from the 'Quito Olive Farm, five miles west of Santa Clara, on the Saratoga Avenue', applications to Ludovico Gaddi on the premises or A. T. Marvin, San Francisco. In 1904 'El Quito Olive & Vine Farm' took silver medals for wines and olive oil. City context statement: by the 1890s, 81 acres in orchards with 3,800 olive trees, 1,600 peach trees and 50,000 grape vines. A Blythe family memoir (SHF, May 2011) says S. A. Blythe supervised setting out the olive orchard for Ramon Arguello.",
+  "add_sources": [
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), text \"Our County No. 12: The Old Quito Rancho\" p.181 (Feb. 1886) — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/87",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Mr. Goodrich is now in Europe, and the place is managed by Mr. L. Gaddi."
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914 — Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "E. E. Goodrich 82.25"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 28 (July-Dec. 1884)",
+    "url": "https://archive.org/details/pacruralpres28unse/page/n530",
+    "ia_id": "pacruralpres28unse",
+    "leaf": 530,
+    "quote": "at the QUITO OLIVE FARM, five miles west of Santa Clara, on the Saratoga Avenue. Apply to LUDOVICO GADDI, on the premises"
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory and historic context statement (Archives & Architecture, adopted Dec. 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/968",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "contained 81 acres in orchards that contained 3,800 olive trees, 1,600 peach trees, and 50,000 grape vines."
+   }
+  ]
+ },
+ {
+  "name": "San Tomas Orchard",
+  "add_owners": [
+   "Jasper Scudder Scott (117.6 acres by 1876; sold 1881)",
+   "Frank Estin Mitchell (1864-1940)",
+   "Frank Wilbur and Ralph Mitchell (sons)",
+   "Louis and Helen Dorcich (house, 1961-2000)"
+  ],
+  "add_crops": [
+   "cherries",
+   "prunes",
+   "peaches",
+   "almonds",
+   "pears",
+   "grapes"
+  ],
+  "add_notes": "Brainard's Quito map (Feb. 1886) letters the place 'T. W. Mitchell 117' on the west side of Quito Road, and the 1890 county map 'T. W. Mitchell 117A.': so the first pass's reading 'T. M. Mitchell' on the Vicinity of Saratoga map is that sheet's slip or a misreading. House of 1909 at 13089 Quito Road (corner of Martha Avenue). The orchard was subdivided in 1950 as San Tomas Acres (Tract 748); the family kept two acres. 15 acres were in three varieties of cherries; about 20 acres of vines were planted between rows of peach and prune trees. The 1993 survey says Mitchell's father bought in 1878; the 2002 DPR record says 1881.",
+  "add_sources": [
+   {
+    "label": "Brainard Agricultural Atlas (1885-90), Map No. 12 \"Quito\", Feb. 1886 — San José Public Library California Room",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "T. W. Mitchell 117"
+   },
+   {
+    "label": "Herrmann Bros., Official Map of the County of Santa Clara (1890) — Library of Congress",
+    "url": "https://www.loc.gov/item/2012592102/",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "T. W. Mitchell 117A."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 13089 Quito Road (Mitchell House), recorded 2002",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/917",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The Mitchell orchard property was subdivided in 1950; the family retained a two-acre parcel, which included the family home."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 13089 Quito Road (Mitchell House), recorded 2002",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/917",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Fifteen acres were devoted to three varieties of cherries. Other crops included prunes, peaches, almonds and pears."
+   }
+  ]
+ },
+ {
+  "name": "Glen Una Ranch (Handy ranch; later the Hume ranch)",
+  "add_owners": [
+   "T. G. Hume 'of Los Gatos' (as printed, 1893; initials may be a misprint)",
+   "George W. Hume (1894 award list)",
+   "Frank H. Hume (Handy's son-in-law, per the city context statement)"
+  ],
+  "add_crops": [
+   "oranges",
+   "lemons",
+   "limes"
+  ],
+  "add_notes": "Foote's sketch of A. P. Chrisman states directly that Handy's orchard and Chrisman's adjoining 71 acres together were 'known as the Huggins and Stoddard Prune Orchard', on the Los Gatos and Saratoga road about three miles from Los Gatos. This supplies the printed link between the Huggins planting and Handy's land that the existing note says was not stated. Pacific Rural Press: in 1887 Dr. Handy showed oranges and lemons 'from his Glen Una Ranch' (earliest use of the name found; the citrus-fair list credits him with 50 orange and 25 lime trees). In autumn 1893 Hume was building a 50x177 ft drying house; 400 acres of bearing prunes. In 1894 a correspondent calls it 'the Dr. Handy or Hume orchard near Saratoga' - direct support for the Handy = Hume = Glen Una identification. In May 1901 'Mr. Farwell of the big Glen Una prune orchard' called it the largest prune orchard in the county. The city's 2009 context statement states outright what the existing entry had to infer: Handy named the canyon and ranch Glen Una, and under his son-in-law Frank H. Hume it became 'the largest prune orchard in the world' with 350 acres planted. (This also gives a 'Frank H. Hume'; the earlier unconfirmed lead was 'F. C. Hume'.) The Warner Hutton House National Register text calls it 'the 680-acre Glen Una Ranch'. An SHF notice (Nov 2009) records that the father of Mamoru Inouye worked as a ranch foreman on Glen Una; the Inouye family, interned in WWII, later owned property on the former ranch - a Japanese-American link, but no crops or acreage are given.",
+  "add_sources": [
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n735",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 735,
+    "quote": "This and the orchard adjoining, owned by Mr. Handy, is known as the Huggins and Stoddard Prune Orchard."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n163",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 163,
+    "quote": "Dr. Geo. W. Handy brings, from his \"Glen Una Ranch,\" several boxes of oranges and of lemons."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 46 (July-Dec. 1893)",
+    "url": "https://archive.org/details/pacruralpres46unse/page/n77",
+    "ia_id": "pacruralpres46unse",
+    "leaf": 77,
+    "quote": "There are 400 acres of bearing prunes on this ranch."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 48 (July-Dec. 1894)",
+    "url": "https://archive.org/details/pacruralpres48unse/page/n44",
+    "ia_id": "pacruralpres48unse",
+    "leaf": 44,
+    "quote": "The Dr. Handy or Hume orchard near Saratoga will hardly yield that amount."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 61 (Jan.-June 1901)",
+    "url": "https://archive.org/details/pacruralpres61unse/page/n302",
+    "ia_id": "pacruralpres61unse",
+    "leaf": 302,
+    "quote": "This is the largest prune orchard in the county."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory and historic context statement (Archives & Architecture, adopted Dec. 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/968",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "He named the canyon, and the ranch, Glen Una. Handy planted 125 acres of prunes, considered to be the largest set-out in Santa Clara Valley at that time."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, November 2009",
+    "url": "https://www.saratogahistory.com/newsletters/2009_Nov.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "They owned property on what was once Glen Una ranch where his father had once worked as a ranch foeman."
+   }
+  ]
+ },
+ {
+  "name": "Huggins orchard (between Los Gatos and Saratoga)",
+  "add_owners": [
+   "Stoddard (forename not given; as in 'Huggins and Stoddard Prune Orchard')",
+   "Abraham P. Chrisman (east half, 71 acres, bought May 1886)",
+   "Dr. G. W. Handy (adjoining part)",
+   "A. G. Huggins",
+   "A. M. Stoddart, of Oakland (partner, 1880)",
+   "Malone & Brown (bought by spring 1884)"
+  ],
+  "add_crops": [
+   "apricots",
+   "prunes (Petite d'Agen)"
+  ],
+  "add_notes": "By 1888 the planting was known as the 'Huggins and Stoddard Prune Orchard' and was held in two parts: Handy's, and the east half (71 a.; 53 a. French prunes then eight years old) bought by A. P. Chrisman in May 1886. See the separate Chrisman entry. Pacific Rural Press supplies the forename and details: A. G. Huggins and A. M. Stoddart began planting 150 acres of Petite prune d'Agen in Feb. 1880 on 'a portion of ... the Huggins ranch, on the west side of the road, and about midway between Saratoga and Los Gatos' (100 acres / about 16,500 trees the first winter, trees raised by Stoddart in West Oakland). In 1883 Huggins was thinning apricots there. By spring 1884 it had been sold to 'Malone & Brown' (price garbled in OCR, $72,000 or similar) and was described as on the Los Gatos road one mile south of Saratoga, 16,000 trees, 'perhaps the largest prune orchard in the world'. Compare 'Handy and Maylone' on the c.1885 Brainard map: Malone/Maylone is probably the same person, which would tie this planting to the Glen Una block - an INFERENCE.",
+  "add_sources": [
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n735",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 735,
+    "quote": "This and the orchard adjoining, owned by Mr. Handy, is known as the Huggins and Stoddard Prune Orchard."
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n735",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 735,
+    "quote": "In May, 1886, the east half, seventy-one acres, was purchased by Mr. Chrisman, all the land being under cultivation."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 19 (Jan.-June 1880)",
+    "url": "https://archive.org/details/pacruralpres19unse/page/n149",
+    "ia_id": "pacruralpres19unse",
+    "leaf": 149,
+    "quote": "Messrs. Huggins & Stoddert are planting a large orchard of 150 acres near Saratoga, in the foothills."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 19 (Jan.-June 1880)",
+    "url": "https://archive.org/details/pacruralpres19unse/page/n149",
+    "ia_id": "pacruralpres19unse",
+    "leaf": 149,
+    "quote": "known as the Huggins ranch, on the west side of the road, and about midway between Saratoga and Los Gatos"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 28 (July-Dec. 1884)",
+    "url": "https://archive.org/details/pacruralpres28unse/page/n125",
+    "ia_id": "pacruralpres28unse",
+    "leaf": 125,
+    "quote": "planted by Messrs. Huggins & Stoddard, and recently sold by them to Malone & Brown"
+   }
+  ]
+ },
+ {
+  "name": "Wakefield Ranch",
+  "add_owners": [
+   "George Hyde (superintendent, before 1909)"
+  ],
+  "add_crops": [
+   "prunes (French Silver)",
+   "apricots (Blenheim, Moorpark)",
+   "cherries (white)",
+   "peaches (Muir, Alexander, Susquehanna)"
+  ],
+  "add_notes": "Foote (1888): 104½ acres (OCR '1045^') bought 1883 on 'Fruit Vale Avenue, near Saratoga'; 60 acres in vines (25 set the first year, 35 the next), rest in fruit: about 20 a. French Silver prunes, 500 Blenheim and 450 Moorpark apricots, 360 white cherries, 650 peaches. Wakefield was a director of the Los Gatos and Saratoga Wine Company. Sawyer (leaf 1328): W. G. Tomlinson was foreman of 'the Wakefield ranch near Saratoga' for six years from c.1888. L. H. Wakefield is in the 1888 state grape-growers' directory at Saratoga, and took a gold medal for prunes in a 1904 award list printed in the Pacific Rural Press. George Hyde of Walbrook Drive was superintendent of the Wakefield Ranch among others until 1909.",
+  "add_sources": [
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n739",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 739,
+    "quote": "of which sixty acres are now in vines, and the rest in fruit"
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n739",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 739,
+    "quote": "500 Blenheim apricots, and 450 Moorpark apricots, five years old, 360 white cherry, 650 Muir, Alexander, and Susquehanna peaches the same age"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1328",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1328,
+    "quote": "went to work on the Wakefield ranch near Saratoga, where he was foreman for six years."
+   },
+   {
+    "label": "Board of State Viticultural Commissioners, Directory of the Grape Growers and Wine Makers of California (1888)",
+    "url": "https://archive.org/details/directorygrapeg00commgoog/page/n50",
+    "ia_id": "directorygrapeg00commgoog",
+    "leaf": 50,
+    "quote": "L. H. Wakefield Saratoga."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 68 (July-Dec. 1904)",
+    "url": "https://archive.org/details/pacruralpres68unse/page/n291",
+    "ia_id": "pacruralpres68unse",
+    "leaf": 291,
+    "quote": "Sorosis Fruit Company, Saratoga, prunes; L. H. Wakefield, Sara- toga, prunes"
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 11995 Walbrook Drive (Hyde House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/966",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Hyde was superintendent of several ranches until 1909 (including the Wakefield Ranch in Saratoga)"
+   }
+  ]
+ },
+ {
+  "name": "Farwell ranch (later Blaney)",
+  "add_owners": [
+   "Charles T. Farwell (squatter claim 1854, house 1855; d. 1864 per Foote)",
+   "Edith Kirkwood (Mrs. Blaney's sister)",
+   "Robert C. Kirkwood (her son; Assemblyman, State Controller)"
+  ],
+  "add_crops": [
+   "pears (winter, for shipping)",
+   "peaches",
+   "apples",
+   "plums",
+   "grapes",
+   "prunes (French)",
+   "pears (winter)"
+  ],
+  "add_notes": "Foote (1888): of the original 160 acres, 60 were in trees - 34 a. French prunes, 22 a. winter pears for shipping, 2 a. peaches, 1 a. mixed; apple and peach trees of the 1856 family orchard still healthy. Son Charles took up the land in 1854 before the family moved on in 1856. (Foote gives Charles's death as Feb. 1864, Sawyer as 1859.) An 1886 Pacific Rural Press visit places F. M. Farwell 'half a mile southeast of Saratoga', with a small creek running through the place; he reported that grapes did very well and that irrigation was a detriment to trees and vines. F. M. Farwell is also in the 1888 state grape-growers' directory and is an orchardist in the 1899-1900 directory. Location per SHF: 'what is now Bella Vista Avenue, Farwell Avenue and Three Oaks Way'; originally 160 acres, 60 in trees. The Blaney house (Willis Polk, 1917) is 20021 Bella Vista Avenue. About 20 of Farwell's diaries from 1881 are at the Saratoga History Museum. During WWII Robert Kirkwood and Emmett Whalen farmed eight ranches of interned Japanese-American Saratoga families and returned them afterwards (the families are not named).",
+  "add_sources": [
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n387",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 387,
+    "quote": "thirty-four acres in French prunes, twenty-two acres in winter pears for shipping, two acres in peaches"
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n387",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 387,
+    "quote": "The apple and peach trees in the old family orchard, planted in 1856, are strong and healthy"
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n387",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 387,
+    "quote": "in 1854, his son Charles took up some government land, and in 1855 built a house."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 32 (July-Dec. 1886)",
+    "url": "https://archive.org/details/pacruralpres32unse/page/n184",
+    "ia_id": "pacruralpres32unse",
+    "leaf": 184,
+    "quote": "F. M. Farwell, half a mile southeast of Sara toga, says grapes grow here to perfection"
+   },
+   {
+    "label": "F. M. Husted, San Jose City Directory including Santa Clara County, 1899-1900 (1899)",
+    "url": "https://archive.org/details/bub_gb_aqtKAQAAIAAJ/page/n575",
+    "ia_id": "bub_gb_aqtKAQAAIAAJ",
+    "leaf": 575,
+    "quote": "Farwell Franklin M, orchardsit"
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, September 2009",
+    "url": "https://www.saratogahistory.com/newsletters/2009_Sept.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "originally contained 160 acres--sixty acres in trees, 34 acres of French prunes; twenty-two acres in winter pears for shipping, two acres in peaches, and one acre of a variety of"
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, January 2011",
+    "url": "https://www.saratogahistory.com/newsletters/2011_January.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Robert Kirkwood, farmed eight of the interned Japanese- American ranches, returning them in good condition and on"
+   }
+  ]
+ },
+ {
+  "name": "Cunningham orchards (Saratoga Avenue)",
+  "add_owners": [
+   "Joseph Cunningham (father; bought 1881)",
+   "Luther Cunningham (bought his father's old homestead 1920)",
+   "Frank L. Cunningham (operating J. C. Cunningham's orchards after 1918)",
+   "Charles N. Cunningham (in charge of E. M. Cunningham's home farm)",
+   "Luther Cunningham (inventor of the Cunningham prune dipper; 'practical fruit grower and dryer')",
+   "Luther Cunningham (rancher and inventor; stone house 1924-26)",
+   "Joseph Carson Cunningham (house 1889)"
+  ],
+  "add_crops": [
+   "oranges",
+   "lemons",
+   "almonds",
+   "walnuts (English)",
+   "persimmons (Japanese)",
+   "prunes"
+  ],
+  "add_notes": "Sawyer (1922): the father, Joseph Cunningham, bought 'a farm adjoining Saratoga' in 1881, about 32 acres, and ran a small nursery that supplied his own and other orchards; Luther bought the old homestead in 1920. Joseph Carson Cunningham (d. 27 Oct 1918) had a fifteen-acre home place. E. M. Cunningham's orchard is 'half mile north' of Saratoga (that phrase is OCR-damaged and not quoted) and reached 21 acres. J. Cunningham of Saratoga was a leading citrus exhibitor in 1886-88 (oranges, lemons, almonds, English walnuts, dried prunes, Japanese persimmons). Luther Cunningham of Saratoga patented a prune scalding/dipping machine in Dec. 1891 and by 1896 had a supply house in San Jose. J. F. Cunningham is in the 1888 grape-growers' directory; Ebenezer M. and Joseph C. are orchardists in 1899-1900. Addresses: E. M. Cunningham house, 14075 Saratoga Avenue (1882); J. Carson Cunningham house, 14120 Saratoga Avenue (1889), which in 1993 still sat 'in the remainder of a fruit orchard'; Luther Cunningham's stone house, 14280 Saratoga Avenue. Luther invented the Cunningham prune dipper (1889) and subdivided his father's farm as 'Cunningham Acres' (Lutheria Street is named for his daughter).",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1407",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1407,
+    "quote": "He purchased at that time a ranch containing about thirty-two acres and set it out to orchards of prunes, pears, apples"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n646",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 646,
+    "quote": "He operated a small nursery and there grew the trees for his own and other orchards."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n711",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 711,
+    "quote": "they now have twenty-one acres, all bearing orchard"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n140",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 140,
+    "quote": "shows a box of fine lemons, four boxes of excellent oranges, almonds, English walnuts, dried prunes, and Japanese persimmons."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 52 (July-Dec. 1896)",
+    "url": "https://archive.org/details/pacruralpres52unse/page/n57",
+    "ia_id": "pacruralpres52unse",
+    "leaf": 57,
+    "quote": "combines his experience as a practical fruit grower and dryer and his skill as an inventor."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14280 Saratoga Avenue (Luther Cunningham Stone House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/941",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "He invented the Cunningham Prune Dipper in 1889 which was a forerunner invention of the Food Machinery Corporation."
+   },
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Saratoga's Heritage: A Survey of Historic Resources (Jan. 1993), entry for 14120 Saratoga Avenue [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=425080&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Avenue in the remainder of a fruit orchard. It was built for Carson Cunningham"
+   }
+  ]
+ },
+ {
+  "name": "Loyst Brothers ranch",
+  "add_owners": [
+   "Andrew I. Loyst and Maria (Cox) Loyst (d. 1892)"
+  ],
+  "add_crops": [
+   "prunes"
+  ],
+  "add_notes": "Sawyer (1922): the brothers bought 164 acres on Pierce Road and set it to grapes, 'but the vines died, so they set out an orchard'; A. I. Loyst still owned 54 acres (prunes and hay), rented out from 1918 when he moved to an orchard home on the Mountain View road. Maria Cox Loyst's sketch gives the couple a 60-acre ranch on Pierce road.",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1127",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1127,
+    "quote": "they bought a ranch on the Pierce Road, containing 164 acres of choice land. This ranch they set to grapes, but the vines died, so they set out an orchard."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n661",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 661,
+    "quote": "engaged in orcharding on Pierce road, where they had a 60-acre ranch."
+   }
+  ]
+ },
+ {
+  "name": "Corpstein ranch",
+  "add_owners": [
+   "Nicholas Corpstein (homesteaded 1868; d. 1892) and Susan (Brown) Corpstein (d. Oct 1914)",
+   "Joseph T. Corpstein (part of the old homestead, 1922)"
+  ],
+  "add_crops": [],
+  "add_notes": "Sawyer (1922): Nicholas Corpstein came to California 18 May 1864 and homesteaded 160 acres in 1868, 'which the family still own'; Joseph T. was born 'on Pierce Road near Saratoga' in 1866. L. J. Bonnet leased the Corpstein ranch for a year c.1910.",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1403",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1403,
+    "quote": "in 1868 homesteaded 160"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1403",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1403,
+    "quote": "He was born on Pierce Road near Saratoga March 4, 1866, the son of Nicholas and Susan (Brown) Corpstein."
+   }
+  ]
+ },
+ {
+  "name": "Henry C. Hogg ranch",
+  "add_owners": [
+   "Raymond C. Hogg ('a rancher in Saratoga', 1922)"
+  ],
+  "add_crops": [],
+  "add_notes": "Mrs. Hogg's parents, Matthew and Rebecca (Kelley) Marion, came from Kentucky in 1888 'and resided at their ranch near Saratoga' (see note added to the Heritage Orchard entry).",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1226",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1226,
+    "quote": "purchased a ranch near Saratoga on the road leading from Saratoga to Mountain View, consisting of some forty acres of highly improved orchard."
+   }
+  ]
+ },
+ {
+  "name": "Heritage Orchard (Central Park Orchard)",
+  "add_owners": [
+   "Marion family (1880s-1920s)",
+   "F. C. Cox (1920s-1950s; 'no relation to the original Saratoga Coxes')",
+   "Kitchen (named in the 1988 form's historic name only)",
+   "W. Seagrave / Walter Seagraves (1950s)",
+   "City of Saratoga (bought 11.4 a. 1972, 4.2 a. 1973, 2.6 a. 1977)"
+  ],
+  "add_crops": [
+   "apricots",
+   "prunes",
+   "cherries"
+  ],
+  "add_notes": "LEADS ONLY, not confirmed for this parcel: (1) Sawyer says Matthew and Rebecca (Kelley) Marion, parents of Mrs. Henry C. Hogg, came to California in 1888 'and resided at their ranch near Saratoga' - a possible identity for the 'Marion family', but the ranch is not located in the text. (2) Sawyer's sketch of Henry C. Walter lists his sister 'Carrie J., Mrs. Seagraves, resides at Saratoga' - a possible Seagrave(s) connection, by marriage into the Cox/Walter family. City's 1988 inventory form gives the historic name 'Marion - Cox - Kitchen - Seagraves Ranch' and the ownership chain Marion (1880s), F. C. Cox (1920s), W. Seagrave (1950s); nothing more is said about 'Kitchen'. A newspaper clipping in the file gives the city purchases as 1972/1973/1977 totalling 18 acres, of which about 4.5 went to the library - this differs from the '1974' in the existing entry. Walter Seagraves also owned a fruit dehydrator across Saratoga Avenue from Rawdon Dell Ranch (reminiscence, SHF May 2013), and a 2017 reminiscence calls 'Mr. Seagraves' one of the local Yugoslavian prune growers; a 2021 open letter (seen reposted at suitersa.blogspot.com) calls the Seagraves cousins of the Novakoviches and says the orchard has been farmed since 1880. Marion Street is named for Matthew (1822-1896) and Rebecca Marion, 'fruit orchardist'.",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1226",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1226,
+    "quote": "they came to California in 1888 and resided at their ranch near Saratoga."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n900",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 900,
+    "quote": "Carrie J., Mrs. Seagraves, resides at Saratoga"
+   },
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Historic Resources Inventory file for S.W. corner Fruitvale and Saratoga Avenues (Central Park Orchard) (form dated 1988, with attachments) [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=213636&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "F.C. Cox (no relation to the original Saratoga Coxes) grew apricots and prunes for the next 30 years until the Sea- graves family acquired the property in the 1950s."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, March 2010",
+    "url": "https://www.saratogahistory.com/newsletters/2010_March.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "1880's by the Marion family. In the 1920's, the property changed hands and FC Cox farmed apricots and prunes."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, May 2013",
+    "url": "https://www.saratogahistory.com/newsletters/2013_May.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "remember the wonderful odor of the dehydrator across Saratoga Avenue and owned by Walter Seagraves."
+   }
+  ]
+ },
+ {
+  "name": "William Cox ranch (Cox home place, Saratoga Avenue at Cox Avenue)",
+  "add_owners": [
+   "La Fayette ('Budd') Cox (43 acres of the old ranch)",
+   "Joseph Emory Cox (47 acres of the old ranch)",
+   "Mabel (Loyst) Breeding and the other Loyst heirs (50 acres from Maria Cox Loyst)"
+  ],
+  "add_crops": [
+   "apricots",
+   "peaches",
+   "pears",
+   "apples",
+   "grapes",
+   "grain",
+   "hay"
+  ],
+  "add_notes": "Foote (1888): Cox bought the first 70 acres in 1854 under a Spanish title and by 1888 had 315 acres, mostly grain and hay (about 300 tons of hay that year), with only about fifteen acres of orchard and vineyard (c.100 French prunes, 50 peaches, apricots, pears, apples). Sawyer (1922): the family began setting out orchards in 1886 from their own nursery stock; by 1922 sons La Fayette held 43 acres (prunes and apricots) and Joseph Emory 47 acres (mostly prunes; origin of the large French prune 'Cox's Double X'). 1886 San Jose fair exhibit list (Pacific Rural Press, Aug. 21, 1886).",
+  "add_sources": [
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n767",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 767,
+    "quote": "In 1854 he bought his present place (under a Spanish title at that time), consisting of seventy acres."
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n767",
+    "ia_id": "penpicturesfromg00foot",
+    "leaf": 767,
+    "quote": "He has about fifteen acres in orchard and vineyard, the trees ranging from one to thirty years old."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n743",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 743,
+    "quote": "He now owns forty-three acres a part of his father's old ranch which was originally purchased in the early fifties, and is devoted to prunes and apricots."
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1074",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1074,
+    "quote": "is owner of forty-seven acres, a portion of the old William Cox ranch that is set mostly to prunes"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 32 (July-Dec. 1886)",
+    "url": "https://archive.org/details/pacruralpres32unse/page/n164",
+    "ia_id": "pacruralpres32unse",
+    "leaf": 164,
+    "quote": "Wm. Cox, Saratoga — Pears, apples and peaches."
+   }
+  ]
+ },
+ {
+  "name": "Adrien Bonnet mountain ranch",
+  "add_owners": [
+   "Mr. Jordan (owner by 1895; forename not given)",
+   "Eloi Pourroy (a portion, bought 1895)"
+  ],
+  "add_crops": [
+   "prunes",
+   "grapes"
+  ],
+  "add_notes": "By 1895 the ranch belonged to 'a Mr. Jordan', from whom Eloi Pourroy bought a portion (see the separate Eloi Pourroy entry; 240 acres by 1922). Listed as a vineyardist at Saratoga in the 1899-1900 county directory (surname printed 'Bonnett').",
+  "add_sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1435",
+    "ia_id": "historyofsantacl00sawy",
+    "leaf": 1435,
+    "quote": "In 1895 he purchased a portion of the Adrien Bonnet ranch from a Mr. Jordan, who then owned it"
+   },
+   {
+    "label": "F. M. Husted, San Jose City Directory including Santa Clara County, 1899-1900 (1899)",
+    "url": "https://archive.org/details/bub_gb_aqtKAQAAIAAJ/page/n574",
+    "ia_id": "bub_gb_aqtKAQAAIAAJ",
+    "leaf": 574,
+    "quote": "Bonnett A, vineyardist"
+   }
+  ]
+ },
+ {
+  "name": "Saratoga Orchard Company (the O'Banion & Kent orchard)",
+  "add_owners": [],
+  "add_crops": [],
+  "add_notes": "James E. Gordon called the place 'Miramonte' by 1892 (essay read at the San Jose Fruit-growers' Convention; also printed in the State Board of Horticulture biennial report). The State Board of Horticulture (1892) dates the O'Banion & Kent planting to 1878-9. In 1883 O'Banion & Kent sold the prune crop on the tree to a Willows drier at three cents a pound.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 44 (July-Dec. 1892)",
+    "url": "https://archive.org/details/pacruralpres44unse/page/n473",
+    "ia_id": "pacruralpres44unse",
+    "leaf": 473,
+    "quote": "the O'Banion and Kent orchard near Saratoga, now owned by the writer under the name of Miramonte."
+   },
+   {
+    "label": "California State Board of Horticulture, California Prune Industry (1892)",
+    "url": "https://archive.org/details/californiaprunei00cali/page/n12",
+    "ia_id": "californiaprunei00cali",
+    "leaf": 12,
+    "quote": "the O’Banion & Kent orchard, near Saratoga, was planted in 1878-9"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 26 (July-Dec. 1883)",
+    "url": "https://archive.org/details/pacruralpres26unse/page/n12",
+    "ia_id": "pacruralpres26unse",
+    "leaf": 12,
+    "quote": "have sold the prune crop on their Saratoga orchard to one of the drying men in the Willows for three cents per pound."
+   }
+  ]
+ },
+ {
+  "name": "Capt. William Warren ranch ('Warren Brand' prunes)",
+  "add_owners": [],
+  "add_crops": [
+   "prunes (French, silver)",
+   "grapes (Mission, Zinfandel)",
+   "peaches",
+   "plums",
+   "oranges"
+  ],
+  "add_notes": "Acreage by crop in early 1887: 50 acres prunes, 40 acres vines, 30 acres hay. Warren had his own evaporator, packed dried fruit in 10-, 25- and 50-lb boxes, and was treasurer of the Los Gatos and Saratoga Wine and Fruit Company. In 1884 he expected eight tons of Mission grapes to the acre.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n163",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 163,
+    "quote": "He has 50 acres in prunes, 40 acres in vines and 30 acres in hay."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 28 (July-Dec. 1884)",
+    "url": "https://archive.org/details/pacruralpres28unse/page/n362",
+    "ia_id": "pacruralpres28unse",
+    "leaf": 362,
+    "quote": "Warren, near Saratoga, thinks his Mission grapes will make the usual yield of eight tons to the acre."
+   }
+  ]
+ },
+ {
+  "name": "Lawrence Russell orchard",
+  "add_owners": [],
+  "add_crops": [
+   "walnuts (English)",
+   "prunes (French)"
+  ],
+  "add_notes": "By 1892 Russell had 374 large walnut trees planted about 1878 (20 ft apart); he took out 200 and asked Felix Gillet about grafting the rest. A Gilroy Gazette reporter (Jan. 1891) says 275 prune trees on almond root gave him 20 tons of green prunes sold at $45 a ton; he bolted heavy limbs to the trunk with iron bolts. City record: Russell and James T. Richards ran a cooperative fruit-drying plant north of the village, 'considered the first of the type in the area'.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 44 (July-Dec. 1892)",
+    "url": "https://archive.org/details/pacruralpres44unse/page/n389",
+    "ia_id": "pacruralpres44unse",
+    "leaf": 389,
+    "quote": "Mr. Lawrence Russell, who owns a very fine orchard wi:hin two miles of Saratoga, in Santa Clara valley, had 374 large walnuts on his place."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 41 (Jan.-June 1891)",
+    "url": "https://archive.org/details/pacruralpres41unse/page/n82",
+    "ia_id": "pacruralpres41unse",
+    "leaf": 82,
+    "quote": "Mr. Russell gathered 20 tons of green prunes, which he sold at $45 per ton"
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 20150 Bonnie Brae Lane (Richards House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/827",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "collaborating with Lawrence Russell in a cooperative fruit drying plant located to the north of Saratoga Village that is considered the first of the type in the area."
+   }
+  ]
+ },
+ {
+  "name": "William Rice orchard",
+  "add_owners": [
+   "E. B. Terwilliger (bought 16 acres in fruit from Rice, 1882)"
+  ],
+  "add_crops": [
+   "prunes",
+   "plums",
+   "nuts",
+   "apples",
+   "apricots",
+   "peaches",
+   "pears"
+  ],
+  "add_notes": "In 1882 Rice sold 16 acres in fruit to E. B. Terwilliger for $3,000. An 1884 letter from Saratoga ('Felix') calls it 'the famous Rice orchard, containing fruit and nut trees of almost every known variety' (OCR prints 'Kice'). Rice showed prunes and plums at the 1886 San Jose fair. City context statement: 30 acres along Saratoga-Sunnyvale Road, 17 in prunes. The Rice property extended west from Saratoga-Sunnyvale Road; the Shumers bought part of it in 1881 (see new entry 'Shady Oak Glen').",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 24 (July-Dec. 1882)",
+    "url": "https://archive.org/details/pacruralpres24unse/page/n107",
+    "ia_id": "pacruralpres24unse",
+    "leaf": 107,
+    "quote": "Wm. Rice to E. B. Terwilliger, 16 acres, in fruit, $3,000."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 27 (Jan.-June 1884)",
+    "url": "https://archive.org/details/pacruralpres27unse/page/n492",
+    "ia_id": "pacruralpres27unse",
+    "leaf": 492,
+    "quote": "containing fruit and nut trees of almost every known variety"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 32 (July-Dec. 1886)",
+    "url": "https://archive.org/details/pacruralpres32unse/page/n164",
+    "ia_id": "pacruralpres32unse",
+    "leaf": 164,
+    "quote": "Wm. Rice, Saratoga — Prunes and plums in va riety."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory and historic context statement (Archives & Architecture, adopted Dec. 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/968",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Rice planted his 30 acres along Saratoga-Sunnyvale Road with 17 acres in prunes and the rest in apples, apricots, peaches and pears."
+   }
+  ]
+ },
+ {
+  "name": "Sorosis Farm (Sorosis Fruit Company)",
+  "add_owners": [
+   "F. W. Crandall (manager, 1898-1906)",
+   "Samuel Allison Blythe (200 acres, 1853-1872; per a family memoir)",
+   "William Farrington (150 acres, 1879; mansion 1881)",
+   "Frank Abernathy (manager)"
+  ],
+  "add_crops": [
+   "peaches",
+   "apricots",
+   "prunes"
+  ],
+  "add_notes": "Earlier than the existing sources: in 1890 the 'Sorosis Fruit Farm' had 200 acres in canning fruit and a cannery 'conducted by ladies' in its first year (6,000 cases). In June 1898 a large pumping/irrigation plant was being installed; manager Crandall expected 800 tons of prunes and capacity for 2,000 tons of green fruit. Gold medal for prunes in a 1904 award list; first carload of the valley's 1906 prunes shipped from 'the Sorosis Fruit Company, on the Saratoga road'. Location: 'between Cox Avenue and Quito Road' (Willys Peck). Two origin accounts in SHF newsletters, not reconciled: a Blythe family memoir says S. A. Blythe's 200-acre rancho of 1853 was 'at present known as the Sorosis Ranch' (grain; family left 1872); another item says William Farrington's 150 acres on Saratoga Avenue, bought 1879 (grain, alfalfa, Holstein cattle), were bought by 'Borax' Smith and became the Sorosis Fruit Packing Company. They may be the same land in succession.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 40 (July-Dec. 1890)",
+    "url": "https://archive.org/details/pacruralpres40unse/page/n391",
+    "ia_id": "pacruralpres40unse",
+    "leaf": 391,
+    "quote": "the Sorosis Fruit Farm contains 200 acres planted to fruits of the choicest canning varieties."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 55 (Jan.-June 1898)",
+    "url": "https://archive.org/details/pacruralpres55unse/page/n384",
+    "ia_id": "pacruralpres55unse",
+    "leaf": 384,
+    "quote": "they expected 800 tons of prunes from this orchard alone"
+   },
+   {
+    "label": "Pacific Rural Press, vol. 55 (Jan.-June 1898)",
+    "url": "https://archive.org/details/pacruralpres55unse/page/n384",
+    "ia_id": "pacruralpres55unse",
+    "leaf": 384,
+    "quote": "they are prepared to handle 2000 tons of green fruit— peaches, apricots and prunes."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, September 2012",
+    "url": "https://www.saratogahistory.com/newsletters/2012_September.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Sorosis was the big Sorosis fruit ranch between Cox Avenue and Quito Road, which at one time was owned by Frank M."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, November 2012",
+    "url": "https://www.saratogahistory.com/newsletters/2012_November.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The land and home was purchased by Frank (Borax) Smith (also of mining fame) and later became known as the Sorosis Fruit Packing Company."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, May 2011",
+    "url": "https://www.saratogahistory.com/newsletters/2011_May.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "In 1853 he purchased a 200 acre rancho about 3 miles from the Village of Saratoga--at present known as the Sorosis"
+   }
+  ]
+ },
+ {
+  "name": "Fairview Farm",
+  "add_owners": [],
+  "add_crops": [
+   "prunes (French, silver)",
+   "oranges (Mediterranean Sweet)",
+   "lemons (Sicily)",
+   "walnuts (English)"
+  ],
+  "add_notes": "At the Central California Citrus Fair (San Jose, Feb. 1887) Van Fleet showed prunes from 'the Fair View Farm evaporating establishment', oranges, Sicily lemons and English walnuts, all unirrigated. In 1891 the grower-owned Fairview Farm Evaporating and Canning Company (F. Dexter of Saratoga vice-president, E. Le Quesne secretary) ran a drier 'in the foothills between Los Gatos and Saratoga'.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n163",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 163,
+    "quote": "From the Fair View Farm evaporating establishment he brings several cases of French and silver prunes."
+   },
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n163",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 163,
+    "quote": "He does not irrigate his orchard."
+   }
+  ]
+ },
+ {
+  "name": "Springer Brothers orchard",
+  "add_owners": [
+   "Mrs. Mary Springer (orchardist, 1899-1900 directory)"
+  ],
+  "add_crops": [
+   "oranges",
+   "limes",
+   "lemons"
+  ],
+  "add_notes": "1887 citrus-fair list (under 'Saratoga'): W. R. Springer had 30 orange and 25 lime trees.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 33 (Jan.-June 1887)",
+    "url": "https://archive.org/details/pacruralpres33unse/page/n120",
+    "ia_id": "pacruralpres33unse",
+    "leaf": 120,
+    "quote": "W. R. Springer, six boxes oranges, one box lemons, from 30 orange and 25 lime trees."
+   },
+   {
+    "label": "F. M. Husted, San Jose City Directory including Santa Clara County, 1899-1900 (1899)",
+    "url": "https://archive.org/details/bub_gb_aqtKAQAAIAAJ/page/n577",
+    "ia_id": "bub_gb_aqtKAQAAIAAJ",
+    "leaf": 577,
+    "quote": "Springer Mary Mrs, orchardist"
+   }
+  ]
+ },
+ {
+  "name": "Thomas Kerwin vineyard",
+  "add_owners": [],
+  "add_crops": [],
+  "add_notes": "Summer 1891: Kerwin was building a winery at the vineyard.",
+  "add_sources": [
+   {
+    "label": "Pacific Rural Press, vol. 42 (July-Dec. 1891)",
+    "url": "https://archive.org/details/pacruralpres42unse/page/n140",
+    "ia_id": "pacruralpres42unse",
+    "leaf": 140,
+    "quote": "Thomas Kerwin is bailding a winery at his vineyard near Cu- pertino."
+   }
+  ]
+ },
+ {
+  "name": "Novakovich Ranch (Novakovich Orchards)",
+  "add_owners": [
+   "John Hourecan (part of his 80-acre farm to c.1890)",
+   "Samuel J. and Mary Church (c.1890-1910s)",
+   "Matthew and Mary Novakovich (bought 1925)",
+   "George Novakovich (son)"
+  ],
+  "add_crops": [
+   "apricots",
+   "cherries"
+  ],
+  "add_notes": "City record: 11-acre property; house c.1895; an orchard here at least by 1910 under the Church family; possibly J. J. Butler (who owned 15 acres to the north) before the Novakoviches. The family came from Yugoslavia in 1911.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14251 Fruitvale Avenue (Novakovich Ranch) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/847",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Matthew and Mary Novakovich purchased the property in 1925."
+   },
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14251 Fruitvale Avenue (Novakovich Ranch) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/847",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The Churchs owned the property at least for 20 years, and had an orchard on the property at least as early as 1910."
+   }
+  ]
+ },
+ {
+  "name": "Rawdon Dell",
+  "add_owners": [
+   "John Hinchcliffe (or Hinsley) Ellsworth (bought 1878)",
+   "John and Eliza Smith",
+   "Jean (Smith) Currier",
+   "Amy June (Currier) Jorgensen"
+  ],
+  "add_crops": [
+   "wheat",
+   "grapes",
+   "prunes",
+   "apricots",
+   "cherries",
+   "walnuts"
+  ],
+  "add_notes": "CORRECTS the existing entry's inference. The city's file identifies Rawdon Dell Ranch as 13631 Saratoga Avenue, bought (56.68 acres, per the owner's own statement in the file) in 1878 by John H. Ellsworth; John Smith - the man in Sawyer - and his wife Eliza were the next generation and named it for Rawdon, England. So 'arrived 1888' applies to Smith, not to the ranch. Land use per the owner: grain 1878-88, grapes and a small winery 1888-98, then prunes, apricots, cherries and later walnuts. Original farmhouse removed 1944; house of 1916; about 3 acres remained in the 1980s, the rest sold for subdivisions, St. Andrew's Episcopal Church and a school. The context statement places Ellsworth's property 'northwest of Saratoga Avenue across and west of Saratoga's Heritage Orchard'.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Historic Resources Inventory file for 13631 Saratoga Avenue (Rawdon Dell Ranch) (form dated 1988, with attachments) [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=268292&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The extensive acreage was purchased by John Hinchcliffe Ellsworth, Mrs. Jorgensen's great grandfather from England, in 1878."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, July 2010",
+    "url": "https://www.saratogahistory.com/newsletters/2010_July.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "a small winery, next orchard trees of prunes, apricots, cherries, and walnuts."
+   },
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Saratoga's Heritage: A Survey of Historic Resources (Jan. 1993), entry for 13631 Saratoga Avenue (Rawdon Dell Ranch) [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=425080&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Six generations of the same family have lived and farmed on the property, which was named for a village in England."
+   }
+  ]
+ },
+ {
+  "name": "Frank Abernathy orchards",
+  "add_owners": [],
+  "add_crops": [
+   "prunes"
+  ],
+  "add_notes": "Home ranch from 1921: 21060 Saratoga Hills Road, house and 55 acres, bought from Bruce Bonney; Abernathy d. 1946 (see new entry 'Dover ranch (Bonney-Abernathy House)').",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 21060 Saratoga Hills Road (Bonney-Abernathy House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/952",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Frank was a prune grower and manager of Sorosis Orchards."
+   }
+  ]
+ },
+ {
+  "name": "Bella Vista Ranch",
+  "add_owners": [
+   "Rev. Edwin Sidney 'Sunshine' Williams (hilltop home on Three Oaks Way)"
+  ],
+  "add_crops": [],
+  "add_notes": "Possible identification (uncertain): the city record for 14901 Fruitvale Avenue says Williams's home on Three Oaks Way 'was part of the Bella Vista Ranch' and that his caretaker Nils Larson 'cultivated the orchards'. This is the same neighbourhood as the Farwell/Blaney 'Rancho Bella Vista'; whether Sawyer's 1920-22 'Bella Vista Ranch' is the same is not established.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14901 Fruitvale Avenue (Sunshine Williams Caretaker House) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/845",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "His hilltop home on Three Oaks Way was part of the Bella Vista Ranch."
+   }
+  ]
+ },
+ {
+  "name": "Odd Fellows Home tract",
+  "add_owners": [
+   "Dexter family (1880-1906)"
+  ],
+  "add_crops": [],
+  "add_notes": "The city record says the tract was 'Oakwood Farm', owned 1880-1906 by the Dexter family and bought by the Odd Fellows in 1906 for $16,500 - i.e. it is the same land as the existing registry entry 'Oakwood' (F. Dexter). Residents ran a working farm using the old farm buildings. No crops stated.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14500 Fruitvale Avenue (Odd Fellows Home) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/848",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "This property was originally called Oakwood Farm and was owned from 1880-1906 by the Dexter family. In 1906, it was purchased by the Odd Fellows for $16,500."
+   }
+  ]
+ },
+ {
+  "name": "Oakwood",
+  "add_owners": [
+   "Dexter family (1880-1906)",
+   "Independent Order of Odd Fellows (1906)"
+  ],
+  "add_crops": [],
+  "add_notes": "Same land as the existing 'Odd Fellows Home tract' entry (14500 Fruitvale Avenue), per the city record.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14500 Fruitvale Avenue (Odd Fellows Home) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/848",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "This property was originally called Oakwood Farm and was owned from 1880-1906 by the Dexter family."
+   }
+  ]
+ },
+ {
+  "name": "John Hourecan farm",
+  "add_owners": [
+   "Dr. Robert L. Hogg and Agnes (Hourecan) Hogg (3 acres, 1900; house 1904)"
+  ],
+  "add_crops": [
+   "grain",
+   "grapes",
+   "fruit"
+  ],
+  "add_notes": "The Hogg residence at 14024 Saratoga Avenue (14025 in the 1993 index) stood on Hourecan land. About 1890 part of the 80 acres was split off as the 11-acre Church (later Novakovich) place on Fruitvale Avenue.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga Heritage Preservation Commission, Historic Resources Inventory file for 14024 Saratoga Avenue (Dr. Hogg Residence) (form dated 1988, with attachments) [city Laserfiche OCR text]",
+    "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=268299&dbid=0&repo=CITYOFSARATOGA",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "Hourecan's ranch originally consisted of 80 acres of grains, grapes and fruits."
+   }
+  ]
+ },
+ {
+  "name": "Dr. Robert L. Hogg orchard",
+  "add_owners": [
+   "Lodato family (bought orchard land 1954 for the Shadow Oaks subdivision)"
+  ],
+  "add_crops": [],
+  "add_notes": "SHF: Hogg 'owned a 53-acre orchard on Saratoga Avenue where he lived' (house at 14024 Saratoga Avenue, on his father-in-law John Hourecan's land). The Lodatos bought 'the orchard land' from Dr. Hogg in 1954 for the 25-acre Shadow Oaks subdivision (Shadow Oaks Way, Woodview Lane). Crops not stated. Note the 1954 purchase 'from Dr. Robert Hogg' is as printed; whether he or his estate sold is not checked.",
+  "add_sources": [
+   {
+    "label": "Saratoga Historical Foundation newsletter, January 2017",
+    "url": "https://www.saratogahistory.com/newsletters/2017_January.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "He owned a 53-acre orchard on Saratoga Avenue where he lived."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, January 2017",
+    "url": "https://www.saratogahistory.com/newsletters/2017_January.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "The orchard land was purchased in 1954 from Dr. Robert Hogg, Saratoga's first doctor."
+   }
+  ]
+ },
+ {
+  "name": "La Cresta (Paul Masson Mountain Winery); earlier the Rodoni place",
+  "add_owners": [
+   "Seagram and Sons (bought from Martin Ray; '1941' per SHF)"
+  ],
+  "add_crops": [],
+  "add_notes": "Masson built a lodge in 1936 on 14 acres across Pierce Road from the winery entrance (14574 Pierce Road in the 2009 record; 14820 in 1993). SHF newsletters give 1905 for the purchase from Rodoni and for 'La Cresta', and say Ray rebuilt after a 1941 fire 'before selling it to Seagram and Sons in 1941' - the existing entry has 1943 for the next owner; dates conflict. Stones from the earthquake-ruined Saratoga Winery (former Maclay tannery) were used for the winery. The Reynolds/Kerwin ranch on Fruitvale Avenue grew grapes for Masson.",
+  "add_sources": [
+   {
+    "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 14574 Pierce Road (Paul Masson Lodge) (Archives & Architecture, 2009)",
+    "url": "https://www.saratoga.ca.us/DocumentCenter/View/914",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "After retiring in 1936 he built his new French Chateau on 14 acres across Pierce Road from the entrance on Pierce Road to his Mountain Winery."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, November 2010",
+    "url": "https://www.saratogahistory.com/newsletters/2010_November.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "fire that destroyed the winery in 1941. He rebuilt the winery before selling it to Seagram and Sons in 1941."
+   }
+  ]
+ },
+ {
+  "name": "Garrod ranch (Garrod Farms)",
+  "add_owners": [
+   "Mount Eden Orchard and Vineyard Company (seller, 1893)",
+   "Vince Garrod",
+   "Bill Cooper / Cooper-Garrod Estate Vineyards"
+  ],
+  "add_crops": [
+   "prunes",
+   "apricots",
+   "wine grapes (since 1972)"
+  ],
+  "add_notes": "Land bought in 1893 from the Mount Eden Orchard and Vineyard Company. Orchards gave way to riding stables (from about the mid-1960s: 'the last 45 years', written 2009) and, from 1972, vineyards; first commercial wine label 1994.",
+  "add_sources": [
+   {
+    "label": "Saratoga Historical Foundation newsletter, January 2013",
+    "url": "https://www.saratogahistory.com/newsletters/2013_January.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "agriculture and open space in 1893, purchasing lands from the Mount Eden Orchard and Vineyard Company."
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, September 2009",
+    "url": "https://www.saratogahistory.com/newsletters/2009_Sept.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "over 100 years originally had orchards of prunes and apricots."
+   }
+  ]
+ },
+ {
+  "name": "E. H. Guppy vineyard",
+  "add_owners": [],
+  "add_crops": [],
+  "add_notes": "R. V. Garrod's reminiscences (as reprinted by SHF): Guppy called his vineyard 'Mt. Eden', the first large vineyard in the valley, and Mt. Eden Road takes its name from it.",
+  "add_sources": [
+   {
+    "label": "Saratoga Historical Foundation newsletter, July 2010",
+    "url": "https://www.saratogahistory.com/newsletters/2010_July.pdf",
+    "ia_id": null,
+    "leaf": null,
+    "quote": "large vineyard in it owned by Mr. Guppy who called his vineyard \"Mt. Eden.\" The road was named Mt. Eden after this vineyard."
+   }
+  ]
+ }
+]
