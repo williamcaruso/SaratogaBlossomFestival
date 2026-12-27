@@ -247,9 +247,9 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
             return (
               <div key={g} className="mt-3">
                 <p className="text-[0.86rem] text-ink-faint">{name}</p>
-                <div className="mt-1.5 flex flex-wrap gap-2">
+                <div className="-mx-1 mt-1.5 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
                   {set.map((o) => (
-                    <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => pick(o)} className={chip(which === o.id)}>
+                    <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => pick(o)} className={`${chip(which === o.id)} shrink-0 whitespace-nowrap`}>
                       <span className="display block text-[1.1rem] leading-none tabular-nums">{o.year}</span>
                       <span className="label mt-1 block text-[0.58rem]">{o.area}</span>
                     </button>
