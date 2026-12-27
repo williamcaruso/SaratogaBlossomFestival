@@ -78,3 +78,6 @@ The original source files for the museum, kept as received. Nothing here is serv
 ## Not in the public repository
 
 The large originals (the program PDF, both films, the two State Library scans and the orchard-road scan) and `research/web/` are excluded from git. Keep a separate backup of them.
+
+
+**Added later:** `film/1921_journeys-through-the-valley-of-hearts-delight_ford-educational-library_nara-92285_fc-fc-2437.mp4` (originally `fc-fc-2437.mp4`): the complete Ford Educational Library film, 1921, from the U.S. National Archives, Ford Motor Company Collection, FC-FC-2437, NAID 92285 (https://catalog.archives.gov/id/92285). Festival sequence at about 8:50 to 9:25. Web excerpt (7:37 to 10:12): `public/archive/film/valley-1921.mp4`. Not tracked in git (195 MB).

@@ -43,6 +43,7 @@ next-env.d.ts
 # raw source assets too large for the repository (see assets/INVENTORY.md)
 /assets/programs/*.pdf
 /assets/film/*.mov
+/assets/film/*.mp4
 /assets/photographs/1913_*andrew-p-hill*.jpeg
 /assets/photographs/undated_orchard-road-in-bloom_source-unconfirmed.jpeg
 

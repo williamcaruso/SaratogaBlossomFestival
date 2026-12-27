@@ -436,7 +436,7 @@ export const PHOTOS: Photo[] = [
     date: "1921 or earlier",
     alt: "A film frame: blossom branches in the foreground, rows of parked automobiles, and a hillside covered with spectators.",
     caption: "A frame from “Journeys Through the Valley of Heart's Delight,” released in 1921, whose title card reads “Annual County Blossom Festival at Saratoga.”",
-    credit: "Ford Educational Library · U.S. National Archives (FC-FC-2437)",
+    credit: "Ford Educational Library · Ford Motor Company Collection, U.S. National Archives (FC-FC-2437, NAID 92285)",
   },
   {
     id: "film-chorus-1921",
@@ -447,7 +447,7 @@ export const PHOTOS: Photo[] = [
     date: "1921 or earlier",
     alt: "A film frame: a large chorus, the women in white, massed on an open-air stage above a dense crowd.",
     caption: "A second frame from the same 1921 film.",
-    credit: "Ford Educational Library · U.S. National Archives (FC-FC-2437)",
+    credit: "Ford Educational Library · Ford Motor Company Collection, U.S. National Archives (FC-FC-2437, NAID 92285)",
   },
   {
     id: "film-stage-1931",
@@ -491,7 +491,7 @@ export const PHOTOS: Photo[] = [
     date: "1921 or earlier",
     alt: "A silent-film title card in white lettering on black reading “Annual County Blossom Festival at Saratoga,” marked Ford Educational Library.",
     caption: "The title card that introduces the festival in “Journeys Through the Valley of Heart's Delight,” released in 1921.",
-    credit: "Ford Educational Library · U.S. National Archives (FC-FC-2437)",
+    credit: "Ford Educational Library · Ford Motor Company Collection, U.S. National Archives (FC-FC-2437, NAID 92285)",
   },
   {
     id: "film-faces",
@@ -626,6 +626,19 @@ export type Film = {
 };
 
 export const FILMS: Film[] = [
+  {
+    id: "1921",
+    src: "/archive/film/valley-1921.mp4",
+    poster: "/archive/film/valley-1921-poster.jpg",
+    heading: ["1921,", "from blossom to prune"],
+    title: "Journeys Through the Valley of Heart's Delight, 1921 (excerpt)",
+    description:
+      "The Ford Motor Company's travel film of the Santa Clara Valley. This excerpt runs from the orchards in bloom to the title card “Annual County Blossom Festival at Saratoga”: the hillside crowd and its parked automobiles seen through a spray of blossom, and the chorus in white on the outdoor stage. Then, “by the alchemy of a California sun,” come the pickers on their ladders and the “largest drying grounds in the world.” Silent.",
+    credit:
+      "Ford Educational Library, released 1921. Ford Motor Company Collection, U.S. National Archives, FC-FC-2437 (National Archives Identifier 92285). About two and a half minutes of a film that runs nearly twelve.",
+    url: "https://catalog.archives.gov/id/92285",
+    host: "catalog.archives.gov",
+  },
   {
     id: "1931",
     src: "/archive/film/saratoga-1931.mp4",

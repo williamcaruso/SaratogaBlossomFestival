@@ -429,6 +429,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus", names: "Dr. Charles M. Richards, Dean Howard M. Hanson, Prof. F. F. Jeffers" },
     ],
     photo: "tree-1921",
+    film: true,
     sources: [
       { label: "Richmond Terminal, Mar. 25, 1921", url: "https://archive.org/details/cric_007564", scan: "cric-007564" },
       { label: "Oakland Tribune, Mar. 20, 1921", url: "https://archive.org/details/oakland-tribune-1921-03-20", scan: "oakland-tribune-1921-03-20" },

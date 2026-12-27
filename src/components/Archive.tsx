@@ -21,7 +21,7 @@ export function Archive() {
         }
       >
         <p>
-          Three original programs, a handful of photographs and one reel of film. Open
+          Three original programs, the photographs and three reels of film. Open
           anything to look closely. The programs can be read page by page.
         </p>
       </GalleryHeading>

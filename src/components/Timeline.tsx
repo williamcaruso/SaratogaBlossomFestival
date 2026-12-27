@@ -327,7 +327,7 @@ function Entry({ f }: { f: Festival }) {
                 </a>
               )}
               {f.film && (
-                <a href="#film" className="label link pb-0.5 text-ink">
+                <a href={`#film-${f.year}`} className="label link pb-0.5 text-ink">
                   Watch the film →
                 </a>
               )}
