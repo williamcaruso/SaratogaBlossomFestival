@@ -150,7 +150,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "N. Carmichael 20"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03672,
+   "lat": 37.26297,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Corpstein ranch",
@@ -188,7 +193,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "J. P. Corpstein 40 / L. Corpstein 40 / J. Corpstein 40"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.04634,
+   "lat": 37.27604,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Cunningham orchards (Saratoga Avenue)",
@@ -282,7 +292,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "I. H. Diseren 40.25"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.04812,
+   "lat": 37.26569,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Doidge orchard (Pierce Road)",
@@ -324,7 +339,12 @@
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1757",
     "quote": "In 1911 he leased Mrs. Elizabeth A. Doidge's orchard on Pierce Road for two years"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.05283,
+   "lat": 37.2624,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "E. H. Guppy vineyard",
@@ -348,7 +368,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/113",
     "quote": "The original 24 acres is all in vineyard except the fine family orchard of about an acre"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.06177,
+   "lat": 37.27108,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Fairview Farm",
@@ -437,7 +462,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "C. D. Blaney 68.2 / Farwell Rd."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.02152,
+   "lat": 37.25366,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Frank Abernathy orchards",
@@ -514,7 +544,12 @@
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1352",
     "quote": "full-bearing orchards of prunes, apricots, walnuts, pears, apples, peaches and vineyard"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.062,
+   "lat": 37.283,
+   "basis": "Placed from its present-day address (our estimate)"
+  }
  },
  {
   "name": "George W. Cox orchards",
@@ -606,7 +641,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/78",
     "quote": "Handy and Maylone 380"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03057,
+   "lat": 37.23319,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Graves farms (Saratoga Avenue / Prospect Road)",
@@ -752,7 +792,12 @@
     "url": "https://saratogahistory.com/misc%20documents/2010-Saratoga-Historical-Bike-Ride.pdf",
     "quote": "It was formerly owned by the Seagraves family and the 14 acres are presently maintained by neighbor Novakovich."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.0155,
+   "lat": 37.2705,
+   "basis": "Placed from its present-day address (our estimate)"
+  }
  },
  {
   "name": "Huggins orchard (between Los Gatos and Saratoga)",
@@ -870,7 +915,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "J. Cox 105A."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.0213,
+   "lat": 37.27745,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "John Hourecan farm",
@@ -967,7 +1017,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "Paul Masson Champagne Co. 160"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.058,
+   "lat": 37.259,
+   "basis": "Placed from its present-day address (our estimate)"
+  }
  },
  {
   "name": "Lawrence Russell orchard",
@@ -1008,7 +1063,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "L. Russell 79.5"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03437,
+   "lat": 37.27252,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Louis J. Bonnet orchard",
@@ -1071,7 +1131,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "Loyst Bros. 161 A."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.05272,
+   "lat": 37.26835,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Mascot Villa",
@@ -1144,7 +1209,12 @@
     "url": "https://saratogafalcon.org/?p=9785",
     "quote": "The Yugoslavian family, which immigrated to California in 1911 and to Saratoga in 1925, also purchased another orchard located across the street from West Valley College."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.013,
+   "lat": 37.264,
+   "basis": "Placed from its present-day address (our estimate)"
+  }
  },
  {
   "name": "O. B. Kimball orchard",
@@ -1183,7 +1253,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/113",
     "quote": "We find 28 acres planted in orchard, 21 acres being prunes 4 and 5 years old, 400 plums 7 years old, 300 to 400 apricots 7 and 8 years old and 100 peaches 5 years old."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03908,
+   "lat": 37.2711,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Oakwood",
@@ -1238,7 +1313,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "Odd Fellows Home of Cal. 80"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.00732,
+   "lat": 37.25122,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Prospect Vineyard",
@@ -1591,7 +1671,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/113",
     "quote": "Saratoga Park consists of 220 acres of land. The Park is subdivided into 220 parcels, containing 1 acre each, roads inclusive."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.0434,
+   "lat": 37.23877,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Sorosis Farm (Sorosis Fruit Company)",
@@ -1665,7 +1750,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/114",
     "quote": "the present orchard will run to apricots, Salway peaches, French prunes and English walnuts"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03454,
+   "lat": 37.27087,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Summit Rock Ranch",
@@ -1834,7 +1924,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "James Phelan 80 / Jas. Phelan 39.4"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03099,
+   "lat": 37.24283,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "W. D. Pollard orchard (Pollard Ranch)",
@@ -1871,7 +1966,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "W. D. Pollard 41 / Herriman Av."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03582,
+   "lat": 37.26199,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "Wakefield Ranch",
@@ -1920,7 +2020,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "L. H. Wakefield"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.01044,
+   "lat": 37.26528,
+   "basis": "Placed from its label on the 1914 county map"
+  }
  },
  {
   "name": "William Cox ranch (Cox home place, Saratoga Avenue at Cox Avenue)",
@@ -2002,7 +2107,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "W. Rice 34A."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03569,
+   "lat": 37.26571,
+   "basis": "Placed from its label on the 1888 Brainard map"
+  }
  },
  {
   "name": "Capt. William Warren ranch ('Warren Brand' prunes)",

@@ -1,0 +1,247 @@
+"use client";
+
+import "maplibre-gl/dist/maplibre-gl.css";
+import { useEffect, useRef, useState } from "react";
+import type { Map as MlMap } from "maplibre-gl";
+import type { Overlay } from "@/content/overlays";
+import type { OrchardEntry } from "./OrchardRegistry";
+
+type Pinned = OrchardEntry & { pin: { lon: number; lat: number; basis: string } };
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/**
+ * Today's ground with the past laid over it: a historic map you can fade in
+ * and out, today's lot lines, the survey section grid, and a marker for each
+ * orchard we can place.
+ */
+export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; orchards: OrchardEntry[] }) {
+  const box = useRef<HTMLDivElement>(null);
+  const map = useRef<MlMap | null>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [which, setWhich] = useState<string | null>("1914");
+  const [opacity, setOpacity] = useState(0.75);
+  const [lots, setLots] = useState(false);
+  const [sections, setSections] = useState(false);
+  const [pins, setPins] = useState(true);
+  const [base, setBase] = useState<"photo" | "topo">("photo");
+  const lotsLoaded = useRef(false);
+
+  useEffect(() => {
+    let dead = false;
+    let m: MlMap | undefined;
+    (async () => {
+      try {
+        const ml = await import("maplibre-gl");
+        if (dead || !box.current) return;
+        ml.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
+        const usgs = (name: string) => ({
+          type: "raster" as const,
+          tiles: [`https://basemap.nationalmap.gov/arcgis/rest/services/${name}/MapServer/tile/{z}/{y}/{x}`],
+          tileSize: 256,
+          maxzoom: 16,
+          attribution: "Base map: U.S. Geological Survey",
+        });
+        m = new ml.Map({
+          container: box.current,
+          center: [-122.0325, 37.2585],
+          zoom: 13.2,
+          minZoom: 11,
+          maxZoom: 18,
+          maxBounds: [[-122.2, 37.15], [-121.88, 37.37]],
+          cooperativeGestures: true,
+          attributionControl: { compact: true },
+          style: {
+            version: 8,
+            sources: { photo: usgs("USGSImageryOnly"), topo: usgs("USGSTopo") },
+            layers: [
+              { id: "photo", type: "raster", source: "photo" },
+              { id: "topo", type: "raster", source: "topo", layout: { visibility: "none" } },
+            ],
+          },
+        });
+        m.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+        m.addControl(new ml.ScaleControl({ unit: "imperial" }), "bottom-left");
+        m.on("load", () => {
+          if (dead || !m) return;
+          for (const o of overlays) {
+            m.addSource(`old-${o.id}`, { type: "image", url: o.src, coordinates: o.corners });
+            m.addLayer({
+              id: `old-${o.id}`,
+              type: "raster",
+              source: `old-${o.id}`,
+              layout: { visibility: "none" },
+              paint: { "raster-opacity": 0.75, "raster-fade-duration": 0 },
+            });
+          }
+          m.addSource("lots", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+          m.addLayer({
+            id: "lots",
+            type: "line",
+            source: "lots",
+            layout: { visibility: "none" },
+            paint: { "line-color": "#ffd23f", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.3, 16, 1.4], "line-opacity": 0.9 },
+          });
+          m.addSource("sections", { type: "geojson", data: "/archive/maps/sections.json" });
+          m.addLayer({
+            id: "sections",
+            type: "line",
+            source: "sections",
+            layout: { visibility: "none" },
+            paint: { "line-color": "#4fd1ff", "line-width": 1.5, "line-dasharray": [3, 2] },
+          });
+          const pinned = orchards.filter((o): o is Pinned => !!(o as Pinned).pin);
+          m.addSource("orchards", {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: pinned.map((o) => ({
+                type: "Feature" as const,
+                geometry: { type: "Point" as const, coordinates: [o.pin.lon, o.pin.lat] },
+                properties: {
+                  name: o.name,
+                  owners: o.owners.join("; "),
+                  crops: o.crops.join(", "),
+                  acres: o.acres ?? "",
+                  years: o.years ?? "",
+                  basis: o.pin.basis,
+                },
+              })),
+            },
+          });
+          m.addLayer({
+            id: "orchards",
+            type: "circle",
+            source: "orchards",
+            paint: { "circle-radius": 8, "circle-color": "#e0557f", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
+          });
+          m.on("click", "orchards", (e) => {
+            const f = e.features?.[0];
+            if (!f || !m) return;
+            const p = f.properties as Record<string, string>;
+            new ml.Popup({ maxWidth: "300px", offset: 12 })
+              .setLngLat((f.geometry as GeoJSON.Point).coordinates as [number, number])
+              .setHTML(
+                `<strong style="font-size:1.05rem">${esc(p.name)}</strong>` +
+                  `<br><span style="opacity:.75">${esc([p.acres ? `${p.acres} acres` : "", p.years].filter(Boolean).join(" · "))}</span>` +
+                  `<p style="margin:.5em 0 0"><b>Owners:</b> ${esc(p.owners)}</p>` +
+                  (p.crops ? `<p style="margin:.3em 0 0"><b>Grew:</b> ${esc(p.crops)}</p>` : "") +
+                  `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">${esc(p.basis)}. Marker positions are approximate.</p>`,
+              )
+              .addTo(m);
+          });
+          m.on("mouseenter", "orchards", () => m && (m.getCanvas().style.cursor = "pointer"));
+          m.on("mouseleave", "orchards", () => m && (m.getCanvas().style.cursor = ""));
+          map.current = m;
+          setReady(true);
+        });
+      } catch {
+        if (!dead) setFailed(true);
+      }
+    })();
+    return () => {
+      dead = true;
+      map.current = null;
+      m?.remove();
+    };
+  }, [overlays, orchards]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    const show = (id: string, on: boolean) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    for (const o of overlays) {
+      show(`old-${o.id}`, o.id === which);
+      m.setPaintProperty(`old-${o.id}`, "raster-opacity", opacity);
+    }
+    show("photo", base === "photo");
+    show("topo", base === "topo");
+    show("sections", sections);
+    show("orchards", pins);
+    show("lots", lots);
+    if (lots && !lotsLoaded.current) {
+      lotsLoaded.current = true;
+      (m.getSource("lots") as unknown as { setData: (d: string) => void }).setData("/archive/maps/lots-today.json");
+    }
+  }, [ready, which, opacity, lots, sections, pins, base, overlays]);
+
+  const current = overlays.find((o) => o.id === which);
+  const chip = (on: boolean) =>
+    `rounded-full border px-3.5 py-2 text-left transition-colors duration-300 ${
+      on ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink hover:text-ink"
+    }`;
+  const check = "flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft";
+
+  return (
+    <div>
+      <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <fieldset>
+          <legend className="label text-ink-faint">Lay an old map over today</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {overlays.map((o) => (
+              <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => setWhich(o.id)} className={chip(which === o.id)}>
+                <span className="display block text-[1.1rem] leading-none tabular-nums">{o.year}</span>
+              </button>
+            ))}
+            <button type="button" aria-pressed={which === null} onClick={() => setWhich(null)} className={chip(which === null)}>
+              <span className="label">None</span>
+            </button>
+          </div>
+        </fieldset>
+        <label className="block lg:w-64">
+          <span className="label text-ink-faint">Fade between then and now</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={opacity}
+            disabled={!which}
+            onChange={(e) => setOpacity(Number(e.target.value))}
+            className="mt-2 w-full accent-[var(--color-blossom-deep)]"
+          />
+        </label>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+        <label className={check}>
+          <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Orchards we can place
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={lots} onChange={(e) => setLots(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Lot lines today
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={sections} onChange={(e) => setSections(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Survey sections (one mile square)
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={base === "topo"} onChange={(e) => setBase(e.target.checked ? "topo" : "photo")} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Street map instead of aerial photo
+        </label>
+      </div>
+
+      <div className="bleed relative mt-4 h-[72svh] min-h-[420px] border-y border-rule bg-[#ddd6c8] sm:border">
+        <div ref={box} role="application" aria-label="Interactive map of Saratoga with historic maps laid over the present day" className="h-full w-full" />
+        {failed && (
+          <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-ink-soft">
+            The interactive map could not start in this browser. The same maps are in the viewer below.
+          </p>
+        )}
+      </div>
+
+      <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
+        {current ? (
+          <>
+            <strong className="font-medium text-ink">{current.year}:</strong> {current.label}. {current.fit}
+          </>
+        ) : (
+          "Today from the air. Choose a year to lay an old map over it."
+        )}{" "}
+        On a phone, use two fingers to move the map.
+      </p>
+    </div>
+  );
+}

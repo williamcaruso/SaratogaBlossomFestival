@@ -13,6 +13,7 @@ export type OrchardEntry = {
   years: string | null;
   notes: string;
   sources: { label: string; url: string | null; quote: string | null }[];
+  pin?: { lon: number; lat: number; basis: string };
 };
 
 const PLACED = {

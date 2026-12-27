@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InteractiveMap } from "@/components/InteractiveMap";
 import { MapViewer } from "@/components/MapViewer";
 import { MotionPrefs } from "@/components/MotionPrefs";
 import { OrchardRegistry, type OrchardEntry } from "@/components/OrchardRegistry";
 import { MAPS } from "@/content/maps";
+import { OVERLAYS } from "@/content/overlays";
 import ORCHARDS from "@/content/orchards.json";
 import { SITE } from "@/content/site";
 
@@ -52,10 +54,35 @@ export default function OrchardsPage() {
           {MAPS.length} maps and aerials · {entries.length} orchards and ranches
         </p>
 
-        <section aria-labelledby="maps" className="mt-14">
-          <h2 id="maps" className="sr-only">
-            Maps and aerial photographs
+        <section aria-labelledby="then-now" className="mt-14">
+          <h2 id="then-now" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            Then, over now
           </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            Four of the old maps have been lined up with the ground as it is today. Fade one
+            in over the present-day aerial photograph, switch on today&rsquo;s lot lines, and
+            see whose orchard a street now runs through. The old maps print each owner&rsquo;s
+            name and boundary; tap a pink marker for what the orchard grew.
+          </p>
+          <div className="mt-8">
+            <InteractiveMap overlays={OVERLAYS} orchards={entries} />
+          </div>
+          <p className="mt-3 max-w-3xl text-[0.86rem] leading-snug text-ink-faint">
+            Lot lines: County of Santa Clara, public parcel data, 2026. Survey sections: U.S.
+            Bureau of Land Management. Present-day imagery: U.S. Geological Survey. Lot lines
+            are shown for comparison only and carry no owner information.
+          </p>
+        </section>
+
+        <section aria-labelledby="maps" className="mt-24">
+          <h2 id="maps" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            All eight maps and aerials
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            Each sheet on its own, at full size. The two aerial photographs and the two
+            earliest maps are not yet lined up with the modern map, so they appear only here.
+          </p>
+          <div className="mt-8" />
           <MapViewer maps={MAPS} />
         </section>
 
