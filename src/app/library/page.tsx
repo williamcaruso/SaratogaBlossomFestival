@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Zoomable } from "@/components/Lightbox";
 import { MotionPrefs } from "@/components/MotionPrefs";
 import { PROGRAMS } from "@/content/archive";
-import { LINKED, SAVED, UNLINKED, type Citation } from "@/content/library";
+import { LINKED, REGISTRY_LINKED, REGISTRY_SAVED, SAVED, UNLINKED, type Citation } from "@/content/library";
 import { SCANS } from "@/content/scans";
 import { SITE } from "@/content/site";
 
@@ -16,6 +16,40 @@ export const metadata: Metadata = {
 };
 
 function Cited({ cited }: { cited: Citation[] }) {
+  // A map sheet can stand behind forty orchards: show the first few and fold the rest away.
+  const first = cited.slice(0, 6);
+  const rest = cited.slice(6);
+  const link = (c: Citation) => (
+    <Link href={c.href} className="text-blossom-ink underline decoration-blossom/60 underline-offset-2 hover:text-ink">
+      {c.text}
+    </Link>
+  );
+  if (rest.length > 0) {
+    return (
+      <div className="mt-2 text-[0.9rem] leading-snug text-ink-faint">
+        <p>
+          Cited for{" "}
+          {first.map((c, i) => (
+            <span key={c.href + c.text}>
+              {i > 0 && ", "}
+              {link(c)}
+            </span>
+          ))}
+        </p>
+        <details className="mt-1">
+          <summary className="cursor-pointer hover:text-blossom-ink">and {rest.length} more</summary>
+          <p className="mt-1">
+            {rest.map((c, i) => (
+              <span key={c.href + c.text}>
+                {i > 0 && ", "}
+                {link(c)}
+              </span>
+            ))}
+          </p>
+        </details>
+      </div>
+    );
+  }
   return (
     <p className="mt-2 text-[0.9rem] leading-snug text-ink-faint">
       Cited for{" "}
@@ -60,7 +94,8 @@ export default function LibraryPage() {
           Each entry says which part of the museum relies on it.
         </p>
         <p className="label mt-6 text-ink-faint">
-          {SAVED.length} saved copies · {LINKED.length + UNLINKED.length} other sources · {PROGRAMS.length} original programs
+          {SAVED.length + REGISTRY_SAVED.length} saved copies · {LINKED.length + UNLINKED.length + REGISTRY_LINKED.length} other sources ·{" "}
+          {PROGRAMS.length} original programs
         </p>
 
         <section aria-labelledby="saved" className="mt-16">
@@ -132,6 +167,73 @@ export default function LibraryPage() {
                 ) : (
                   <span className="font-display text-[1.12rem] leading-snug">{s.label}</span>
                 )}
+                <Cited cited={s.cited} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="orchards" className="mt-24 border-t border-rule pt-12">
+          <h2 id="orchards" className="display text-[clamp(1.7rem,3vw,2.3rem)]">
+            Behind the orchard registry
+          </h2>
+          <p className="mt-2 max-w-2xl text-ink-soft">
+            The maps, atlas pages, county histories and farm papers that the{" "}
+            <Link href="/orchards" className="text-blossom-ink underline decoration-blossom/60 underline-offset-2 hover:text-ink">
+              Orchard Map
+            </Link>{" "}
+            rests on. Open one to read each passage we quote, then the whole page. Each lists the orchards that rely on it.
+          </p>
+          <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {REGISTRY_SAVED.map((s) => {
+              const page = s.plates[s.plates.length - 1];
+              return (
+                <li key={s.key}>
+                  <Zoomable plates={s.plates} label={`Open our saved copy of ${s.label}`} className="w-full">
+                    <span className="block aspect-[4/3] overflow-hidden border border-rule bg-paper-deep">
+                      <Image
+                        src={page.src}
+                        width={page.w}
+                        height={page.h}
+                        alt=""
+                        sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 92vw"
+                        className="photo h-full w-full object-cover object-top"
+                      />
+                    </span>
+                  </Zoomable>
+                  <h3 className="mt-3 font-display text-[1.05rem] leading-snug">{s.label}</h3>
+                  <Cited cited={s.cited} />
+                  <p className="mt-1 text-[0.9rem]">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-ext
+                      className="text-ink-faint underline decoration-rule underline-offset-2 hover:text-blossom-ink"
+                    >
+                      Original at its home library
+                    </a>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <h3 className="label mt-16 text-ink-faint">Linked, not copied</h3>
+          <p className="mt-2 max-w-2xl text-ink-soft">
+            Recent work by the City of Saratoga, the Saratoga Historical Foundation and others. It is theirs, so we link to it.
+          </p>
+          <ul className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
+            {REGISTRY_LINKED.map((s) => (
+              <li key={s.key} className="border-b border-rule pb-5">
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-ext
+                  className="font-display text-[1.05rem] leading-snug underline decoration-rule underline-offset-4 hover:text-blossom-ink"
+                >
+                  {s.label}
+                </a>
                 <Cited cited={s.cited} />
               </li>
             ))}

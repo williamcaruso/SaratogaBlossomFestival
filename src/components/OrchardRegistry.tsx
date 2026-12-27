@@ -1,6 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { ORCHARD_SCANS, scanPlates } from "@/content/orchard-scans";
+import { Zoomable } from "./Lightbox";
 
 export type OrchardEntry = {
   name: string;
@@ -12,8 +15,9 @@ export type OrchardEntry = {
   cats: string[];
   years: string | null;
   notes: string;
-  sources: { label: string; url: string | null; quote: string | null }[];
+  sources: { label: string; url: string | null; quote: string | null; scan?: string }[];
   pin?: { lon: number; lat: number; basis: string };
+  pictures?: { src: string; w: number; h: number; alt: string; caption: string; credit: string; url: string | null }[];
 };
 
 /** A stable anchor for an entry, shared by the registry and the map. */
@@ -32,6 +36,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
   const [q, setQ] = useState("");
   const [lit, setLit] = useState<string | null>(null);
   const [mapped, setMapped] = useState(false);
+  const [pictured, setPictured] = useState(false);
 
   // The map asks for an entry by name: clear the filters so it is listed, then go to it.
   useEffect(() => {
@@ -40,6 +45,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       setFruit(null);
       setQ("");
       setMapped(false);
+      setPictured(false);
       setLit(name);
       requestAnimationFrame(() => {
         const el = document.getElementById(orchardSlug(name));
@@ -50,8 +56,12 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       });
     };
     window.addEventListener("orchard:open", open);
+    // Arriving from the Library with an entry's anchor in the address: open that entry.
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const wanted = hash.startsWith("orchard-") ? entries.find((x) => orchardSlug(x.name) === hash) : undefined;
+    if (wanted) window.dispatchEvent(new CustomEvent("orchard:open", { detail: wanted.name }));
     return () => window.removeEventListener("orchard:open", open);
-  }, []);
+  }, [entries]);
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -59,9 +69,10 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       (e) =>
         (!fruit || e.cats.includes(fruit)) &&
         (!mapped || !!e.pin) &&
+        (!pictured || !!e.pictures?.length) &&
         (!needle || `${e.name} ${e.owners.join(" ")} ${e.where}`.toLowerCase().includes(needle)),
     );
-  }, [entries, fruit, q, mapped]);
+  }, [entries, fruit, q, mapped, pictured]);
 
   const chip = (on: boolean) =>
     `label rounded-full border px-3.5 py-2 transition-colors duration-300 ${
@@ -101,6 +112,10 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
           <input type="checkbox" checked={mapped} onChange={(e) => setMapped(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
           Only those marked on the map
         </label>
+        <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
+          <input type="checkbox" checked={pictured} onChange={(e) => setPictured(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Only those with a picture
+        </label>
       </div>
 
       <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
@@ -130,6 +145,17 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
                 </dd>
               </div>
             </dl>
+            {e.pictures && e.pictures.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {e.pictures.map((p, n) => (
+                  <li key={p.src}>
+                    <Zoomable plates={e.pictures!} start={n} label={`View larger: ${p.alt}`}>
+                      <Image src={p.src} width={p.w} height={p.h} alt={p.alt} sizes="180px" className="photo h-28 w-auto border border-rule object-cover" />
+                    </Zoomable>
+                  </li>
+                ))}
+              </ul>
+            )}
             {e.pin && (
               <button
                 type="button"
@@ -156,6 +182,18 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
                         </a>
                       ) : (
                         s.label
+                      )}
+                      {s.scan && ORCHARD_SCANS[s.scan] && (
+                        <Zoomable
+                          plates={scanPlates(ORCHARD_SCANS[s.scan], s.label, s.url)}
+                          label={`View our saved copy of ${s.label}`}
+                          className="ml-1.5 !inline-flex items-center gap-1 align-baseline text-blossom-ink underline decoration-blossom/60 underline-offset-2 transition-colors hover:text-ink"
+                        >
+                          <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden>
+                            <path d="M2 1h5.5L10 3.5V11H2z M7.5 1v2.5H10" fill="none" stroke="currentColor" strokeWidth="1" />
+                          </svg>
+                          saved copy
+                        </Zoomable>
                       )}
                     </span>
                   </li>

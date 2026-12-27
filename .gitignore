@@ -58,3 +58,6 @@ next-env.d.ts
 /assets/research/photo-candidates/*.jpg
 /assets/research/maps/*.jpg
 /assets/research/maps/_work/
+
+# Full-size picture research stays local; pictures.json and REPORT.md are tracked
+/assets/research/orchard-pictures/*.jpg
