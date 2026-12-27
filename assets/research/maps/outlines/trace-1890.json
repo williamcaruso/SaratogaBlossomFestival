@@ -1,0 +1,1448 @@
+[
+ {
+  "name": "Cunningham orchards (Saratoga Avenue)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "illegible diagonal lettering (possibly \"...Cunningham\"), no acreage read",
+  "confidence": "low",
+  "note": "Lettering at the pin runs diagonally across Saratoga Avenue between lots \"E.M.C. 8 1/2 A\", \"H.E.M. 10\" and the triangle west of J. Hourecan; I could not read it or tie it to one enclosed parcel. The registry entry also covers several family holdings (32, 9.5, 6, 8.5 a.). Not traced."
+ },
+ {
+  "name": "Dent orchard at Saratoga",
+  "status": "traced",
+  "px": [
+   [
+    1692,
+    275
+   ],
+   [
+    1828,
+    275
+   ],
+   [
+    1828,
+    330
+   ],
+   [
+    1690,
+    440
+   ],
+   [
+    1660,
+    444
+   ],
+   [
+    1645,
+    432
+   ],
+   [
+    1647,
+    420
+   ],
+   [
+    1660,
+    413
+   ],
+   [
+    1678,
+    405
+   ],
+   [
+    1680,
+    393
+   ],
+   [
+    1666,
+    372
+   ],
+   [
+    1661,
+    345
+   ],
+   [
+    1665,
+    322
+   ],
+   [
+    1678,
+    300
+   ]
+  ],
+  "ring": [
+   [
+    -122.036712,
+    37.282929
+   ],
+   [
+    -122.03264,
+    37.28295
+   ],
+   [
+    -122.032621,
+    37.281649
+   ],
+   [
+    -122.036713,
+    37.279026
+   ],
+   [
+    -122.037609,
+    37.278926
+   ],
+   [
+    -122.038063,
+    37.279208
+   ],
+   [
+    -122.038007,
+    37.279492
+   ],
+   [
+    -122.037621,
+    37.27966
+   ],
+   [
+    -122.037085,
+    37.279852
+   ],
+   [
+    -122.037029,
+    37.280136
+   ],
+   [
+    -122.037456,
+    37.28063
+   ],
+   [
+    -122.037615,
+    37.281268
+   ],
+   [
+    -122.037503,
+    37.281813
+   ],
+   [
+    -122.037122,
+    37.282335
+   ],
+   [
+    -122.036712,
+    37.282929
+   ]
+  ],
+  "acres_traced": 32.5,
+  "acres_on_map": 46.51,
+  "label_on_map": "R. E. Dent 46.51",
+  "confidence": "medium",
+  "note": "N line, E line (Saratoga-Mountain View road side) and the diagonal road on the SE are ruled and clear. West side taken as the creek (double wavy line). Traced area is 30% under the lettered 46.51; no other ruled west boundary found (the N line runs about 40 px west of the creek, to x=1650). Kept because the three ruled sides are certain; west side is the uncertain one."
+ },
+ {
+  "name": "Ellsworth Brothers orchard and vineyard",
+  "status": "traced",
+  "px": [
+   [
+    2131,
+    813
+   ],
+   [
+    2395,
+    813
+   ],
+   [
+    2335,
+    878
+   ],
+   [
+    2290,
+    925
+   ],
+   [
+    2258,
+    960
+   ],
+   [
+    2225,
+    958
+   ],
+   [
+    2208,
+    964
+   ],
+   [
+    2190,
+    953
+   ],
+   [
+    2185,
+    962
+   ],
+   [
+    2160,
+    958
+   ],
+   [
+    2140,
+    948
+   ],
+   [
+    2128,
+    937
+   ]
+  ],
+  "ring": [
+   [
+    -122.023377,
+    37.270273
+   ],
+   [
+    -122.015473,
+    37.270314
+   ],
+   [
+    -122.017246,
+    37.268767
+   ],
+   [
+    -122.018577,
+    37.267649
+   ],
+   [
+    -122.019522,
+    37.266816
+   ],
+   [
+    -122.020511,
+    37.266858
+   ],
+   [
+    -122.021018,
+    37.266713
+   ],
+   [
+    -122.021561,
+    37.26697
+   ],
+   [
+    -122.021707,
+    37.266757
+   ],
+   [
+    -122.022457,
+    37.266847
+   ],
+   [
+    -122.023059,
+    37.267081
+   ],
+   [
+    -122.023423,
+    37.267339
+   ],
+   [
+    -122.023377,
+    37.270273
+   ]
+  ],
+  "acres_traced": 49.2,
+  "acres_on_map": 56.63,
+  "label_on_map": "J. H. & S. Ellsworth 56.63",
+  "confidence": "medium",
+  "note": "N and W lines ruled and clear. S side follows a wavy creek line; SE side is the NW edge of Saratoga Avenue, partly hidden under the heavy \"SIMMONS TRACT\" overprint, so the road edge between about y=880 and y=960 is interpolated."
+ },
+ {
+  "name": "Fairview Farm",
+  "status": "traced",
+  "px": [
+   [
+    2425,
+    1545
+   ],
+   [
+    2574,
+    1545
+   ],
+   [
+    2574,
+    1657
+   ],
+   [
+    2425,
+    1657
+   ]
+  ],
+  "ring": [
+   [
+    -122.014314,
+    37.253005
+   ],
+   [
+    -122.009853,
+    37.253029
+   ],
+   [
+    -122.009813,
+    37.250379
+   ],
+   [
+    -122.014274,
+    37.250356
+   ],
+   [
+    -122.014314,
+    37.253005
+   ]
+  ],
+  "acres_traced": 28.7,
+  "acres_on_map": 30,
+  "label_on_map": "A. N. Van Fleet 30 A.",
+  "confidence": "high",
+  "note": "Rectangle with four ruled sides. Registry gives 45 a.; map letters 30 A. An unnamed \"10 A.\" lot adjoins on the south (not included)."
+ },
+ {
+  "name": "Hans A. Boysen orchard",
+  "status": "traced",
+  "px": [
+   [
+    2566,
+    523
+   ],
+   [
+    2605,
+    553
+   ],
+   [
+    2643,
+    588
+   ],
+   [
+    2590,
+    640
+   ],
+   [
+    2530,
+    700
+   ],
+   [
+    2470,
+    762
+   ],
+   [
+    2464,
+    762
+   ],
+   [
+    2463,
+    718
+   ],
+   [
+    2445,
+    700
+   ],
+   [
+    2452,
+    675
+   ],
+   [
+    2460,
+    650
+   ],
+   [
+    2470,
+    635
+   ],
+   [
+    2485,
+    618
+   ],
+   [
+    2500,
+    600
+   ],
+   [
+    2515,
+    580
+   ],
+   [
+    2530,
+    562
+   ],
+   [
+    2548,
+    545
+   ]
+  ],
+  "ring": [
+   [
+    -122.010457,
+    37.2772
+   ],
+   [
+    -122.009279,
+    37.276497
+   ],
+   [
+    -122.008129,
+    37.275675
+   ],
+   [
+    -122.009697,
+    37.274437
+   ],
+   [
+    -122.011472,
+    37.273008
+   ],
+   [
+    -122.013246,
+    37.271532
+   ],
+   [
+    -122.013426,
+    37.271531
+   ],
+   [
+    -122.013471,
+    37.272572
+   ],
+   [
+    -122.014017,
+    37.272995
+   ],
+   [
+    -122.013816,
+    37.273587
+   ],
+   [
+    -122.013586,
+    37.27418
+   ],
+   [
+    -122.013292,
+    37.274536
+   ],
+   [
+    -122.012849,
+    37.274941
+   ],
+   [
+    -122.012406,
+    37.275369
+   ],
+   [
+    -122.011964,
+    37.275844
+   ],
+   [
+    -122.011521,
+    37.276272
+   ],
+   [
+    -122.010988,
+    37.276677
+   ],
+   [
+    -122.010457,
+    37.2772
+   ]
+  ],
+  "acres_traced": 34.3,
+  "acres_on_map": 38,
+  "label_on_map": "H. A. Boysen 38 A.",
+  "confidence": "high",
+  "note": "Between Quito (Saratoga) Creek and the NW edge of Saratoga Avenue; N side is a dash-dot line, S side a short ruled line from creek to road. Creek side follows the east bank line."
+ },
+ {
+  "name": "Hutton ranch",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 56,
+  "label_on_map": "H. Hutton 56",
+  "confidence": "low",
+  "note": "Parcel lettered \"H. Hutton 56\" runs off the east edge of the image (its N and S lines both reach x=3000), so it cannot be closed. Also the registry entry is the 227 a. ranch, of which this is only the 1890 remnant."
+ },
+ {
+  "name": "J. E. Abbott orchard (Imperial / Epineuse prunes)",
+  "status": "traced",
+  "px": [
+   [
+    1663,
+    165
+   ],
+   [
+    1828,
+    165
+   ],
+   [
+    1828,
+    264
+   ],
+   [
+    1618,
+    264
+   ],
+   [
+    1621,
+    232
+   ],
+   [
+    1645,
+    232
+   ]
+  ],
+  "ring": [
+   [
+    -122.037619,
+    37.285526
+   ],
+   [
+    -122.032679,
+    37.285552
+   ],
+   [
+    -122.032644,
+    37.28321
+   ],
+   [
+    -122.038931,
+    37.283177
+   ],
+   [
+    -122.038853,
+    37.283935
+   ],
+   [
+    -122.038134,
+    37.283938
+   ],
+   [
+    -122.037619,
+    37.285526
+   ]
+  ],
+  "acres_traced": 31.5,
+  "acres_on_map": 34.9,
+  "label_on_map": "J. E. Abbott 34.90",
+  "confidence": "high",
+  "note": "N, E, S lines ruled. West side is the ruled diagonal shared with lot \"A.L.S. 11.64\", then a short jog west and a line down to the S line. A creek crosses the parcel (not a boundary)."
+ },
+ {
+  "name": "John Hourecan farm",
+  "status": "traced",
+  "px": [
+   [
+    2187,
+    1088
+   ],
+   [
+    2412,
+    1088
+   ],
+   [
+    2412,
+    1236
+   ],
+   [
+    2130,
+    1230
+   ],
+   [
+    2130,
+    1132
+   ]
+  ],
+  "ring": [
+   [
+    -122.021602,
+    37.263777
+   ],
+   [
+    -122.014866,
+    37.263812
+   ],
+   [
+    -122.014813,
+    37.260312
+   ],
+   [
+    -122.023258,
+    37.260409
+   ],
+   [
+    -122.023293,
+    37.262727
+   ],
+   [
+    -122.021602,
+    37.263777
+   ]
+  ],
+  "acres_traced": 68.2,
+  "acres_on_map": 79,
+  "label_on_map": "J. Hourecan 79 A.",
+  "confidence": "high",
+  "note": "N, E (McCall Road side), S, W lines ruled; NW corner cut by the SE edge of Saratoga Avenue. Traced area 14% under lettered 79."
+ },
+ {
+  "name": "Klotz ranch (Mrs. Christina Allen)",
+  "status": "traced",
+  "px": [
+   [
+    1844,
+    348
+   ],
+   [
+    2133,
+    348
+   ],
+   [
+    2133,
+    386
+   ],
+   [
+    1844,
+    386
+   ]
+  ],
+  "ring": [
+   [
+    -122.032135,
+    37.281226
+   ],
+   [
+    -122.023483,
+    37.281271
+   ],
+   [
+    -122.023469,
+    37.280373
+   ],
+   [
+    -122.032122,
+    37.280327
+   ],
+   [
+    -122.032135,
+    37.281226
+   ]
+  ],
+  "acres_traced": 18.9,
+  "acres_on_map": 20.45,
+  "label_on_map": "Mrs E. Klotz 20.45",
+  "confidence": "high",
+  "note": "Narrow strip east of the Saratoga-Mountain View road; W = road east edge, E = dashed line at x=2132, N and S ruled/dashed lines. The \".45\" is small superscript; read as 20.45."
+ },
+ {
+  "name": "M. S. Bowdish orchard",
+  "status": "traced",
+  "px": [
+   [
+    2713,
+    2432
+   ],
+   [
+    2750,
+    2398
+   ],
+   [
+    2800,
+    2347
+   ],
+   [
+    2850,
+    2307
+   ],
+   [
+    2890,
+    2278
+   ],
+   [
+    2953,
+    2362
+   ],
+   [
+    2905,
+    2405
+   ],
+   [
+    2855,
+    2448
+   ],
+   [
+    2835,
+    2463
+   ],
+   [
+    2812,
+    2470
+   ],
+   [
+    2798,
+    2482
+   ],
+   [
+    2785,
+    2502
+   ],
+   [
+    2773,
+    2520
+   ],
+   [
+    2740,
+    2483
+   ]
+  ],
+  "ring": [
+   [
+    -122.005375,
+    37.23207
+   ],
+   [
+    -122.00428,
+    37.232881
+   ],
+   [
+    -122.002801,
+    37.234095
+   ],
+   [
+    -122.001318,
+    37.235049
+   ],
+   [
+    -122.000131,
+    37.235741
+   ],
+   [
+    -121.998215,
+    37.233764
+   ],
+   [
+    -121.999637,
+    37.232739
+   ],
+   [
+    -122.001118,
+    37.231714
+   ],
+   [
+    -122.001712,
+    37.231356
+   ],
+   [
+    -122.002398,
+    37.231187
+   ],
+   [
+    -122.002813,
+    37.230901
+   ],
+   [
+    -122.003195,
+    37.230426
+   ],
+   [
+    -122.003548,
+    37.229999
+   ],
+   [
+    -122.004549,
+    37.230868
+   ],
+   [
+    -122.005375,
+    37.23207
+   ]
+  ],
+  "acres_traced": 43.8,
+  "acres_on_map": 42.27,
+  "label_on_map": "M. S. Bowdish 42.27",
+  "confidence": "medium",
+  "note": "NE of the heavy diagonal road line. NW and NE sides ruled and clear; SE side is a ruled line partly hidden under the large \"RIN\" overprint (seen between the letters, joined straight); S side a wavy creek line to the road. Registry says 111 a. and \"south-west side of the road\": on this image the lettered parcel lies NE of the heavy line."
+ },
+ {
+  "name": "Mascot Villa",
+  "status": "traced",
+  "px": [
+   [
+    2576,
+    1845
+   ],
+   [
+    2726,
+    1845
+   ],
+   [
+    2726,
+    1999
+   ],
+   [
+    2608,
+    1999
+   ],
+   [
+    2576,
+    1964
+   ]
+  ],
+  "ring": [
+   [
+    -122.009686,
+    37.245933
+   ],
+   [
+    -122.005196,
+    37.245957
+   ],
+   [
+    -122.005141,
+    37.242314
+   ],
+   [
+    -122.008673,
+    37.242296
+   ],
+   [
+    -122.009644,
+    37.243118
+   ],
+   [
+    -122.009686,
+    37.245933
+   ]
+  ],
+  "acres_traced": 38.8,
+  "acres_on_map": 40,
+  "label_on_map": "Mrs E. P. Maynard 40",
+  "confidence": "high",
+  "note": "N, W ruled; E dash-dot line; S ruled line; SW corner cut by the Saratoga-Los Gatos road. Label initials are E. P., registry has Mrs. H. G. Maynard."
+ },
+ {
+  "name": "Mt. Eden Orchard & Vineyard Land Co. tract",
+  "status": "traced",
+  "px": [
+   [
+    628,
+    145
+   ],
+   [
+    778,
+    145
+   ],
+   [
+    778,
+    300
+   ],
+   [
+    928,
+    300
+   ],
+   [
+    920,
+    748
+   ],
+   [
+    628,
+    748
+   ]
+  ],
+  "ring": [
+   [
+    -122.068612,
+    37.285836
+   ],
+   [
+    -122.064121,
+    37.28586
+   ],
+   [
+    -122.064066,
+    37.282194
+   ],
+   [
+    -122.059575,
+    37.282217
+   ],
+   [
+    -122.059655,
+    37.271619
+   ],
+   [
+    -122.068397,
+    37.271573
+   ],
+   [
+    -122.068612,
+    37.285836
+   ]
+  ],
+  "acres_traced": 268.2,
+  "acres_on_map": 280,
+  "label_on_map": "Mt. Eden(?) Orchard Vineyard & Land Co. 280 A.",
+  "confidence": "medium",
+  "note": "E half of sec. 34 less the Pfeiffer notch at the NE corner. N, E, S lines ruled; W side is the dash-dot/solid N-S line through the \"34\" (section centre line), not an ordinary ruled parcel line. Area agrees within 5%. First words of the label not clearly legible."
+ },
+ {
+  "name": "Oakwood",
+  "status": "traced",
+  "px": [
+   [
+    2574,
+    1392
+   ],
+   [
+    2731,
+    1392
+   ],
+   [
+    2731,
+    1702
+   ],
+   [
+    2574,
+    1702
+   ]
+  ],
+  "ring": [
+   [
+    -122.009908,
+    37.256647
+   ],
+   [
+    -122.005208,
+    37.256672
+   ],
+   [
+    -122.005097,
+    37.24934
+   ],
+   [
+    -122.009797,
+    37.249315
+   ],
+   [
+    -122.009908,
+    37.256647
+   ]
+  ],
+  "acres_traced": 83.7,
+  "acres_on_map": 81.35,
+  "label_on_map": "F. Dexter 81.35 A.",
+  "confidence": "high",
+  "note": "Rectangle; N heavy line, W and E ruled, S dash-dot line."
+ },
+ {
+  "name": "Rispaud ranch (Long Bridge)",
+  "status": "traced",
+  "px": [
+   [
+    311,
+    1737
+   ],
+   [
+    340,
+    1745
+   ],
+   [
+    370,
+    1752
+   ],
+   [
+    400,
+    1760
+   ],
+   [
+    430,
+    1766
+   ],
+   [
+    470,
+    1762
+   ],
+   [
+    520,
+    1752
+   ],
+   [
+    555,
+    1745
+   ],
+   [
+    578,
+    1745
+   ],
+   [
+    600,
+    1765
+   ],
+   [
+    615,
+    1790
+   ],
+   [
+    624,
+    1815
+   ],
+   [
+    628,
+    1845
+   ],
+   [
+    628,
+    1949
+   ],
+   [
+    311,
+    1938
+   ]
+  ],
+  "ring": [
+   [
+    -122.077534,
+    37.248131
+   ],
+   [
+    -122.076663,
+    37.247946
+   ],
+   [
+    -122.075763,
+    37.247785
+   ],
+   [
+    -122.074862,
+    37.247601
+   ],
+   [
+    -122.073961,
+    37.247464
+   ],
+   [
+    -122.072765,
+    37.247564
+   ],
+   [
+    -122.071272,
+    37.247809
+   ],
+   [
+    -122.070227,
+    37.24798
+   ],
+   [
+    -122.069538,
+    37.247984
+   ],
+   [
+    -122.068872,
+    37.247514
+   ],
+   [
+    -122.068414,
+    37.246925
+   ],
+   [
+    -122.068136,
+    37.246335
+   ],
+   [
+    -122.068006,
+    37.245626
+   ],
+   [
+    -122.067968,
+    37.243166
+   ],
+   [
+    -122.077463,
+    37.243376
+   ],
+   [
+    -122.077534,
+    37.248131
+   ]
+  ],
+  "acres_traced": 101.6,
+  "acres_on_map": 112,
+  "label_on_map": "J. Rispaud 112",
+  "confidence": "low",
+  "note": "W line (x=311) and S line ruled. N side taken as the southern line of the turnpike road south of the creek (the creek, 20-30 px further north, is the alternative and would add about 10 a.). E side taken as the west edge of the road south from Long Bridge, then the N-S line at x=628. SE corner is under the large hatched \"A\" overprint; a small lot lettered \"G.G.\" with an unreadable acreage sits in that corner and is NOT excluded because its west line could not be seen. Registry 160 a.; map 112."
+ },
+ {
+  "name": "Titus ranch",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 392.62,
+  "label_on_map": "[H. W. Titus &] J. H. Langtry 392.6_",
+  "confidence": "low",
+  "note": "Parcel runs off the top edge of the image (only \"J. H. Langtry 392.6_\" is visible; the Titus line is cut off), and the registry entry is the 67.5 a. part of the 392.62 a. holding."
+ },
+ {
+  "name": "W. D. Pollard orchard (Pollard Ranch)",
+  "status": "traced",
+  "px": [
+   [
+    1838,
+    833
+   ],
+   [
+    2037,
+    840
+   ],
+   [
+    2038,
+    936
+   ],
+   [
+    1838,
+    930
+   ]
+  ],
+  "ring": [
+   [
+    -122.032142,
+    37.269753
+   ],
+   [
+    -122.026182,
+    37.269619
+   ],
+   [
+    -122.026117,
+    37.267349
+   ],
+   [
+    -122.032107,
+    37.267459
+   ],
+   [
+    -122.032142,
+    37.269753
+   ]
+  ],
+  "acres_traced": 33.1,
+  "acres_on_map": 41,
+  "label_on_map": "W. D. Pollard 41",
+  "confidence": "high",
+  "note": "Rectangle on the E side of the Saratoga-Mountain View road, N of Herriman Av.; four ruled sides (E side partly dashed). Traced area 19% under lettered 41."
+ },
+ {
+  "name": "William Cox ranch (Cox home place, Saratoga Avenue at Cox Avenue)",
+  "status": "traced",
+  "px": [
+   [
+    2140,
+    185
+   ],
+   [
+    2540,
+    207
+   ],
+   [
+    2703,
+    215
+   ],
+   [
+    2718,
+    235
+   ],
+   [
+    2720,
+    255
+   ],
+   [
+    2710,
+    280
+   ],
+   [
+    2690,
+    300
+   ],
+   [
+    2670,
+    322
+   ],
+   [
+    2677,
+    362
+   ],
+   [
+    2768,
+    410
+   ],
+   [
+    2725,
+    478
+   ],
+   [
+    2665,
+    560
+   ],
+   [
+    2647,
+    585
+   ],
+   [
+    2605,
+    553
+   ],
+   [
+    2566,
+    523
+   ],
+   [
+    2548,
+    545
+   ],
+   [
+    2535,
+    558
+   ],
+   [
+    2514,
+    555
+   ],
+   [
+    2426,
+    512
+   ],
+   [
+    2428,
+    484
+   ],
+   [
+    2140,
+    472
+   ]
+  ],
+  "ring": [
+   [
+    -122.023332,
+    37.285128
+   ],
+   [
+    -122.011349,
+    37.284671
+   ],
+   [
+    -122.006466,
+    37.284507
+   ],
+   [
+    -122.00601,
+    37.284036
+   ],
+   [
+    -122.005943,
+    37.283564
+   ],
+   [
+    -122.006233,
+    37.282971
+   ],
+   [
+    -122.006825,
+    37.282494
+   ],
+   [
+    -122.007416,
+    37.281971
+   ],
+   [
+    -122.007192,
+    37.281026
+   ],
+   [
+    -122.00445,
+    37.279905
+   ],
+   [
+    -122.005713,
+    37.27829
+   ],
+   [
+    -122.00748,
+    37.276341
+   ],
+   [
+    -122.00801,
+    37.275747
+   ],
+   [
+    -122.009279,
+    37.276497
+   ],
+   [
+    -122.010457,
+    37.2772
+   ],
+   [
+    -122.010988,
+    37.276677
+   ],
+   [
+    -122.011373,
+    37.276368
+   ],
+   [
+    -122.012003,
+    37.276435
+   ],
+   [
+    -122.014653,
+    37.277438
+   ],
+   [
+    -122.014603,
+    37.278101
+   ],
+   [
+    -122.023229,
+    37.27834
+   ],
+   [
+    -122.023332,
+    37.285128
+   ]
+  ],
+  "acres_traced": 306.3,
+  "acres_on_map": 312.38,
+  "label_on_map": "W. Cox 312.38 A.",
+  "confidence": "medium",
+  "note": "N line, W dashed line, S line with jog all clear. A double-headed arrow across Quito Creek ties in the ground between creek and Saratoga Avenue; that east piece is taken from the ruled line at about (2677,362)-(2768,410) south to the dash-dot N line of H. A. Boysen. Area agrees within 2% with that reading. Between the N line and y=362 the boundary follows the creek."
+ },
+ {
+  "name": "William Pfeffer hillside orchard and vineyard",
+  "status": "traced",
+  "px": [
+   [
+    778,
+    8
+   ],
+   [
+    932,
+    8
+   ],
+   [
+    932,
+    158
+   ],
+   [
+    1091,
+    160
+   ],
+   [
+    1091,
+    460
+   ],
+   [
+    928,
+    460
+   ],
+   [
+    928,
+    302
+   ],
+   [
+    778,
+    298
+   ]
+  ],
+  "ring": [
+   [
+    -122.06417,
+    37.2891
+   ],
+   [
+    -122.05956,
+    37.289124
+   ],
+   [
+    -122.059506,
+    37.285576
+   ],
+   [
+    -122.054746,
+    37.285554
+   ],
+   [
+    -122.054638,
+    37.278458
+   ],
+   [
+    -122.059518,
+    37.278433
+   ],
+   [
+    -122.059575,
+    37.28217
+   ],
+   [
+    -122.064067,
+    37.282241
+   ],
+   [
+    -122.06417,
+    37.2891
+   ]
+  ],
+  "acres_traced": 160.8,
+  "acres_on_map": 160,
+  "label_on_map": "W. Pfeiffer 160",
+  "confidence": "high",
+  "note": "Z-shaped: a block 778-932 x 8-300 plus a block 928-1091 x 160-460, all sides ruled; no line separates the two blocks. Top line is at y=8, just inside the image edge. Map spelling Pfeiffer. Registry acres null."
+ },
+ {
+  "name": "Capt. William Warren ranch ('Warren Brand' prunes)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 10,
+  "label_on_map": "W. Warren 10 (faint)",
+  "confidence": "low",
+  "note": "The only lettering at the pin is a small faint lot read as \"W. Warren 10\", about 8 a. as drawn; the registry entry is a 120 a. ranch, so the lettered lot is at most a part of it. Candidate outline of that small lot is in px_candidate, not for use as the ranch boundary.",
+  "px_candidate": [
+   [
+    2073,
+    1700
+   ],
+   [
+    2118,
+    1700
+   ],
+   [
+    2118,
+    1783
+   ],
+   [
+    2054,
+    1783
+   ],
+   [
+    2054,
+    1755
+   ],
+   [
+    2061,
+    1752
+   ],
+   [
+    2060,
+    1720
+   ],
+   [
+    2066,
+    1706
+   ]
+  ],
+  "acres_candidate": 8.4
+ }
+]
