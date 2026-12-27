@@ -70,7 +70,7 @@ function Card({ p, i }: { p: Person; i: number }) {
     <Reveal as="article" className="group flex gap-5" margin="0px 0px -10% 0px">
       <div data-reveal style={{ "--i": i % 3 } as CSSProperties} className="shrink-0">
         <svg viewBox="-40 -40 80 80" className="h-20 w-20" aria-hidden>
-          <g className="spin-slow [animation-play-state:paused] group-hover:[animation-play-state:running]" style={{ animationDuration: "14s" }}>
+          <g className="spin-slow" style={{ animationDuration: "14s" }}>
             {Array.from({ length: 10 }, (_, k) => (
               <path
                 key={k}

@@ -29,36 +29,46 @@ export function MiniTimeline({ marks }: { marks: Mark[] }) {
   }, [now, inView]);
 
   useEffect(() => {
+    // Positions are measured once and again only when the page changes height,
+    // so scrolling itself never asks the browser to lay the page out.
     let frame = 0;
+    let tops: { year: number; top: number }[] = [];
+    let rail: { top: number; bottom: number } | null = null;
     const read = () => {
       frame = 0;
-      const line = window.innerHeight * 0.45;
+      const y = window.scrollY;
+      const vh = window.innerHeight;
       let current: number | null = null;
-      for (const m of marks) {
-        const el = document.getElementById(`y${m.year}`);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= line) current = m.year;
+      for (const t of tops) {
+        if (t.top - y <= vh * 0.45) current = t.year;
         else break;
       }
       setNow(current ?? marks[0].year);
-      const rail = document
-        .querySelector(".timeline-rail")
-        ?.getBoundingClientRect();
-      setInView(
-        !!rail &&
-          rail.top < window.innerHeight * 0.5 &&
-          rail.bottom > window.innerHeight * 0.4,
-      );
+      setInView(!!rail && rail.top - y < vh * 0.5 && rail.bottom - y > vh * 0.4);
+    };
+    const measure = () => {
+      const y = window.scrollY;
+      tops = [];
+      for (const m of marks) {
+        const el = document.getElementById(`y${m.year}`);
+        if (el) tops.push({ year: m.year, top: el.getBoundingClientRect().top + y });
+      }
+      const r = document.querySelector(".timeline-rail")?.getBoundingClientRect();
+      rail = r ? { top: r.top + y, bottom: r.bottom + y } : null;
+      read();
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(read);
     };
-    read();
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", measure);
     return () => {
+      ro.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", measure);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [marks]);

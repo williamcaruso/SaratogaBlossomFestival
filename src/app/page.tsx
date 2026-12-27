@@ -1,6 +1,7 @@
 import { Archive } from "@/components/Archive";
 import { Footer } from "@/components/Footer";
 import { MotionPrefs } from "@/components/MotionPrefs";
+import { RestOffscreen } from "@/components/RestOffscreen";
 import { KeyboardNav } from "@/components/KeyboardNav";
 import { Hero } from "@/components/Hero";
 import { HeroBranch } from "@/components/HeroBranch";
@@ -27,6 +28,7 @@ export default function Home() {
       </main>
       <Footer />
       <KeyboardNav />
+      <RestOffscreen />
     </MotionPrefs>
   );
 }

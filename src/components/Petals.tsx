@@ -22,7 +22,7 @@ export function Petals({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      className={`petals pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
       {Array.from({ length: count }, (_, i) => {
         const t = 14 + rand(i) * 14;

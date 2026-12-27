@@ -71,9 +71,14 @@ export function KeyboardNav() {
       move(dir);
     };
 
+    let frame = 0;
     const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setEdge(window.scrollY < 40 ? "top" : window.scrollY > max - 40 ? "bottom" : "middle");
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setEdge(window.scrollY < 40 ? "top" : window.scrollY > max - 40 ? "bottom" : "middle");
+      });
     };
     // The user taking over with wheel or touch cancels any chained goal.
     const release = () => (goal.current = null);
@@ -85,6 +90,7 @@ export function KeyboardNav() {
     onScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", release);
       window.removeEventListener("touchstart", release);
