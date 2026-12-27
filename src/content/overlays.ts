@@ -12,7 +12,7 @@ type Corners = [[number, number], [number, number], [number, number], [number, n
 export type Overlay = {
   id: string;
   /** Which row of buttons it sits in. */
-  group: "owners" | "survey" | "aerial";
+  group: "owners" | "survey" | "aerial" | "town";
   year: string;
   label: string;
   /** Short name of the area covered, shown on the button. */
@@ -37,7 +37,7 @@ const OWNERS: Omit<Overlay, "group">[] = [
     year: "1876",
     label: "Thompson & West farm map",
     src: `${P}/aerial/1876-thompson-west-farm-map-4-saratoga-crop.jpg`,
-    corners: [[-122.11626, 37.308441], [-121.995038, 37.309421], [-121.994466, 37.244503], [-122.115688, 37.243523]],
+    corners: [[-122.116219, 37.308408], [-122.020454, 37.309182], [-122.019921, 37.248643], [-122.115686, 37.247869]],
     fit: "Fitted to eight survey section corners north and west of the village, to within about 30 metres there. The village and the rancho land south-east of it have no such corners, and the map may be 100 to 150 metres off.",
   },
   {
@@ -105,7 +105,23 @@ const OWNERS: Omit<Overlay, "group">[] = [
   },
 ];
 
+const TOWN: Overlay[] = [
+  {
+    id: "1918",
+    group: "town",
+    area: "Village centre",
+    year: "1918",
+    label: "Sanborn fire insurance map, July 1918",
+    parts: [
+      { src: `${P}/aerial/1918-sanborn-saratoga-sheet-1.jpg`, corners: [[-122.032417, 37.260451], [-122.029546, 37.258635], [-122.032377, 37.256175], [-122.035247, 37.257991]] },
+      { src: `${P}/aerial/1918-sanborn-saratoga-sheet-2.jpg`, corners: [[-122.034945, 37.258254], [-122.032074, 37.256438], [-122.034904, 37.253978], [-122.037775, 37.255794]] },
+    ],
+    fit: "Two sheets showing every building in the village, fitted to seven street corners that still exist, to within about 5 metres. Lumber Street is today's Big Basin Way. Zoom in close to read it.",
+  },
+];
+
 export const OVERLAYS: Overlay[] = [
+  ...TOWN,
   ...OWNERS.filter((o) => o.id !== "1953").map((o) => ({ ...o, group: "owners" as const })),
   ...(SURVEY as unknown as Overlay[]),
   ...(AERIAL as unknown as Overlay[]),

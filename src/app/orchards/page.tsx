@@ -73,7 +73,7 @@ export default function OrchardsPage() {
           </div>
           <p className="mt-3 max-w-3xl text-[0.86rem] leading-snug text-ink-faint">
             Lot lines: County of Santa Clara, public parcel data, 2026. Survey sections: U.S.
-            Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Aerial photographs of 1939, 1948 and 1956: UC Santa Barbara Library, Special Research Collections. Lot lines
+            Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Aerial photographs of 1939, 1948 and 1956: UC Santa Barbara Library, Special Research Collections. Sanborn map of 1918: Library of Congress. Lot lines
             are shown for comparison only and carry no owner information.
           </p>
         </section>

@@ -54,3 +54,12 @@ Maximum residuals: 1939 20 to 69 m; 1948 20 to 44 m; 1956 12 to 26 m; 1876 29 m;
 Hill parts of the frames have no control and may be 100 to 200 m off. The 1939 frames are rotated
 about 35 degrees. Web copies are in `public/archive/maps/aerial/`; corners are in
 `src/content/overlays-aerial.json` and `src/content/overlays.ts`.
+
+## 1918 Sanborn sheets and address-placed markers, added 2026-12-27
+
+Sanborn sheets 1 and 2 (Library of Congress) share one scale and orientation and abut along 3rd Street, so
+they were fitted together: seven present-day street corners (Big Basin Way, formerly Lumber Street, at 3rd, 4th,
+5th and 6th; Oak Street at 3rd, Saratoga-Los Gatos Road and St Charles), residuals 2 to 5 m.
+The 1876 web copy was trimmed of its page margin (crop from pixel 1,1; `sips --cropOffset 0 0` crops centred).
+Twenty-two registry entries were given markers from a present-day street address in the source
+(US Census geocoder) or a named landmark; each marker's basis says which.

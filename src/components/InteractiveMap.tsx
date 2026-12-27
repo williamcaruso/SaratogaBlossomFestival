@@ -9,6 +9,7 @@ const GROUPS = [
   ["owners", "Owners\u2019 maps, with the name on every parcel"],
   ["survey", "Government survey maps"],
   ["aerial", "Photographs from the air"],
+  ["town", "Fire insurance map, with every building"],
 ] as const;
 import { orchardSlug, type OrchardEntry } from "./OrchardRegistry";
 
@@ -222,7 +223,9 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
     const v = m.getBounds();
     const centre: [number, number] = [(w + e) / 2, (s + n) / 2];
     const inView = v.contains(centre) && (v.contains([w, n]) || v.contains([e, s]) || v.contains([w, s]) || v.contains([e, n]));
-    if (!inView) {
+    // A sheet that would be a speck at this zoom is zoomed to as well.
+    const small = (e - w) < (v.getEast() - v.getWest()) / 6;
+    if (!inView || small) {
       const still = document.documentElement.classList.contains("still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       m.fitBounds([[w, s], [e, n]], { padding: 24, duration: still ? 0 : 900, essential: false });
     }

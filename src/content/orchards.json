@@ -235,7 +235,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/964",
     "quote": "Mr. and Mrs. Andersen lived in the house until the 1940's when they moved to San Mateo to live with their daughter, Alice."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.009772,
+   "lat": 37.290897,
+   "basis": "Placed at the present-day address in the source (12239 Titus Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Argonaut Ranch (Blauer ranch)",
@@ -261,7 +266,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2017_January.pdf",
     "quote": "Today those families, Blauer, Regan, Miljevich, and Lepajva are memorialized in the streets named after them."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.032266,
+   "lat": 37.279391,
+   "basis": "Placed at the junction of Saratoga-Sunnyvale Road and Blauer Drive, by the shopping centre that replaced it; the ranch boundary is not mapped"
+  }
  },
  {
   "name": "Ashley & Smith place",
@@ -355,7 +365,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/947",
     "quote": "In the early 1880s, the property, which at that time encompassed 5.2 acres, was owned by August Johnson, an orchardist, who emigrated from Sweden in 1850."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.020325,
+   "lat": 37.267132,
+   "basis": "Placed at the present-day address in the source (13855 Saratoga Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "B. Griswold orchard (McCoy Avenue)",
@@ -511,7 +526,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/871",
     "quote": "by 1903 the property was owned by Mrs. M. R. Stanfield and the the property consisted of 20 acres. It appears that Angelo Bellicitti purchased the ranch property in the 1920s."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.992943,
+   "lat": 37.263773,
+   "basis": "Placed at the present-day address in the source (18500 Marshall Lane); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Rev. Benjamin V. Bazata ranch",
@@ -1020,7 +1040,12 @@
     "quote": "a full-bearing orchard of prunes, apricots, peaches and cherries.",
     "scan": "historyofsantacl00sawy-n1416-114234"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.994641,
+   "lat": 37.265462,
+   "basis": "Placed at the present-day address in the source (18490 Ravenwood Drive); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Chas. F. Wilcox vineyard",
@@ -1335,7 +1360,12 @@
     "quote": "Crowell M L Mrs. orchardist",
     "scan": "bub_gb_aqtKAQAAIAAJ-n572-3c390d"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.020379,
+   "lat": 37.259287,
+   "basis": "Placed at the present-day address in the source (19855 Douglass Lane); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Cunningham orchards (Saratoga Avenue)",
@@ -2170,7 +2200,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2016_July.pdf",
     "quote": "Their orchard was on the property now known as Evans Lane just off of Sobey Road."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.995142,
+   "lat": 37.259888,
+   "basis": "Placed on Evans Lane, the street named for it; the orchard boundary is not mapped"
+  }
  },
  {
   "name": "F. E. Fisk place (Pollard Road)",
@@ -2577,7 +2612,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2018_November.pdf",
     "quote": "purchased a prune orchard adjoining the property and Fred went back to ranching for the next six years until his death on November 25,"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.015969,
+   "lat": 37.270491,
+   "basis": "Placed at the present-day address in the source (13631 Saratoga Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Mrs. G. C. Taylor orchard",
@@ -3498,7 +3538,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/854",
     "quote": "This home was built at the end of Aloha Avenue, in a vineyard, and was one of the finest in the community at the time it was built."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03378,
+   "lat": 37.253149,
+   "basis": "Placed at the present-day address in the source (20600 Lomita Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Hans A. Boysen orchard",
@@ -3607,7 +3652,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/918",
     "quote": "He purchased the subject property, then 10 acres, in 1890; it is unclear if the orchard predated his purchase."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.993257,
+   "lat": 37.266452,
+   "basis": "Placed at the present-day address in the source (13939 Quito Road); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Henry C. Hogg ranch",
@@ -4078,7 +4128,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/966",
     "quote": "until 1929-1930, when the house and ranch were sold."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.004126,
+   "lat": 37.294278,
+   "basis": "Placed at the present-day address in the source (11995 Walbrook Drive); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "J. E. Abbott orchard (Imperial / Epineuse prunes)",
@@ -4849,7 +4904,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/841",
     "quote": "He ultimately owned 315 acres, all under cultivation and known locally as the Dicey Cox Subdivision. The property was divided and given to his six children."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.006923,
+   "lat": 37.282393,
+   "basis": "Placed at the present-day address in the source (19161 Cox Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Joseph Pon ranch",
@@ -4875,7 +4935,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2013_November.pdf",
     "quote": "And so, the first Ascension Church was a converted fruit drying shed affectionately called \"The Barn\"."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.01498,
+   "lat": 37.293576,
+   "basis": "Placed at the corner of Prospect Road and Miller Avenue named in the source; which side of the corner is not stated"
+  }
  },
  {
   "name": "Joseph Schatzla orchard",
@@ -5291,7 +5356,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2017_January.pdf",
     "quote": "They later added 27 acres to the original 80 with land purchases from the Miljevich and Lepajva families."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.0305,
+   "lat": 37.2775,
+   "basis": "Placed between Blauer Drive and Miljevich Drive as the source describes; approximate"
+  }
  },
  {
   "name": "Los Gatos and Saratoga Wine (and Fruit) Company winery",
@@ -5928,7 +5998,12 @@
     "quote": "McGrew Aldo F, orchardist McGrew M E Mrs, orchardist",
     "scan": "bub_gb_aqtKAQAAIAAJ-n574-2e1a66"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.021227,
+   "lat": 37.266164,
+   "basis": "Placed at the present-day address in the source (13915 Saratoga Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Miller & Beaver orchard and vineyard",
@@ -6020,7 +6095,12 @@
     "url": "https://en.wikipedia.org/wiki/Miller-Melone_Ranch",
     "quote": "From 1911 to 1986, Charlie Miller and his family resided in the residence that served as the home for the prune orchardist."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.03251,
+   "lat": 37.282102,
+   "basis": "Placed at the present-day address in the source (12795 Saratoga-Sunnyvale Road); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Mt. Eden Orchard & Vineyard Land Co. tract",
@@ -6319,7 +6399,12 @@
     "url": "https://www.saratogahistory.com/newsletters/2012_March.pdf",
     "quote": "It was a fruit ranch mainly planted to French prunes, but there was a smaller orchard of peaches, some apricots, and a miscellaneous collection of trees for home fruits."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.013828,
+   "lat": 37.255236,
+   "basis": "Placed at the present-day address in the source (14711 Fruitvale Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Peter Talia ranches at Saratoga",
@@ -6872,7 +6957,12 @@
     "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=425080&dbid=0&repo=CITYOFSARATOGA",
     "quote": "The family continued to farm the property, first in vineyards and later in apricots and prunes."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.01402,
+   "lat": 37.271061,
+   "basis": "Placed at the present-day address in the source (13616 Fruitvale Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Rispaud ranch (Long Bridge)",
@@ -7618,7 +7708,12 @@
     "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=425080&dbid=0&repo=CITYOFSARATOGA",
     "quote": "It was owned by members of the Sterne - Andres families until 1976."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.023381,
+   "lat": 37.251554,
+   "basis": "Placed at the present-day address in the source (20105 Rancho Bella Vista); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Stirling Neuk (Richards place; later Spinazze Ranch)",
@@ -7645,7 +7740,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/954",
     "quote": "it appears that this property was owned by the Spinazze family by the 1930-40s, purportedly Louis and Mary Spinazze."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.008577,
+   "lat": 37.243226,
+   "basis": "Placed at the present-day address in the source (19220 Saratoga-Los Gatos Road); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Stoddart & Sanders nursery",
@@ -7957,7 +8057,12 @@
     "url": "https://lfonline.saratoga.ca.us/WebLink/DocView.aspx?id=213640&dbid=0&repo=CITYOFSARATOGA",
     "quote": "This property was originally a dry yard for fruit, with a dryer building on site."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.013807,
+   "lat": 37.256126,
+   "basis": "Placed at the present-day address in the source (14625 Fruitvale Avenue); the orchard itself was larger than the house lot"
+  }
  },
  {
   "name": "Villa Montalvo",
@@ -8999,6 +9104,11 @@
     "url": "https://www.saratogahistory.com/newsletters/2011_May.pdf",
     "quote": "was one that rancher Walter Worden had moved to a spot adjoining his dry yard, about where the Saratoga High School athletic field is today."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.02764,
+   "lat": 37.267274,
+   "basis": "Placed at Saratoga High School, which the source says stands on the site"
+  }
  }
 ]
