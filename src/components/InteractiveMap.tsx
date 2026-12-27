@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap } from "maplibre-gl";
 import type { Overlay } from "@/content/overlays";
-import type { OrchardEntry } from "./OrchardRegistry";
+import { orchardSlug, type OrchardEntry } from "./OrchardRegistry";
 
 type Pinned = OrchardEntry & { pin: { lon: number; lat: number; basis: string } };
 
@@ -27,6 +27,14 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
   const [pins, setPins] = useState(true);
   const [base, setBase] = useState<"photo" | "topo">("photo");
   const lotsLoaded = useRef(false);
+  const show = useRef<(name: string) => void>(() => {});
+
+  // The registry asks for an orchard to be shown: fly there and open its card.
+  useEffect(() => {
+    const on = (e: Event) => show.current((e as CustomEvent<string>).detail);
+    window.addEventListener("orchard:show", on);
+    return () => window.removeEventListener("orchard:show", on);
+  }, []);
 
   useEffect(() => {
     let dead = false;
@@ -111,26 +119,55 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
             },
           });
           m.addLayer({
+            id: "orchard-on",
+            type: "circle",
+            source: "orchards",
+            filter: ["==", ["get", "name"], ""],
+            paint: { "circle-radius": 17, "circle-color": "#ffffff", "circle-opacity": 0.55, "circle-stroke-color": "#e0557f", "circle-stroke-width": 2 },
+          });
+          m.addLayer({
             id: "orchards",
             type: "circle",
             source: "orchards",
             paint: { "circle-radius": 8, "circle-color": "#e0557f", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 },
           });
-          m.on("click", "orchards", (e) => {
-            const f = e.features?.[0];
-            if (!f || !m) return;
-            const p = f.properties as Record<string, string>;
-            new ml.Popup({ maxWidth: "300px", offset: 12 })
-              .setLngLat((f.geometry as GeoJSON.Point).coordinates as [number, number])
+          let popup: InstanceType<typeof ml.Popup> | null = null;
+          const openPopup = (p: Record<string, string>, at: [number, number]) => {
+            if (!m) return;
+            popup?.remove();
+            m.setFilter("orchard-on", ["==", ["get", "name"], p.name]);
+            popup = new ml.Popup({ maxWidth: "300px", offset: 14, focusAfterOpen: false })
+              .setLngLat(at)
               .setHTML(
                 `<strong style="font-size:1.05rem">${esc(p.name)}</strong>` +
                   `<br><span style="opacity:.75">${esc([p.acres ? `${p.acres} acres` : "", p.years].filter(Boolean).join(" · "))}</span>` +
                   `<p style="margin:.5em 0 0"><b>Owners:</b> ${esc(p.owners)}</p>` +
                   (p.crops ? `<p style="margin:.3em 0 0"><b>Grew:</b> ${esc(p.crops)}</p>` : "") +
-                  `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">${esc(p.basis)}. Marker positions are approximate.</p>`,
+                  `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">${esc(p.basis)}. Marker positions are approximate.</p>` +
+                  `<p style="margin:.6em 0 0"><a href="#${orchardSlug(p.name)}" data-orchard="${esc(p.name)}" style="color:#9c2f55;text-decoration:underline">Read the full entry and its sources</a></p>`,
               )
               .addTo(m);
+            popup.on("close", () => m?.getLayer("orchard-on") && m.setFilter("orchard-on", ["==", ["get", "name"], ""]));
+            popup.getElement()?.querySelector("a[data-orchard]")?.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              window.dispatchEvent(new CustomEvent("orchard:open", { detail: p.name }));
+            });
+          };
+          m.on("click", "orchards", (e) => {
+            const f = e.features?.[0];
+            if (f) openPopup(f.properties as Record<string, string>, (f.geometry as GeoJSON.Point).coordinates as [number, number]);
           });
+          show.current = (name: string) => {
+            const o = pinned.find((x) => x.name === name);
+            if (!o || !m) return;
+            setPins(true);
+            box.current?.scrollIntoView({ block: "center", behavior: "auto" });
+            m.flyTo({ center: [o.pin.lon, o.pin.lat], zoom: Math.max(m.getZoom(), 14.6), duration: 1200, essential: false });
+            openPopup(
+              { name: o.name, owners: o.owners.join("; "), crops: o.crops.join(", "), acres: String(o.acres ?? ""), years: o.years ?? "", basis: o.pin.basis },
+              [o.pin.lon, o.pin.lat],
+            );
+          };
           m.on("mouseenter", "orchards", () => m && (m.getCanvas().style.cursor = "pointer"));
           m.on("mouseleave", "orchards", () => m && (m.getCanvas().style.cursor = ""));
           map.current = m;
@@ -150,16 +187,17 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
-    const show = (id: string, on: boolean) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    const vis = (id: string, on: boolean) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     for (const o of overlays) {
-      show(`old-${o.id}`, o.id === which);
+      vis(`old-${o.id}`, o.id === which);
       m.setPaintProperty(`old-${o.id}`, "raster-opacity", opacity);
     }
-    show("photo", base === "photo");
-    show("topo", base === "topo");
-    show("sections", sections);
-    show("orchards", pins);
-    show("lots", lots);
+    vis("photo", base === "photo");
+    vis("topo", base === "topo");
+    vis("sections", sections);
+    vis("orchards", pins);
+    vis("orchard-on", pins);
+    vis("lots", lots);
     if (lots && !lotsLoaded.current) {
       lotsLoaded.current = true;
       (m.getSource("lots") as unknown as { setData: (d: string) => void }).setData("/archive/maps/lots-today.json");

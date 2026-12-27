@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type OrchardEntry = {
   name: string;
@@ -16,6 +16,10 @@ export type OrchardEntry = {
   pin?: { lon: number; lat: number; basis: string };
 };
 
+/** A stable anchor for an entry, shared by the registry and the map. */
+export const orchardSlug = (name: string) =>
+  "orchard-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 const PLACED = {
   mapped: "Found on a period map",
   approximate: "Location approximate",
@@ -26,6 +30,26 @@ const PLACED = {
 export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; fruits: string[] }) {
   const [fruit, setFruit] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const [lit, setLit] = useState<string | null>(null);
+
+  // The map asks for an entry by name: clear the filters so it is listed, then go to it.
+  useEffect(() => {
+    const open = (e: Event) => {
+      const name = (e as CustomEvent<string>).detail;
+      setFruit(null);
+      setQ("");
+      setLit(name);
+      requestAnimationFrame(() => {
+        const el = document.getElementById(orchardSlug(name));
+        if (!el) return;
+        el.querySelector("details")?.setAttribute("open", "");
+        el.scrollIntoView({ block: "start", behavior: "auto" });
+        el.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+      });
+    };
+    window.addEventListener("orchard:open", open);
+    return () => window.removeEventListener("orchard:open", open);
+  }, []);
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -72,8 +96,12 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
 
       <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
         {shown.map((e) => (
-          <li key={e.name} className="border-t border-rule py-7">
-            <h3 className="display text-[1.45rem] leading-tight">{e.name}</h3>
+          <li
+            key={e.name}
+            id={orchardSlug(e.name)}
+            className={`scroll-mt-6 border-t py-7 transition-colors duration-700 ${lit === e.name ? "border-blossom-deep bg-blossom/10" : "border-rule"}`}
+          >
+            <h3 tabIndex={-1} className="display text-[1.45rem] leading-tight outline-none">{e.name}</h3>
             <p className="label mt-2 text-blossom-ink">
               {[e.acres ? `${e.acres} acres` : null, e.years].filter(Boolean).join(" · ")}
             </p>
@@ -93,6 +121,16 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
                 </dd>
               </div>
             </dl>
+            {e.pin && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("orchard:show", { detail: e.name }))}
+                className="label mt-3 inline-flex items-center gap-2 rounded-full border border-blossom-deep/60 px-3.5 py-2 text-blossom-ink transition-colors duration-300 hover:bg-blossom/15"
+              >
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#e0557f]" />
+                Show on the map
+              </button>
+            )}
             <details className="mt-3 text-[0.95rem] leading-snug text-ink-soft">
               <summary className="label cursor-pointer text-ink hover:text-blossom-ink">
                 Notes and {e.sources.length} {e.sources.length === 1 ? "source" : "sources"}
