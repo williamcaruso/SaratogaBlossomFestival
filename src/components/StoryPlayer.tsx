@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { PHOTOS } from "@/content/archive";
-import { STORY, STORY_AUDIO, type Scene } from "@/content/story";
-import { CornerSprig, Notes, Rain, Tram } from "./StoryFx";
+import { STORY, STORY_AUDIO, type Beat, type Scene } from "@/content/story";
+import { Birds, Bunting, Burst, Butterflies, Cars, CornerSprig, Count, Houses, Maypole, Notes, Rain, Rainbow, Storm, Sun, Ticket, Train, Tram, Wagon } from "./StoryFx";
 
 function artOf(scene: Scene) {
   if (scene.art === "branch") return null;
@@ -16,6 +16,28 @@ function artOf(scene: Scene) {
     return p ? { src: p.src, alt: p.alt, credit: p.credit ?? "" } : null;
   }
   return scene.art;
+}
+
+/** The moving picture for one line of narration. */
+function BeatFx({ beat }: { beat: Beat }) {
+  if (typeof beat === "object") {
+    return "count" in beat ? <Count to={beat.count} label={beat.label} /> : <Ticket text={beat.ticket} small={beat.small} />;
+  }
+  switch (beat) {
+    case "sun": return <Sun />;
+    case "rain": return <Rain />;
+    case "rainbow": return <Rainbow />;
+    case "birds": return <Birds />;
+    case "train": return <Train />;
+    case "wagon": return <Wagon />;
+    case "storm": return <Storm />;
+    case "cars": return <Cars />;
+    case "maypole": return <Maypole />;
+    case "butterflies": return <Butterflies />;
+    case "bunting": return <Bunting />;
+    case "houses": return <Houses />;
+    case "burst": return <Burst />;
+  }
 }
 
 /** Reading time for a line when there is no recorded voice. */
@@ -32,6 +54,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
 
   const scene = STORY[i];
   const art = artOf(scene);
+  const beat = started && !done ? (scene.beats?.[j] ?? null) : null;
 
   const advance = useCallback(() => {
     const last = j >= STORY[i].lines.length - 1;
@@ -130,6 +153,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
               {started && scene.fx === "rain" && <Rain />}
               {started && scene.fx === "tram" && <Tram />}
               {started && scene.fx === "notes" && <Notes />}
+              {beat && <BeatFx key={`${scene.id}-${j}`} beat={beat} />}
               {started && scene.sprig && <CornerSprig id={`sp-${scene.id}`} species={scene.sprig} />}
               <div className="opacity-60">{petals}</div>
             </>
@@ -139,6 +163,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
                 {branch}
               </div>
               {petals}
+              {beat && <BeatFx key={`${scene.id}-${j}`} beat={beat} />}
             </div>
           )}
         </motion.div>
@@ -197,7 +222,15 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
                     k === j ? "text-paper" : "text-paper/60"
                   }`}
                 >
-                  {line}
+                  {k === j
+                    ? line.split(" ").map((w, n) => (
+                        <span key={n}>
+                          <span className="story-word" style={{ animationDelay: `${n * 70}ms` }}>
+                            {w}
+                          </span>{" "}
+                        </span>
+                      ))
+                    : line}
                   {k === j && playing && !done && (
                     <span aria-hidden className="story-tick mt-2 block h-px origin-left bg-blossom/70" style={{ animationDuration: `${readMs(line)}ms` }} />
                   )}

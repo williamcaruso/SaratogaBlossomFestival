@@ -5,6 +5,12 @@
  * ear: spell out sums of money and keep sentences short. Every fact here is
  * also in the galleries, with its source.
  */
+export type Beat =
+  | "sun" | "rain" | "rainbow" | "birds" | "train" | "wagon" | "storm" | "cars"
+  | "maypole" | "butterflies" | "bunting" | "houses" | "burst"
+  | { count: number; label: string }
+  | { ticket: string; small: string };
+
 export type Scene = {
   id: string;
   /** Small label above the title, usually the year. */
@@ -12,8 +18,13 @@ export type Scene = {
   title: string;
   /** "branch" draws the blossom branch; otherwise a photo id from content/archive.ts or a path. */
   art: "branch" | { photo: string } | { src: string; alt: string; credit: string };
-  /** Optional animated overlay. */
+  /** Optional animated overlay that runs for the whole scene. */
   fx?: "rain" | "tram" | "notes";
+  /**
+   * One entry per line: a small moving picture that plays while that line is spoken.
+   * Keep each one true to the line it sits beside.
+   */
+  beats?: (Beat | null)[];
   /** Which blossom opens in the corner. */
   sprig?: "prune" | "apricot" | "cherry" | "almond" | "peach" | "pear";
   lines: string[];
@@ -29,6 +40,7 @@ export const STORY_AUDIO = true;
 export const STORY: Scene[] = [
   {
     id: "valley",
+    beats: ["birds", "burst", "bunting"],
     kicker: "A story in ten scenes",
     title: "The Saratoga Blossom Festival",
     art: "branch",
@@ -40,7 +52,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "rain",
-    fx: "rain",
+    beats: ["sun", "sun", "rain", "rainbow"],
     sprig: "almond",
     kicker: "1899",
     title: "A thank-you for rain",
@@ -54,6 +66,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "first",
+    beats: ["bunting", { ticket: "$1.65", small: "San Francisco to Saratoga · round trip" }, "train", "burst"],
     sprig: "prune",
     kicker: "March 20, 1900",
     title: "The first festival",
@@ -67,6 +80,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "interurban",
+    beats: [null, "storm", "rainbow", { count: 8000, label: "fares in a single day, and more" }],
     fx: "tram",
     sprig: "apricot",
     kicker: "1904 – 1908",
@@ -81,6 +95,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "pageant",
+    beats: ["bunting", null, "wagon", { count: 100000000000, label: "blossoms, by Williams\u2019s arithmetic" }],
     sprig: "peach",
     kicker: "1912",
     title: "The pageant",
@@ -94,6 +109,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "children",
+    beats: ["butterflies", "maypole", "cars"],
     sprig: "cherry",
     kicker: "1913",
     title: "Queen Margaret and her court",
@@ -106,6 +122,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "glen",
+    beats: ["birds", null, "burst"],
     fx: "notes",
     sprig: "pear",
     kicker: "1919 – 1926",
@@ -119,6 +136,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "last",
+    beats: [null, "burst", null, null],
     sprig: "prune",
     kicker: "1927 – 1941",
     title: "The last springs",
@@ -132,6 +150,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "after",
+    beats: [null, "houses", null],
     sprig: "almond",
     kicker: "After the war",
     title: "The valley changes",
@@ -144,6 +163,7 @@ export const STORY: Scene[] = [
   },
   {
     id: "today",
+    beats: ["burst", "bunting", "butterflies"],
     sprig: "apricot",
     kicker: "Today",
     title: "The orchard is still here",
