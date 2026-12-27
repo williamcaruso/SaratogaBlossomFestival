@@ -2,8 +2,31 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import type { Map as MlMap } from "maplibre-gl";
+import type { ExpressionSpecification, Map as MlMap } from "maplibre-gl";
 import { partsOf, type Overlay } from "@/content/overlays";
+
+/** First and last year an orchard is on record, read from its "years" text. */
+function span(years: string | null | undefined): [number, number] {
+  const t = years ?? "";
+  if (/mid-20th/.test(t)) return [1940, 1960];
+  const ys = [...t.matchAll(/(\d{4})(s?)/g)].map((m) => [Number(m[1]), m[2] === "s"] as const);
+  if (ys.length === 0) return [0, 0];
+  const first = ys[0][0];
+  const last = ys[ys.length - 1];
+  const end = /present/.test(t) ? 2100 : last[0] + (last[1] ? 9 : 0);
+  return [first, Math.max(first, end)];
+}
+
+/** A ring of the given acreage around a point: a size, not a boundary. */
+function ring(lon: number, lat: number, acres: number): GeoJSON.Feature {
+  const r = Math.sqrt((acres * 4046.86) / Math.PI);
+  const pts = Array.from({ length: 49 }, (_, i) => {
+    const a = (i / 48) * 2 * Math.PI;
+    return [lon + (r * Math.cos(a)) / (111320 * Math.cos((lat * Math.PI) / 180)), lat + (r * Math.sin(a)) / 110950];
+  });
+  return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [pts] } };
+}
+const NOTHING: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 const GROUPS = [
   ["owners", "Owners\u2019 maps, with the name on every parcel"],
@@ -111,10 +134,19 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
                   acres: o.acres ?? "",
                   years: o.years ?? "",
                   basis: o.pin.basis,
+                  from: span(o.years)[0],
+                  to: span(o.years)[1],
                 },
               })),
             },
           });
+          m.addSource("extent", { type: "geojson", data: NOTHING });
+          m.addLayer({ id: "extent-fill", type: "fill", source: "extent", paint: { "fill-color": "#e0557f", "fill-opacity": 0.14 } });
+          m.addLayer({ id: "extent", type: "line", source: "extent", paint: { "line-color": "#ffffff", "line-width": 2.5, "line-dasharray": [2, 1.5] } });
+          const extent = (f: GeoJSON.Feature | null) =>
+            (m?.getSource("extent") as unknown as { setData: (d: GeoJSON.FeatureCollection) => void } | undefined)?.setData(
+              f ? { type: "FeatureCollection", features: [f] } : NOTHING,
+            );
           m.addLayer({
             id: "orchard-on",
             type: "circle",
@@ -133,6 +165,8 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
             if (!m) return;
             popup?.remove();
             m.setFilter("orchard-on", ["==", ["get", "name"], p.name]);
+            const acres = Number(p.acres);
+            extent(acres > 0 ? ring(at[0], at[1], acres) : null);
             popup = new ml.Popup({ maxWidth: "300px", offset: 14, focusAfterOpen: false })
               .setLngLat(at)
               .setHTML(
@@ -140,11 +174,17 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
                   `<br><span style="opacity:.75">${esc([p.acres ? `${p.acres} acres` : "", p.years].filter(Boolean).join(" · "))}</span>` +
                   `<p style="margin:.5em 0 0"><b>Owners:</b> ${esc(p.owners)}</p>` +
                   (p.crops ? `<p style="margin:.3em 0 0"><b>Grew:</b> ${esc(p.crops)}</p>` : "") +
+                  (Number(p.acres) > 0 ? `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">The dashed ring encloses ${esc(String(p.acres))} acres, to show its size. It is not the true boundary.</p>` : "") +
                   `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">${esc(p.basis)}. Marker positions are approximate.</p>` +
                   `<p style="margin:.6em 0 0"><a href="#${orchardSlug(p.name)}" data-orchard="${esc(p.name)}" style="color:#9c2f55;text-decoration:underline">Read the full entry and its sources</a></p>`,
               )
               .addTo(m);
-            popup.on("close", () => m?.getLayer("orchard-on") && m.setFilter("orchard-on", ["==", ["get", "name"], ""]));
+            const mine = popup;
+            popup.on("close", () => {
+              if (popup !== mine || !m?.getLayer("orchard-on")) return;
+              m.setFilter("orchard-on", ["==", ["get", "name"], ""]);
+              extent(null);
+            });
             popup.getElement()?.querySelector("a[data-orchard]")?.addEventListener("click", (ev) => {
               ev.preventDefault();
               window.dispatchEvent(new CustomEvent("orchard:open", { detail: p.name }));
@@ -203,6 +243,14 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
     vis("sections", sections);
     vis("orchards", pins);
     vis("orchard-on", pins);
+    vis("extent", pins);
+    vis("extent-fill", pins);
+    // With an old map chosen, orchards on record around its year stay pink; the rest turn white.
+    const y = Number(overlays.find((o) => o.id === which)?.year);
+    const live: ExpressionSpecification = ["all", ["<=", ["get", "from"], y + 3], [">=", ["get", "to"], y - 3]];
+    m.setPaintProperty("orchards", "circle-color", y ? ["case", live, "#e0557f", "#ffffff"] : "#e0557f");
+    m.setPaintProperty("orchards", "circle-stroke-color", y ? ["case", live, "#ffffff", "#e0557f"] : "#ffffff");
+    m.setLayoutProperty("orchards", "circle-sort-key", y ? ["case", live, 1, 0] : 0);
     vis("lots", lots);
     if (lots && !lotsLoaded.current) {
       lotsLoaded.current = true;
@@ -308,7 +356,8 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
       <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
         {current ? (
           <>
-            <strong className="font-medium text-ink">{current.year}:</strong> {current.label}. {current.fit}
+            <strong className="font-medium text-ink">{current.year}:</strong> {current.label}. {current.fit}{" "}
+            {pins && `Pink markers are orchards on record around ${current.year}; white ones have no record for that year.`}
           </>
         ) : (
           "Today from the air. Choose a year to lay an old map over it."
