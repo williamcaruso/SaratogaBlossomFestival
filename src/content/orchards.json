@@ -361,7 +361,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "B. Griswold 20"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99242,
+   "lat": 37.27502,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Bartholomew Sheehan vineyard",
@@ -769,7 +774,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "C. W. Brett 15"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99222,
+   "lat": 37.26636,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "C. Yocco citrus orchard",
@@ -979,7 +989,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Chas. F. Wilcox 65"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97058,
+   "lat": 37.28127,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Cherrymount (Brolly farm)",
@@ -1335,7 +1350,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "C. Westlake 98"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97131,
+   "lat": 37.2844,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "D. B. Austin place (Austin Corners)",
@@ -1373,7 +1393,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/74",
     "quote": "D. B. Austin 58 41/100"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99531,
+   "lat": 37.24197,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "D. Snively orchard and vineyard (Saratoga Avenue)",
@@ -1407,7 +1432,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "D. Snively 36 7/10"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99167,
+   "lat": 37.28851,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "D. W. Miller peach orchard",
@@ -1780,7 +1810,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/74",
     "quote": "E. V. Bigelow 108"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99412,
+   "lat": 37.23339,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "Edward Norton orchard",
@@ -1989,7 +2024,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "F. E. Fisk 79½"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98931,
+   "lat": 37.26158,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Fairview Farm",
@@ -2277,7 +2317,12 @@
     "url": "https://archive.org/details/penpicturesfromg00foot/page/n514",
     "quote": "F. D. Ballard, who lives on McCoy Avenue"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99139,
+   "lat": 37.27787,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Frederick J. Currier prune orchards (incl. Brookbanks)",
@@ -2392,7 +2437,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "G. W. Stewart 94"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97378,
+   "lat": 37.29786,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Galeb ranch ('Galeb Camp')",
@@ -2531,7 +2581,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "G. C. Meeker 15"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99228,
+   "lat": 37.26854,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Geo. W. Lynch orchard and vineyard",
@@ -2577,7 +2632,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/74",
     "quote": "G. W. Lynch 39 53/100"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99334,
+   "lat": 37.23915,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "George E. Pinder orchard",
@@ -2845,7 +2905,12 @@
     "url": "https://archive.org/details/penpicturesfromg00foot/page/n596",
     "quote": "It contains 193 acres bounded by Saratoga Avenue and Prospect road"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97431,
+   "lat": 37.30479,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Griswold orchard (Quito Ranch)",
@@ -2914,7 +2979,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "M. L. Gruwell and B. T. Stinson 174"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98411,
+   "lat": 37.30679,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "H. A. Clark orchard",
@@ -2986,7 +3056,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "H. Davidson 100"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98753,
+   "lat": 37.30153,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "H. Hotchkiss orchard (Quito Road)",
@@ -3030,7 +3105,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "H. Hotchkiss 31"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99151,
+   "lat": 37.28234,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Mrs. H. McCarthy orange trees",
@@ -3296,7 +3376,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "H. Carrel 20"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98899,
+   "lat": 37.27508,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Heritage Orchard (Central Park Orchard)",
@@ -3738,7 +3823,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "J. K. Chandler 5"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99251,
+   "lat": 37.2643,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "J. Maclay place and winery (Saratoga Creek)",
@@ -3891,7 +3981,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Jas. B. Howard 365"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.00249,
+   "lat": 37.30501,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "James M. Kenyon orchard",
@@ -4107,7 +4202,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Jas. B. Hersey 50"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98288,
+   "lat": 37.31262,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "John Campbell place (San Tomas Aquino Road)",
@@ -4141,7 +4241,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "John Campbell 176"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.96842,
+   "lat": 37.29316,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "John Cox farm",
@@ -4500,7 +4605,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/74",
     "quote": "L. M. Hawkins"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99726,
+   "lat": 37.25001,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "L. W. Parsons orchard and evaporator (Pollard Road)",
@@ -4549,7 +4659,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "L. W. Parsons 25"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98315,
+   "lat": 37.271,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "La Cresta (Paul Masson Mountain Winery); earlier the Rodoni place",
@@ -4929,7 +5044,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/74",
     "quote": "Mrs. M. A. Scott 100"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99307,
+   "lat": 37.24857,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "M. B. Atkinson orchards (Fruitvale Avenue and Saratoga Avenue)",
@@ -5025,7 +5145,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "M. H. Myrick 80"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.96935,
+   "lat": 37.28746,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "M. S. Bowdish orchard",
@@ -5152,7 +5277,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "M. Ross 20"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99324,
+   "lat": 37.27759,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Maria Palen orchard (McCoy Avenue)",
@@ -5205,7 +5335,12 @@
     "url": "https://archive.org/details/penpicturesfromg00foot/page/n514",
     "quote": "The former is now the wife of F. D. Ballard, who lives on McCoy Avenue, and is a near neighbor of Miss Palen."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.982,
+   "lat": 37.27768,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Mascot Villa",
@@ -5340,7 +5475,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "G. W. Beaver (Miller & Beaver) 85 64/100"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.96956,
+   "lat": 37.28939,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Miller-Melone Ranch",
@@ -5722,7 +5862,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Philo Hersey 61"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98217,
+   "lat": 37.31493,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Pitman ranch",
@@ -5787,7 +5932,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Dusing & Platt 29"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.9896,
+   "lat": 37.29774,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Pleasant Langford farm",
@@ -5833,7 +5983,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "P. S. Langford 80"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99506,
+   "lat": 37.25893,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Prospect Vineyard",
@@ -5920,7 +6075,12 @@
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/968",
     "quote": "contained 81 acres in orchards that contained 3,800 olive trees, 1,600 peach trees, and 50,000 grape vines."
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99112,
+   "lat": 37.28537,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Quito Ranch",
@@ -5966,7 +6126,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "Heirs of J. B. Randol 418 / E. T. Fellows 36 / E. Fellows"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98257,
+   "lat": 37.28964,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "R. Maher place (Pierce Road)",
@@ -6289,7 +6454,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "S. Goodenough 50"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97288,
+   "lat": 37.3151,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "S. Serighelli vineyard (McCoy Avenue)",
@@ -6320,7 +6490,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "S. Serighelli 24"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97853,
+   "lat": 37.27769,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "San Tomas Orchard",
@@ -6909,7 +7084,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/78",
     "quote": "T. C. Edwards 27 / Sunny Hill"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.00326,
+   "lat": 37.25902,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Tester home place",
@@ -7081,7 +7261,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "X. Raven[na] / L. Buero"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.97362,
+   "lat": 37.2794,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Van Fleet dry yard (later Adair's Dry Yard)",
@@ -7173,7 +7358,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "W. A. More 167"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98787,
+   "lat": 37.26789,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "W. A. Yelland place (Quito Road)",
@@ -7203,7 +7393,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "W. A. Yelland 15"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.99234,
+   "lat": 37.27079,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "W. C. Bucknall orchard and vineyard",
@@ -7245,7 +7440,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "W. C. Buckmall 30"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98491,
+   "lat": 37.28476,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "W. C. Proctor prune orchard",
@@ -7504,7 +7704,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "W. B. Harrub 247½"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98715,
+   "lat": 37.25277,
+   "basis": "Placed from its label on Brainard's 1885 Los Gatos map"
+  }
  },
  {
   "name": "William C. Williams orchard",
@@ -7848,7 +8053,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "W. & M. Ross / W. & M. Ross 20"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98698,
+   "lat": 37.27746,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Wm. Deno orchard (McCoy Avenue)",
@@ -7883,7 +8093,12 @@
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplmaps/id/89",
     "quote": "Wm. Deno"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98409,
+   "lat": 37.27464,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Wood orchards (McCoy Avenue)",
@@ -7946,7 +8161,12 @@
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "H. P. Wood"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -121.98208,
+   "lat": 37.27501,
+   "basis": "Placed from its label on Brainard's 1886 Quito map"
+  }
  },
  {
   "name": "Worden prune orchard and dry yard",

@@ -1,0 +1,354 @@
+[
+ {
+  "name": "Philo Hersey orchard (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 905,
+  "y": 455,
+  "label_as_read": "Philo Hersey 61",
+  "confident": true
+ },
+ {
+  "name": "Jas. B. Hersey orchard (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 880,
+  "y": 550,
+  "label_as_read": "Jas B Hersey 50",
+  "confident": true
+ },
+ {
+  "name": "Rev. S. Goodenough orchard",
+  "map": "1886q",
+  "x": 1205,
+  "y": 455,
+  "label_as_read": "S. Goodenough 50",
+  "confident": true
+ },
+ {
+  "name": "Graves farms (Saratoga Avenue / Prospect Road)",
+  "map": "1886q",
+  "x": 1150,
+  "y": 880,
+  "label_as_read": "S Graves 190 (also lettered on this sheet: S Graves 110, S Graves 34 and Jacob Graves 193)",
+  "confident": true
+ },
+ {
+  "name": "James L. Howard ranch (Prospect Road)",
+  "map": "1886q",
+  "x": 240,
+  "y": 850,
+  "label_as_read": "Jas. B. Howard 365 (middle initial B on the map, L in the text)",
+  "confident": true
+ },
+ {
+  "name": "Gruwell & Stinson farm (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 835,
+  "y": 790,
+  "label_as_read": "M. L. Gruwell and B. T. Stinson 174",
+  "confident": true
+ },
+ {
+  "name": "H. Davidson vineyard and orchard (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 720,
+  "y": 1005,
+  "label_as_read": "H. Davidson 100",
+  "confident": true
+ },
+ {
+  "name": "Platt & Dusing orchard (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 650,
+  "y": 1160,
+  "label_as_read": "Dusing & Platt 29",
+  "confident": true
+ },
+ {
+  "name": "G. W. Stewart orchard and vineyard",
+  "map": "1886q",
+  "x": 1161,
+  "y": 1167,
+  "label_as_read": "G. W. Stewart 94",
+  "confident": true
+ },
+ {
+  "name": "John Campbell place (San Tomas Aquino Road)",
+  "map": "1886q",
+  "x": 1330,
+  "y": 1365,
+  "label_as_read": "John Campbell 176",
+  "confident": true
+ },
+ {
+  "name": "Quito Ranch",
+  "map": "1886q",
+  "x": 870,
+  "y": 1500,
+  "label_as_read": "Mrs C. Randol Quito Farm 418 (the 1886 owner; Fellows, the registry owner, came later)",
+  "confident": true
+ },
+ {
+  "name": "Miller & Beaver orchard and vineyard",
+  "map": "1886q",
+  "x": 1290,
+  "y": 1520,
+  "label_as_read": "G W Beaver (Miller & Beaver) 85.64",
+  "confident": true
+ },
+ {
+  "name": "Judge M. H. Myrick place",
+  "map": "1886q",
+  "x": 1295,
+  "y": 1600,
+  "label_as_read": "M H Myrick 80",
+  "confident": true
+ },
+ {
+  "name": "Cyrus Westlake orchard and vineyard",
+  "map": "1886q",
+  "x": 1229,
+  "y": 1725,
+  "label_as_read": "C. Westlake 98",
+  "confident": true
+ },
+ {
+  "name": "Chas. F. Wilcox vineyard",
+  "map": "1886q",
+  "x": 1250,
+  "y": 1855,
+  "label_as_read": "Chas. F Wilcox 65",
+  "confident": true
+ },
+ {
+  "name": "V. Raovenna vineyard and orchard",
+  "map": "1886q",
+  "x": 1150,
+  "y": 1930,
+  "label_as_read": "V Raovenna 40",
+  "confident": true
+ },
+ {
+  "name": "D. Snively orchard and vineyard (Saratoga Avenue)",
+  "map": "1886q",
+  "x": 575,
+  "y": 1540,
+  "label_as_read": "D. Snively 36 7/10",
+  "confident": true
+ },
+ {
+  "name": "Quito Olive and Vine Farm (Quito Olive Farm)",
+  "map": "1886q",
+  "x": 590,
+  "y": 1670,
+  "label_as_read": "E. E. Goodrich Quito Olive Farm 81",
+  "confident": true
+ },
+ {
+  "name": "H. Hotchkiss orchard (Quito Road)",
+  "map": "1886q",
+  "x": 575,
+  "y": 1795,
+  "label_as_read": "H Hotchkiss 40.81",
+  "confident": true
+ },
+ {
+  "name": "W. C. Bucknall orchard and vineyard",
+  "map": "1886q",
+  "x": 790,
+  "y": 1700,
+  "label_as_read": "W C Bucknall 35",
+  "confident": true
+ },
+ {
+  "name": "Marcellus Ross orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 515,
+  "y": 1990,
+  "label_as_read": "M Ross 20",
+  "confident": true
+ },
+ {
+  "name": "Frederick D. Ballard orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 575,
+  "y": 1980,
+  "label_as_read": "F D Ballard 20 (with F. D. Ballard 10 adjoining on the east)",
+  "confident": true
+ },
+ {
+  "name": "Wm. and Marshall Ross orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 717,
+  "y": 2000,
+  "label_as_read": "W & M Ross 20 (a narrow W & M Ross strip adjoins on the west)",
+  "confident": true
+ },
+ {
+  "name": "Maria Palen orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 878,
+  "y": 1995,
+  "label_as_read": "Mrs M Palen 14.22",
+  "confident": true
+ },
+ {
+  "name": "S. Serighelli vineyard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 990,
+  "y": 1997,
+  "label_as_read": "S Serighell. 24",
+  "confident": true
+ },
+ {
+  "name": "B. Griswold orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 539,
+  "y": 2097,
+  "label_as_read": "B Griswold 20",
+  "confident": true
+ },
+ {
+  "name": "Henry Carrel orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 650,
+  "y": 2097,
+  "label_as_read": "H Carell 20",
+  "confident": true
+ },
+ {
+  "name": "Wm. Deno orchard (McCoy Avenue)",
+  "map": "1886q",
+  "x": 808,
+  "y": 2119,
+  "label_as_read": "Wm Deno",
+  "confident": true
+ },
+ {
+  "name": "Wood orchards (McCoy Avenue)",
+  "map": "1886q",
+  "x": 873,
+  "y": 2105,
+  "label_as_read": "Mrs H. P Wood 15.75 (L S Wood 5 and A L Wood 4 adjoin on the east)",
+  "confident": true
+ },
+ {
+  "name": "W. A. Yelland place (Quito Road)",
+  "map": "1886q",
+  "x": 538,
+  "y": 2272,
+  "label_as_read": "W. A Yelland 15",
+  "confident": true
+ },
+ {
+  "name": "Geo. C. Meeker orchard (Quito Road)",
+  "map": "1886q",
+  "x": 538,
+  "y": 2365,
+  "label_as_read": "G C Meeker 15",
+  "confident": true
+ },
+ {
+  "name": "C. W. Brett orchard (Quito Road)",
+  "map": "1886q",
+  "x": 538,
+  "y": 2455,
+  "label_as_read": "C. W Brett 15",
+  "confident": true
+ },
+ {
+  "name": "J. K. Chandler orchard (Quito Road at Pollard Road)",
+  "map": "1886q",
+  "x": 527,
+  "y": 2540,
+  "label_as_read": "J K Chandler 5",
+  "confident": true
+ },
+ {
+  "name": "W. A. More vineyard (Pollard Road)",
+  "map": "1886q",
+  "x": 680,
+  "y": 2395,
+  "label_as_read": "W. A. More 167",
+  "confident": true
+ },
+ {
+  "name": "L. W. Parsons orchard and evaporator (Pollard Road)",
+  "map": "1886q",
+  "x": 835,
+  "y": 2270,
+  "label_as_read": "L. W. Parsons 25",
+  "confident": true
+ },
+ {
+  "name": "F. E. Fisk place (Pollard Road)",
+  "map": "1886q",
+  "x": 628,
+  "y": 2655,
+  "label_as_read": "F. E Fisk 79 1/2",
+  "confident": true
+ },
+ {
+  "name": "Pleasant Langford farm",
+  "map": "1886q",
+  "x": 440,
+  "y": 2760,
+  "label_as_read": "P. S. Langford 80",
+  "confident": true
+ },
+ {
+  "name": "Sunny Hill",
+  "map": "1886q",
+  "x": 175,
+  "y": 2750,
+  "label_as_read": "T. C. Edwards Sunny Hill 27",
+  "confident": true
+ },
+ {
+  "name": "Walter B. Harrub ranch and vineyard",
+  "map": "1885lg",
+  "x": 570,
+  "y": 235,
+  "label_as_read": "Walter B. Harrub 247 1/2",
+  "confident": true
+ },
+ {
+  "name": "Mrs. M. A. Scott place (Quito Road)",
+  "map": "1885lg",
+  "x": 281,
+  "y": 506,
+  "label_as_read": "Mrs M. A. Scott 100",
+  "confident": true
+ },
+ {
+  "name": "L. M. Hawkins orchard (Quito Road)",
+  "map": "1885lg",
+  "x": 78,
+  "y": 415,
+  "label_as_read": "L. M. Hawkin[s] (label only, in the strip between Quito Road and the sheet edge)",
+  "confident": true
+ },
+ {
+  "name": "D. B. Austin place (Austin Corners)",
+  "map": "1885lg",
+  "x": 170,
+  "y": 930,
+  "label_as_read": "D. B. Austin 58.41",
+  "confident": true
+ },
+ {
+  "name": "Geo. W. Lynch orchard and vineyard",
+  "map": "1885lg",
+  "x": 265,
+  "y": 1110,
+  "label_as_read": "G. W. Lynch 39.53",
+  "confident": true
+ },
+ {
+  "name": "Mrs. E. V. Bigelow orchard and vineyard",
+  "map": "1885lg",
+  "x": 225,
+  "y": 1480,
+  "label_as_read": "E. V. Bigelow 108",
+  "confident": true
+ }
+]
