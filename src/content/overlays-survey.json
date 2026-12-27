@@ -1,0 +1,890 @@
+[
+ {
+  "id": "t1895",
+  "group": "survey",
+  "year": "1895",
+  "area": "Skyline to San José",
+  "label": "First USGS survey, mapped 1895 to 1899",
+  "fit": "Three sheets: Santa Cruz (surveyed 1899, printed 1902) underneath, Palo Alto and San José (surveyed 1895, printed 1899) on top. South of the village the coarser Santa Cruz sheet is all there is. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1895-santa-cruz.jpg",
+    "corners": [
+     [
+      -122.169727,
+      37.344907
+     ],
+     [
+      -122.001082,
+      37.344671
+     ],
+     [
+      -122.00156,
+      37.200008
+     ],
+     [
+      -122.169882,
+      37.200243
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1895-san-jose.jpg",
+    "corners": [
+     [
+      -122.001057,
+      37.344925
+     ],
+     [
+      -121.930111,
+      37.344979
+     ],
+     [
+      -121.930043,
+      37.249999
+     ],
+     [
+      -122.0009,
+      37.249945
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1895-palo-alto.jpg",
+    "corners": [
+     [
+      -122.169988,
+      37.344957
+     ],
+     [
+      -122.001104,
+      37.344899
+     ],
+     [
+      -122.001261,
+      37.249967
+     ],
+     [
+      -122.169933,
+      37.250025
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1916",
+  "group": "survey",
+  "year": "1916",
+  "area": "Los Gatos side",
+  "label": "USGS Los Gatos sheet, surveyed 1916",
+  "fit": "One sheet, covering Los Gatos and the country south-east of Saratoga. This printing is from 1942. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1916-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001025,
+      37.249847
+     ],
+     [
+      -121.930049,
+      37.2499
+     ],
+     [
+      -121.930013,
+      37.200073
+     ],
+     [
+      -122.000942,
+      37.200019
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1940",
+  "group": "survey",
+  "year": "1940",
+  "area": "Skyline to San José",
+  "label": "USGS survey of 1937 to 1940, orchards in green",
+  "fit": "Three sheets printed in 1943: Palo Alto, San José and Los Gatos. The first survey to tint orchards and woods. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1940-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001029,
+      37.249874
+     ],
+     [
+      -121.930053,
+      37.249928
+     ],
+     [
+      -121.930018,
+      37.200101
+     ],
+     [
+      -122.000947,
+      37.200047
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1940-san-jose.jpg",
+    "corners": [
+     [
+      -122.001015,
+      37.344934
+     ],
+     [
+      -121.930069,
+      37.344988
+     ],
+     [
+      -121.930002,
+      37.250008
+     ],
+     [
+      -122.000858,
+      37.249954
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1940-palo-alto.jpg",
+    "corners": [
+     [
+      -122.16996,
+      37.344957
+     ],
+     [
+      -122.001076,
+      37.344899
+     ],
+     [
+      -122.001233,
+      37.249967
+     ],
+     [
+      -122.169905,
+      37.250025
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1953",
+  "group": "survey",
+  "year": "1953",
+  "area": "Skyline to San José",
+  "label": "USGS survey of 1948 to 1953, orchards in green",
+  "fit": "Six sheets at the larger scale of 1:24,000, printed 1955 to 1957. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1953-big-basin.jpg",
+    "corners": [
+     [
+      -122.169975,
+      37.249923
+     ],
+     [
+      -122.12607,
+      37.249908
+     ],
+     [
+      -122.126111,
+      37.200014
+     ],
+     [
+      -122.169988,
+      37.200029
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1953-castle-rock-ridge.jpg",
+    "corners": [
+     [
+      -122.126054,
+      37.24992
+     ],
+     [
+      -122.001072,
+      37.249919
+     ],
+     [
+      -122.001113,
+      37.200007
+     ],
+     [
+      -122.126013,
+      37.200007
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1953-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169962,
+      37.344983
+     ],
+     [
+      -122.12607,
+      37.344968
+     ],
+     [
+      -122.126149,
+      37.249941
+     ],
+     [
+      -122.169986,
+      37.249956
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1953-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001038,
+      37.249902
+     ],
+     [
+      -121.930015,
+      37.249918
+     ],
+     [
+      -121.930021,
+      37.200024
+     ],
+     [
+      -122.000997,
+      37.200008
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1953-san-jose-west.jpg",
+    "corners": [
+     [
+      -122.001042,
+      37.344972
+     ],
+     [
+      -121.930022,
+      37.344988
+     ],
+     [
+      -121.930033,
+      37.249962
+     ],
+     [
+      -122.000964,
+      37.249946
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1953-cupertino.jpg",
+    "corners": [
+     [
+      -122.126043,
+      37.344986
+     ],
+     [
+      -122.001064,
+      37.344985
+     ],
+     [
+      -122.001144,
+      37.249941
+     ],
+     [
+      -122.125965,
+      37.249941
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1961",
+  "group": "survey",
+  "year": "1961",
+  "area": "Skyline to San José",
+  "label": "USGS sheets printed 1960 to 1962",
+  "fit": "Six sheets. The valley-floor sheets were newly surveyed in 1960; the hill sheets are the 1953 survey reprinted. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1961-big-basin.jpg",
+    "corners": [
+     [
+      -122.169977,
+      37.249925
+     ],
+     [
+      -122.126071,
+      37.24991
+     ],
+     [
+      -122.126113,
+      37.200016
+     ],
+     [
+      -122.169989,
+      37.200031
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1961-castle-rock-ridge.jpg",
+    "corners": [
+     [
+      -122.126049,
+      37.249921
+     ],
+     [
+      -122.001067,
+      37.24992
+     ],
+     [
+      -122.001108,
+      37.200008
+     ],
+     [
+      -122.126008,
+      37.200008
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1961-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169963,
+      37.344986
+     ],
+     [
+      -122.126072,
+      37.34497
+     ],
+     [
+      -122.126151,
+      37.249944
+     ],
+     [
+      -122.169987,
+      37.249959
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1961-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001048,
+      37.249909
+     ],
+     [
+      -121.930003,
+      37.249924
+     ],
+     [
+      -121.930009,
+      37.20003
+     ],
+     [
+      -122.001007,
+      37.200015
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1961-san-jose-west.jpg",
+    "corners": [
+     [
+      -122.001047,
+      37.344966
+     ],
+     [
+      -121.930004,
+      37.344982
+     ],
+     [
+      -121.930015,
+      37.249956
+     ],
+     [
+      -122.000969,
+      37.24994
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1961-cupertino.jpg",
+    "corners": [
+     [
+      -122.12604,
+      37.344998
+     ],
+     [
+      -122.001061,
+      37.344997
+     ],
+     [
+      -122.00114,
+      37.249934
+     ],
+     [
+      -122.125962,
+      37.249935
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1968",
+  "group": "survey",
+  "year": "1968",
+  "area": "Skyline to San José",
+  "label": "USGS sheets revised from air photographs, 1968",
+  "fit": "Six sheets printed 1969 and 1970. New building since the last survey is printed in purple. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1968-big-basin.jpg",
+    "corners": [
+     [
+      -122.169981,
+      37.249923
+     ],
+     [
+      -122.126076,
+      37.249908
+     ],
+     [
+      -122.126117,
+      37.200014
+     ],
+     [
+      -122.169994,
+      37.200029
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1968-castle-rock-ridge.jpg",
+    "corners": [
+     [
+      -122.126046,
+      37.249915
+     ],
+     [
+      -122.001064,
+      37.249914
+     ],
+     [
+      -122.001105,
+      37.200002
+     ],
+     [
+      -122.126005,
+      37.200003
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1968-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169974,
+      37.344991
+     ],
+     [
+      -122.126082,
+      37.344976
+     ],
+     [
+      -122.126161,
+      37.249931
+     ],
+     [
+      -122.169998,
+      37.249946
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1968-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001059,
+      37.2499
+     ],
+     [
+      -121.930013,
+      37.249916
+     ],
+     [
+      -121.930019,
+      37.200022
+     ],
+     [
+      -122.001017,
+      37.200006
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1968-san-jose-west.jpg",
+    "corners": [
+     [
+      -122.001046,
+      37.344973
+     ],
+     [
+      -121.930003,
+      37.344989
+     ],
+     [
+      -121.930014,
+      37.249962
+     ],
+     [
+      -122.000968,
+      37.249946
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1968-cupertino.jpg",
+    "corners": [
+     [
+      -122.126055,
+      37.344985
+     ],
+     [
+      -122.001076,
+      37.344984
+     ],
+     [
+      -122.001155,
+      37.24994
+     ],
+     [
+      -122.125977,
+      37.24994
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1973",
+  "group": "survey",
+  "year": "1973",
+  "area": "Skyline to San José",
+  "label": "USGS sheets revised from air photographs, 1973",
+  "fit": "Five sheets printed 1973 to 1976, with new building in purple. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1973-castle-rock-ridge.jpg",
+    "corners": [
+     [
+      -122.126044,
+      37.24993
+     ],
+     [
+      -122.001062,
+      37.249929
+     ],
+     [
+      -122.001103,
+      37.200017
+     ],
+     [
+      -122.126003,
+      37.200017
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1973-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169974,
+      37.344997
+     ],
+     [
+      -122.126082,
+      37.344982
+     ],
+     [
+      -122.126162,
+      37.249937
+     ],
+     [
+      -122.169998,
+      37.249952
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1973-los-gatos.jpg",
+    "corners": [
+     [
+      -122.001058,
+      37.249903
+     ],
+     [
+      -121.930012,
+      37.249919
+     ],
+     [
+      -121.930018,
+      37.200025
+     ],
+     [
+      -122.001017,
+      37.200009
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1973-san-jose-west.jpg",
+    "corners": [
+     [
+      -122.001041,
+      37.344973
+     ],
+     [
+      -121.93002,
+      37.344989
+     ],
+     [
+      -121.930032,
+      37.249963
+     ],
+     [
+      -122.000963,
+      37.249947
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1973-cupertino.jpg",
+    "corners": [
+     [
+      -122.126037,
+      37.344987
+     ],
+     [
+      -122.001081,
+      37.344986
+     ],
+     [
+      -122.00116,
+      37.249942
+     ],
+     [
+      -122.12596,
+      37.249942
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1980",
+  "group": "survey",
+  "year": "1980",
+  "area": "Valley floor",
+  "label": "USGS sheets revised from air photographs, 1980",
+  "fit": "Four sheets printed in 1980, with new building in purple. The Castle Rock Ridge sheet was not revised that year. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1980-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169971,
+      37.344992
+     ],
+     [
+      -122.126079,
+      37.344977
+     ],
+     [
+      -122.126158,
+      37.249933
+     ],
+     [
+      -122.169995,
+      37.249948
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1980-los-gatos.jpg",
+    "corners": [
+     [
+      -122.00105,
+      37.249903
+     ],
+     [
+      -121.930005,
+      37.249919
+     ],
+     [
+      -121.930011,
+      37.200025
+     ],
+     [
+      -122.001009,
+      37.200009
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1980-san-jose-west.jpg",
+    "corners": [
+     [
+      -122.001041,
+      37.344975
+     ],
+     [
+      -121.93002,
+      37.344991
+     ],
+     [
+      -121.930032,
+      37.249946
+     ],
+     [
+      -122.000963,
+      37.249931
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1980-cupertino.jpg",
+    "corners": [
+     [
+      -122.12604,
+      37.344984
+     ],
+     [
+      -122.001061,
+      37.344984
+     ],
+     [
+      -122.00114,
+      37.249939
+     ],
+     [
+      -122.125962,
+      37.24994
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t1991",
+  "group": "survey",
+  "year": "1991",
+  "area": "West side and Skyline",
+  "label": "USGS survey of 1991",
+  "fit": "Four sheets printed in 1995. The San José West and Los Gatos sheets had no 1991 edition, so the east side is blank. Placed by each sheet's own coordinates, shifted from the 1927 datum to today's; expect it to be within about 15 metres.",
+  "parts": [
+   {
+    "src": "/archive/maps/topo/t1991-big-basin.jpg",
+    "corners": [
+     [
+      -122.16997,
+      37.249912
+     ],
+     [
+      -122.126065,
+      37.249897
+     ],
+     [
+      -122.126106,
+      37.200003
+     ],
+     [
+      -122.169983,
+      37.200018
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1991-castle-rock-ridge.jpg",
+    "corners": [
+     [
+      -122.126059,
+      37.249919
+     ],
+     [
+      -122.001077,
+      37.249918
+     ],
+     [
+      -122.001118,
+      37.200006
+     ],
+     [
+      -122.126018,
+      37.200006
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1991-mindego-hill.jpg",
+    "corners": [
+     [
+      -122.169957,
+      37.344985
+     ],
+     [
+      -122.126065,
+      37.344969
+     ],
+     [
+      -122.126145,
+      37.249943
+     ],
+     [
+      -122.169981,
+      37.249958
+     ]
+    ]
+   },
+   {
+    "src": "/archive/maps/topo/t1991-cupertino.jpg",
+    "corners": [
+     [
+      -122.126059,
+      37.344992
+     ],
+     [
+      -122.00108,
+      37.344992
+     ],
+     [
+      -122.001159,
+      37.249947
+     ],
+     [
+      -122.125981,
+      37.249948
+     ]
+    ]
+   }
+  ]
+ }
+]

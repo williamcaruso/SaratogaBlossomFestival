@@ -384,6 +384,17 @@ export const PHOTOS: Photo[] = [
     credit: "Oakland Tribune, March 20, 1921 · scanned by the Internet Archive",
   },
   {
+    id: "woodcut-1937",
+    src: `${P}/1937-thompson-woodcut.jpg`,
+    w: 800,
+    h: 642,
+    title: "“Blossom Festival, Saratoga”",
+    date: "1937",
+    alt: "A woodcut in bold black line: a dancer in a short skirt bends over a tiled open-air stage backed by a row of columns and a wall of blossoming trees, while crowds drawn as rows of round heads stand around it and motor cars are parked at the edge.",
+    caption: "A woodcut by Robert W. Thompson (1903–2000), titled and dated in pencil and published by the San Francisco Art Association in 1937. It is the only picture of the festival by an artist that we know of.",
+    credit: "Robert W. Thompson, woodcut, 1937 · image courtesy of The Annex Galleries, Santa Rosa",
+  },
+  {
     id: "college-1924",
     src: `${P}/1924-teachers-college.jpg`,
     w: 1800,

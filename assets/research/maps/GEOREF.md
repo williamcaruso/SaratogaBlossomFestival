@@ -34,3 +34,14 @@ Los Gatos-Saratoga Rd x N Santa Cruz Ave (850,1755).
 Caveat: roads have been straightened and moved since 1885, and the Los Gatos sheet is a
 sketch map, so error away from the junctions may reach 150 m. Corners are in
 `_scripts/corners.json` under `1886q` and `1885lg`.
+
+## USGS survey sheets, 1895 to 1991, added 2026-12-27
+
+Thirty-eight crops of historical topographic sheets (USGS Historical Topographic Map Collection,
+GeoTIFF downloads) in `public/archive/maps/topo/`, grouped into nine eras (`_scripts/topo_eras.json`).
+They are placed from the georeferencing inside each GeoTIFF, not by eye: `_scripts/geotiff_tags.py`
+reads the tie point, pixel size and projection (polyconic on NAD27 for sheets to 1980, transverse
+Mercator on NAD27 for 1991); `_scripts/topo_overlays.py` crops each sheet to its neatline within
+lon -122.17..-121.93, lat 37.20..37.345, and converts the crop's corners to WGS84 with the local
+NAD27 shift (lon -0.00106, lat -0.00007). Checked by eye against the present street map for the
+1895 and 1991 sets; roads coincide.

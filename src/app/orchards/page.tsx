@@ -59,18 +59,21 @@ export default function OrchardsPage() {
             Then, over now
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
-            Six of the old maps have been lined up with the ground as it is today. Fade one
-            in over the present-day aerial photograph, switch on today&rsquo;s lot lines, and
-            see whose orchard a street now runs through. The old maps print each owner&rsquo;s
-            name and boundary; tap a pink marker for what the orchard grew, and follow it
-            down to the registry for the sources.
+            {OVERLAYS.length} old maps, from {OVERLAYS[0].year} to {OVERLAYS[OVERLAYS.length - 1].year}, have been lined up
+            with the ground as it is today, from Skyline down to Los Gatos, Campbell and the
+            edge of San Jos&eacute;. Fade one in over the present-day aerial photograph, switch on
+            today&rsquo;s lot lines, and see whose orchard a street now runs through. The
+            owners&rsquo; maps print each name and boundary; the government survey maps show
+            the orchards themselves, in green from 1940, giving way to streets sheet by
+            sheet. Tap a pink marker for what an orchard grew, and follow it down to the
+            registry for the sources.
           </p>
           <div className="mt-8">
             <InteractiveMap overlays={OVERLAYS} orchards={entries} />
           </div>
           <p className="mt-3 max-w-3xl text-[0.86rem] leading-snug text-ink-faint">
             Lot lines: County of Santa Clara, public parcel data, 2026. Survey sections: U.S.
-            Bureau of Land Management. Present-day imagery: U.S. Geological Survey. Lot lines
+            Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Lot lines
             are shown for comparison only and carry no owner information.
           </p>
         </section>

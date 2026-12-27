@@ -3,7 +3,13 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap } from "maplibre-gl";
-import type { Overlay } from "@/content/overlays";
+import { partsOf, type Overlay } from "@/content/overlays";
+
+const GROUPS = [
+  ["owners", "Owners\u2019 maps, with the name on every parcel"],
+  ["survey", "Government survey maps"],
+  ["aerial", "Photographs from the air"],
+] as const;
 import { orchardSlug, type OrchardEntry } from "./OrchardRegistry";
 
 type Pinned = OrchardEntry & { pin: { lon: number; lat: number; basis: string } };
@@ -55,7 +61,7 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
           container: box.current,
           center: [-122.0325, 37.2585],
           zoom: 13.2,
-          minZoom: 11,
+          minZoom: 10.5,
           maxZoom: 18,
           maxBounds: [[-122.2, 37.15], [-121.88, 37.37]],
           cooperativeGestures: true,
@@ -73,16 +79,6 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
         m.addControl(new ml.ScaleControl({ unit: "imperial" }), "bottom-left");
         m.on("load", () => {
           if (dead || !m) return;
-          for (const o of overlays) {
-            m.addSource(`old-${o.id}`, { type: "image", url: o.src, coordinates: o.corners });
-            m.addLayer({
-              id: `old-${o.id}`,
-              type: "raster",
-              source: `old-${o.id}`,
-              layout: { visibility: "none" },
-              paint: { "raster-opacity": 0.75, "raster-fade-duration": 0 },
-            });
-          }
           m.addSource("lots", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
           m.addLayer({
             id: "lots",
@@ -188,9 +184,18 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
     const m = map.current;
     if (!ready || !m) return;
     const vis = (id: string, on: boolean) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    // Old maps are fetched only when chosen: there are too many to load up front.
     for (const o of overlays) {
-      vis(`old-${o.id}`, o.id === which);
-      m.setPaintProperty(`old-${o.id}`, "raster-opacity", opacity);
+      partsOf(o).forEach((p, k) => {
+        const id = `old-${o.id}-${k}`;
+        if (o.id === which && !m.getSource(id)) {
+          m.addSource(id, { type: "image", url: p.src, coordinates: p.corners });
+          m.addLayer({ id, type: "raster", source: id, paint: { "raster-opacity": opacity, "raster-fade-duration": 0 } }, "lots");
+        }
+        if (!m.getLayer(id)) return;
+        vis(id, o.id === which);
+        m.setPaintProperty(id, "raster-opacity", opacity);
+      });
     }
     vis("photo", base === "photo");
     vis("topo", base === "topo");
@@ -210,8 +215,9 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
     setWhich(o.id);
     const m = map.current;
     if (!m) return;
-    const lons = o.corners.map((c) => c[0]);
-    const lats = o.corners.map((c) => c[1]);
+    const all = partsOf(o).flatMap((p) => p.corners);
+    const lons = all.map((c) => c[0]);
+    const lats = all.map((c) => c[1]);
     const w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
     const v = m.getBounds();
     const centre: [number, number] = [(w + e) / 2, (s + n) / 2];
@@ -232,17 +238,26 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
       <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <fieldset>
           <legend className="label text-ink-faint">Lay an old map over today</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {overlays.map((o) => (
-              <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => pick(o)} className={chip(which === o.id)}>
-                <span className="display block text-[1.1rem] leading-none tabular-nums">{o.year}</span>
-                <span className="label mt-1 block text-[0.58rem]">{o.area}</span>
-              </button>
-            ))}
-            <button type="button" aria-pressed={which === null} onClick={() => setWhich(null)} className={chip(which === null)}>
-              <span className="label">None</span>
-            </button>
-          </div>
+          {GROUPS.map(([g, name]) => {
+            const set = overlays.filter((o) => o.group === g);
+            if (set.length === 0) return null;
+            return (
+              <div key={g} className="mt-3">
+                <p className="text-[0.86rem] text-ink-faint">{name}</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {set.map((o) => (
+                    <button key={o.id} type="button" aria-pressed={which === o.id} onClick={() => pick(o)} className={chip(which === o.id)}>
+                      <span className="display block text-[1.1rem] leading-none tabular-nums">{o.year}</span>
+                      <span className="label mt-1 block text-[0.58rem]">{o.area}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <button type="button" aria-pressed={which === null} onClick={() => setWhich(null)} className={`${chip(which === null)} mt-3`}>
+            <span className="label">None</span>
+          </button>
         </fieldset>
         <label className="block lg:w-64">
           <span className="label text-ink-faint">Fade between then and now</span>

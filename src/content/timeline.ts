@@ -688,9 +688,14 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
   },
   1937: {
-    status: "undocumented",
-    title: "Only a “blossom festival golf tournament” at La Rinconada turns up in the Campbell paper.",
-    sources: [{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414", scan: "cacblm-001414" }],
+    status: "held",
+    title: "The festival in a woodcut",
+    body: [
+      "No program or newspaper report of this spring has turned up yet; the Campbell paper mentions only a “blossom festival golf tournament” at La Rinconada. What survives is a picture. Robert W. Thompson cut the scene in wood, a dancer on an open-air stage before a row of columns with the crowd pressed around her, and titled and dated the print “Blossom Festival, Saratoga, 1937.”",
+    ],
+    photo: "woodcut-1937",
+    sources: [
+      { label: "The Annex Galleries: Robert W. Thompson, “Blossom Festival, Saratoga,” 1937", url: "https://www.annexgalleries.com/inventory/detail/17766/Robert-W-Thompson/Blossom-Festival-Saratoga" },{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414", scan: "cacblm-001414" }],
   },
   1938: {
     status: "held",

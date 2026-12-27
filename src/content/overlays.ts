@@ -4,21 +4,33 @@
  * bottom-right, bottom-left), fitted to the survey section grid or, for the
  * USGS sheet, to its printed latitude and longitude marks.
  */
+import AERIAL from "./overlays-aerial.json";
+import SURVEY from "./overlays-survey.json";
+
+type Corners = [[number, number], [number, number], [number, number], [number, number]];
+
 export type Overlay = {
   id: string;
+  /** Which row of buttons it sits in. */
+  group: "owners" | "survey" | "aerial";
   year: string;
   label: string;
   /** Short name of the area covered, shown on the button. */
   area: string;
-  src: string;
-  corners: [[number, number], [number, number], [number, number], [number, number]];
+  /** One image, or several sheets that together make the overlay. */
+  src?: string;
+  corners?: Corners;
+  parts?: { src: string; corners: Corners }[];
   /** How closely the fit matched its reference points. */
   fit: string;
 };
 
 const P = "/archive/maps";
 
-export const OVERLAYS: Overlay[] = [
+/** The images that make up an overlay, bottom first. */
+export const partsOf = (o: Overlay) => o.parts ?? (o.src && o.corners ? [{ src: o.src, corners: o.corners }] : []);
+
+const OWNERS: Omit<Overlay, "group">[] = [
   {
     id: "1885lg",
     area: "Los Gatos side",
@@ -74,3 +86,9 @@ export const OVERLAYS: Overlay[] = [
     fit: "Fitted to the sheet's own latitude and longitude marks, to within about 15 metres.",
   },
 ];
+
+export const OVERLAYS: Overlay[] = [
+  ...OWNERS.filter((o) => o.id !== "1953").map((o) => ({ ...o, group: "owners" as const })),
+  ...(SURVEY as unknown as Overlay[]),
+  ...(AERIAL as unknown as Overlay[]),
+].sort((a, b) => a.year.localeCompare(b.year));
