@@ -1,0 +1,123 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+export type OrchardEntry = {
+  name: string;
+  owners: string[];
+  where: string;
+  placed: "mapped" | "approximate" | "unknown";
+  acres: number | null;
+  crops: string[];
+  cats: string[];
+  years: string | null;
+  notes: string;
+  sources: { label: string; url: string | null; quote: string | null }[];
+};
+
+const PLACED = {
+  mapped: "Found on a period map",
+  approximate: "Location approximate",
+  unknown: "Location not yet known",
+} as const;
+
+/** The registry of orchards, with a filter by fruit and a search by name or family. */
+export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; fruits: string[] }) {
+  const [fruit, setFruit] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return entries.filter(
+      (e) =>
+        (!fruit || e.cats.includes(fruit)) &&
+        (!needle || `${e.name} ${e.owners.join(" ")} ${e.where}`.toLowerCase().includes(needle)),
+    );
+  }, [entries, fruit, q]);
+
+  const chip = (on: boolean) =>
+    `label rounded-full border px-3.5 py-2 transition-colors duration-300 ${
+      on ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink hover:text-ink"
+    }`;
+
+  return (
+    <div>
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div role="group" aria-label="Filter by fruit" className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={!fruit} onClick={() => setFruit(null)} className={chip(!fruit)}>
+            All fruit
+          </button>
+          {fruits.map((f) => (
+            <button key={f} type="button" aria-pressed={fruit === f} onClick={() => setFruit(fruit === f ? null : f)} className={chip(fruit === f)}>
+              {f}
+            </button>
+          ))}
+        </div>
+        <label className="block lg:w-72">
+          <span className="label text-ink-faint">Search a name or family</span>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            className="mt-1.5 w-full border-b border-ink/40 bg-transparent py-2 text-[1.05rem] outline-none placeholder:text-ink-faint focus:border-ink"
+            placeholder="Cox, Glen Una, Pierce Road…"
+          />
+        </label>
+      </div>
+
+      <p aria-live="polite" className="label mt-6 text-ink-faint">
+        {shown.length} of {entries.length} orchards
+      </p>
+
+      <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+        {shown.map((e) => (
+          <li key={e.name} className="border-t border-rule py-7">
+            <h3 className="display text-[1.45rem] leading-tight">{e.name}</h3>
+            <p className="label mt-2 text-blossom-ink">
+              {[e.acres ? `${e.acres} acres` : null, e.years].filter(Boolean).join(" · ")}
+            </p>
+            <dl className="mt-3 space-y-2 text-[1rem] leading-snug text-ink-soft">
+              <div>
+                <dt className="label inline text-ink-faint">Owners </dt>
+                <dd className="inline">{e.owners.join("; ")}</dd>
+              </div>
+              <div>
+                <dt className="label inline text-ink-faint">Grew </dt>
+                <dd className="inline">{e.crops.length ? e.crops.join(", ") : "not recorded in the sources read"}</dd>
+              </div>
+              <div>
+                <dt className="label inline text-ink-faint">Where </dt>
+                <dd className="inline">
+                  {e.where} <span className="text-ink-faint">({PLACED[e.placed]}.)</span>
+                </dd>
+              </div>
+            </dl>
+            <details className="mt-3 text-[0.95rem] leading-snug text-ink-soft">
+              <summary className="label cursor-pointer text-ink hover:text-blossom-ink">
+                Notes and {e.sources.length} {e.sources.length === 1 ? "source" : "sources"}
+              </summary>
+              {e.notes && <p className="mt-3">{e.notes}</p>}
+              <ul className="mt-3 space-y-3">
+                {e.sources.map((s, i) => (
+                  <li key={i} className="border-l-2 border-blossom/50 pl-3">
+                    {s.quote && <q className="block italic">{s.quote}</q>}
+                    <span className="mt-1 block text-[0.86rem] text-ink-faint">
+                      {s.url ? (
+                        <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-blossom/60 underline-offset-2 hover:text-ink">
+                          {s.label}
+                        </a>
+                      ) : (
+                        s.label
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+      {shown.length === 0 && <p className="mt-6 text-ink-soft">Nothing matches. Try another fruit or a shorter search.</p>}
+    </div>
+  );
+}

@@ -56,3 +56,5 @@ next-env.d.ts
 
 # Research downloads stay local (large); MANIFEST.md is tracked
 /assets/research/photo-candidates/*.jpg
+/assets/research/maps/*.jpg
+/assets/research/maps/_work/

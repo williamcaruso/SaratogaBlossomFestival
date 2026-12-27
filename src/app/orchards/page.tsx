@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MapViewer } from "@/components/MapViewer";
+import { MotionPrefs } from "@/components/MotionPrefs";
+import { OrchardRegistry, type OrchardEntry } from "@/components/OrchardRegistry";
+import { MAPS } from "@/content/maps";
+import ORCHARDS from "@/content/orchards.json";
+import { SITE } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "The Orchard Map: who grew what, and where",
+  description:
+    "Historic maps and aerial photographs of Saratoga, California, and a registry of its orchards: the families who owned them and the fruit they grew.",
+  alternates: { canonical: "/orchards" },
+};
+
+const FRUITS = ["prunes", "apricots", "cherries", "peaches", "pears", "apples", "plums", "grapes", "walnuts", "almonds", "olives"];
+
+export default function OrchardsPage() {
+  const entries = ORCHARDS as OrchardEntry[];
+  const fruits = FRUITS.filter((f) => entries.some((e) => e.cats.includes(f)));
+  const mail = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("For the orchard registry")}`;
+  return (
+    <MotionPrefs>
+      <a href="#main" className="skip-link label">
+        Skip to the maps
+      </a>
+      <header className="border-b border-rule">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+          <Link href="/" className="font-display text-[1.02rem] tracking-tight">
+            Saratoga Blossom Festival
+            <span className="ml-2 hidden text-ink-faint sm:inline">· Virtual Museum</span>
+          </Link>
+          <Link href="/" className="label link pb-0.5 text-ink">
+            ← Back to the museum
+          </Link>
+        </div>
+      </header>
+
+      <main id="main" tabIndex={-1} className="mx-auto max-w-7xl px-5 pb-28 pt-16 outline-none sm:px-8 sm:pt-24">
+        <p className="label text-blossom-ink">The Orchard Map</p>
+        <h1 className="display mt-3 max-w-4xl text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+          Who grew what, <em className="text-blossom-ink">and where</em>
+        </h1>
+        <p className="mt-6 max-w-2xl text-[1.12rem] leading-relaxed text-ink-soft">
+          The blossoms the festival celebrated belonged to somebody. These maps and aerial
+          photographs show the orchards around Saratoga from the first plantings to the
+          first subdivisions, and the registry below records what we can document so far
+          about each one: the family, the acreage and the fruit.
+        </p>
+        <p className="label mt-6 text-ink-faint">
+          {MAPS.length} maps and aerials · {entries.length} orchards and ranches
+        </p>
+
+        <section aria-labelledby="maps" className="mt-14">
+          <h2 id="maps" className="sr-only">
+            Maps and aerial photographs
+          </h2>
+          <MapViewer maps={MAPS} />
+        </section>
+
+        <section aria-labelledby="registry" className="mt-24">
+          <h2 id="registry" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            The orchard registry
+          </h2>
+          <div className="mt-4 max-w-2xl space-y-4 text-ink-soft">
+            <p>
+              Each entry is drawn from a period source: the owners&rsquo; maps above, the
+              county histories of 1888 and 1922, and Brainard&rsquo;s farm-by-farm tree counts.
+              Open an entry to read the passage it rests on.
+            </p>
+            <p>
+              It is a beginning, not a census. The sources name the large ranches and the
+              families who paid for a biography; hundreds of small family orchards left
+              fainter traces, and almost nothing here is later than 1922. Names on the maps
+              are as we read them and may be misread.
+            </p>
+          </div>
+          <div className="mt-10">
+            <OrchardRegistry entries={entries} fruits={fruits} />
+          </div>
+        </section>
+
+        <section aria-labelledby="add" className="mt-24 max-w-2xl border-t border-rule pt-10">
+          <h2 id="add" className="display text-[clamp(1.6rem,3vw,2.2rem)]">
+            Did your family have an orchard here?
+          </h2>
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            Tell us the family name, roughly where the orchard was, what it grew and in
+            which years. A deed, a fruit-box label, a photograph or a memory all help. Write to{" "}
+            <a href={mail} className="text-blossom-ink underline underline-offset-2">
+              {SITE.contactEmail}
+            </a>{" "}
+            and we will add it, with credit.
+          </p>
+        </section>
+      </main>
+    </MotionPrefs>
+  );
+}

@@ -128,6 +128,11 @@ export function Nav() {
               </li>
             ))}
             <li>
+              <a href="/orchards" className="label py-2 text-ink-soft transition-colors duration-300 hover:text-ink">
+                Map
+              </a>
+            </li>
+            <li>
               <a href="/library" className="label py-2 text-ink-soft transition-colors duration-300 hover:text-ink">
                 Library
               </a>
@@ -176,6 +181,11 @@ export function Nav() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/orchards" className="flex items-center justify-between border-b border-rule py-3.5 font-display text-[1.35rem]">
+                  Orchard Map
+                </a>
+              </li>
               <li>
                 <a href="/library" className="flex items-center justify-between border-b border-rule py-3.5 font-display text-[1.35rem]">
                   Library

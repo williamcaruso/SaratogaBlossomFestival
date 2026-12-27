@@ -120,6 +120,12 @@ export function Orchard() {
           </p>
         </div>
       </Reveal>
+      <p className="mx-auto mt-16 max-w-7xl px-5 text-[1.05rem] text-ink-soft sm:px-8">
+        Whose trees were they?{" "}
+        <a href="/orchards" className="text-blossom-ink underline decoration-blossom/60 underline-offset-4 hover:text-ink">
+          See the orchards on the map, and the families who grew them →
+        </a>
+      </p>
     </section>
   );
 }
