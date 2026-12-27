@@ -1,0 +1,2139 @@
+[
+ {
+  "name": "Rev. Benjamin V. Bazata ranch",
+  "status": "traced",
+  "px": [
+   [
+    512,
+    408
+   ],
+   [
+    630,
+    408
+   ],
+   [
+    631,
+    585
+   ],
+   [
+    634,
+    748
+   ],
+   [
+    600,
+    741
+   ],
+   [
+    560,
+    726
+   ],
+   [
+    520,
+    701
+   ],
+   [
+    500,
+    686
+   ],
+   [
+    478,
+    662
+   ],
+   [
+    466,
+    640
+   ],
+   [
+    452,
+    612
+   ],
+   [
+    440,
+    595
+   ],
+   [
+    455,
+    578
+   ]
+  ],
+  "ring": [
+   [
+    -122.05723,
+    37.271139
+   ],
+   [
+    -122.054273,
+    37.271144
+   ],
+   [
+    -122.054189,
+    37.267664
+   ],
+   [
+    -122.05406,
+    37.264458
+   ],
+   [
+    -122.054914,
+    37.264595
+   ],
+   [
+    -122.055921,
+    37.264888
+   ],
+   [
+    -122.056932,
+    37.265378
+   ],
+   [
+    -122.057438,
+    37.265672
+   ],
+   [
+    -122.057997,
+    37.266143
+   ],
+   [
+    -122.058306,
+    37.266575
+   ],
+   [
+    -122.058666,
+    37.267125
+   ],
+   [
+    -122.058972,
+    37.267459
+   ],
+   [
+    -122.058602,
+    37.267794
+   ],
+   [
+    -122.05723,
+    37.271139
+   ]
+  ],
+  "acres_traced": 57.7,
+  "acres_on_map": 62,
+  "label_on_map": "M. Bazata 62",
+  "confidence": "medium",
+  "note": "Two parts joined by a hook mark across a dashed line; '62' is lettered in the south part. South-west side taken as the lower of two curved lines (the upper one, a creek, crosses both this and the Loyst parcel; the Bazata/Loyst division line runs down to the lower one). With the upper curve instead the area would be about 44 a. Map initial is M., registry has B. V.",
+  "acres_registry": 67
+ },
+ {
+  "name": "Carmichael orchards",
+  "status": "traced",
+  "px": [
+   [
+    1283,
+    822
+   ],
+   [
+    1505,
+    727
+   ],
+   [
+    1507,
+    793
+   ],
+   [
+    1325,
+    877
+   ],
+   [
+    1300,
+    887
+   ],
+   [
+    1272,
+    872
+   ]
+  ],
+  "ring": [
+   [
+    -122.037771,
+    37.263031
+   ],
+   [
+    -122.03224,
+    37.264908
+   ],
+   [
+    -122.032168,
+    37.263611
+   ],
+   [
+    -122.0367,
+    37.261951
+   ],
+   [
+    -122.037324,
+    37.261753
+   ],
+   [
+    -122.03803,
+    37.262047
+   ],
+   [
+    -122.037771,
+    37.263031
+   ]
+  ],
+  "acres_traced": 19.0,
+  "acres_on_map": 20,
+  "label_on_map": "N. Carmichael 20",
+  "confidence": "medium",
+  "note": "Slanted strip west of the Mountain View road; south-west end closed along short lines at a road junction, read to about 5 px.",
+  "acres_registry": 21
+ },
+ {
+  "name": "Cherrymount (Brolly farm)",
+  "status": "traced",
+  "px": [
+   [
+    2238,
+    1120
+   ],
+   [
+    2417,
+    1120
+   ],
+   [
+    2417,
+    1302
+   ],
+   [
+    2238,
+    1302
+   ]
+  ],
+  "ring": [
+   [
+    -122.01374,
+    37.257211
+   ],
+   [
+    -122.009255,
+    37.257219
+   ],
+   [
+    -122.009194,
+    37.25364
+   ],
+   [
+    -122.01368,
+    37.253632
+   ],
+   [
+    -122.01374,
+    37.257211
+   ]
+  ],
+  "acres_traced": 39.0,
+  "acres_on_map": 40,
+  "label_on_map": "A. B. Brolly 40",
+  "confidence": "high",
+  "note": "Rectangle east of 'Odd Fellow Ave.'; north side on the heavy line.",
+  "acres_registry": 40
+ },
+ {
+  "name": "Corpstein ranch",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "J. P. Corpstein 40 / L. Corpstein 40 / J. Corpstein 40 (and A. Cor. 40 below)",
+  "confidence": "high",
+  "note": "Registry entry covers several lettered parcels: three stacked 40-acre lots, with a fourth 'A. Cor. 40' directly south. Pin is on L. Corpstein. candidate_px is the outline of the three named lots together (103.7 a. traced vs 120 lettered); each lot is about 337 x 86 px (34.7 a.). Adding A. Cor. extends the south edge to y=380.",
+  "acres_registry": 160,
+  "candidate_px": [
+   [
+    805,
+    38
+   ],
+   [
+    1142,
+    38
+   ],
+   [
+    1142,
+    295
+   ],
+   [
+    805,
+    295
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.050012,
+    37.278428
+   ],
+   [
+    -122.041567,
+    37.278442
+   ],
+   [
+    -122.041481,
+    37.273388
+   ],
+   [
+    -122.049926,
+    37.273374
+   ],
+   [
+    -122.050012,
+    37.278428
+   ]
+  ],
+  "candidate_acres": 103.7
+ },
+ {
+  "name": "Daniel Gardner ranch",
+  "status": "traced",
+  "px": [
+   [
+    2240,
+    743
+   ],
+   [
+    2262,
+    743
+   ],
+   [
+    2262,
+    783
+   ],
+   [
+    2345,
+    783
+   ],
+   [
+    2345,
+    743
+   ],
+   [
+    2470,
+    743
+   ],
+   [
+    2455,
+    770
+   ],
+   [
+    2437,
+    800
+   ],
+   [
+    2415,
+    830
+   ],
+   [
+    2395,
+    850
+   ],
+   [
+    2380,
+    870
+   ],
+   [
+    2372,
+    900
+   ],
+   [
+    2355,
+    930
+   ],
+   [
+    2345,
+    948
+   ],
+   [
+    2330,
+    948
+   ],
+   [
+    2330,
+    928
+   ],
+   [
+    2240,
+    928
+   ]
+  ],
+  "ring": [
+   [
+    -122.013816,
+    37.264625
+   ],
+   [
+    -122.013265,
+    37.264626
+   ],
+   [
+    -122.013251,
+    37.263839
+   ],
+   [
+    -122.011171,
+    37.263843
+   ],
+   [
+    -122.011185,
+    37.26463
+   ],
+   [
+    -122.008052,
+    37.264635
+   ],
+   [
+    -122.008419,
+    37.264103
+   ],
+   [
+    -122.00886,
+    37.263513
+   ],
+   [
+    -122.009402,
+    37.262922
+   ],
+   [
+    -122.009896,
+    37.262528
+   ],
+   [
+    -122.010265,
+    37.262134
+   ],
+   [
+    -122.010456,
+    37.261543
+   ],
+   [
+    -122.010872,
+    37.260953
+   ],
+   [
+    -122.011116,
+    37.260598
+   ],
+   [
+    -122.011492,
+    37.260598
+   ],
+   [
+    -122.011499,
+    37.260991
+   ],
+   [
+    -122.013754,
+    37.260987
+   ],
+   [
+    -122.013816,
+    37.264625
+   ]
+  ],
+  "acres_traced": 34.3,
+  "acres_on_map": 29.5,
+  "label_on_map": "S. F. Gardner 29.5",
+  "confidence": "medium",
+  "note": "Parcel lines clear; east side is a creek line. The small 'P.S.' box on the north edge is excluded. Identity not verified: map initials are S. F. and the registry ranch is 167 a.; this is only the lettered 29.5 a. lot.",
+  "acres_registry": 167
+ },
+ {
+  "name": "Dover ranch (Bonney-Abernathy House)",
+  "status": "traced",
+  "px": [
+   [
+    985,
+    570
+   ],
+   [
+    1147,
+    570
+   ],
+   [
+    1147,
+    795
+   ],
+   [
+    1027,
+    795
+   ],
+   [
+    1027,
+    668
+   ],
+   [
+    980,
+    668
+   ]
+  ],
+  "ring": [
+   [
+    -122.045323,
+    37.267974
+   ],
+   [
+    -122.041264,
+    37.267981
+   ],
+   [
+    -122.041188,
+    37.263556
+   ],
+   [
+    -122.044196,
+    37.263551
+   ],
+   [
+    -122.044238,
+    37.266048
+   ],
+   [
+    -122.045416,
+    37.266046
+   ],
+   [
+    -122.045323,
+    37.267974
+   ]
+  ],
+  "acres_traced": 37.6,
+  "acres_on_map": null,
+  "label_on_map": "B. Bonny",
+  "confidence": "medium",
+  "note": "No acreage lettered. Two lots joined by a hook mark across the dividing line: the lot carrying the name (about 19 a.) and the lot directly south (about 18 a.). Both included.",
+  "acres_registry": 55
+ },
+ {
+  "name": "Farwell ranch (later Blaney)",
+  "status": "traced",
+  "px": [
+   [
+    1873,
+    1115
+   ],
+   [
+    2165,
+    1115
+   ],
+   [
+    2165,
+    1232
+   ],
+   [
+    1980,
+    1232
+   ],
+   [
+    1945,
+    1350
+   ],
+   [
+    1918,
+    1462
+   ],
+   [
+    1873,
+    1462
+   ]
+  ],
+  "ring": [
+   [
+    -122.022889,
+    37.257294
+   ],
+   [
+    -122.015571,
+    37.257306
+   ],
+   [
+    -122.015532,
+    37.255006
+   ],
+   [
+    -122.020168,
+    37.254998
+   ],
+   [
+    -122.021006,
+    37.252676
+   ],
+   [
+    -122.021645,
+    37.250472
+   ],
+   [
+    -122.022773,
+    37.25047
+   ],
+   [
+    -122.022889,
+    37.257294
+   ]
+  ],
+  "acres_traced": 61.4,
+  "acres_on_map": 68.2,
+  "label_on_map": "C. D. Blaney 68.2",
+  "confidence": "high",
+  "note": "L-shaped: block north of 'Farwell Rd.' plus the strip between the section line and the diagonal road. A short forked creek line inside the north block was not treated as a boundary.",
+  "acres_registry": 160
+ },
+ {
+  "name": "Glen Una Ranch (Handy ranch; later the Hume ranch)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "G. W. Hume Co. (pin lot); also G. W. Hume 80, Geo. W. Hume Co. 70.6, G. W. Hume 139.8A, Geo. W. Hume Co. 160A nearby",
+  "confidence": "low",
+  "note": "Registry entry covers several lettered Hume parcels. The lot under the pin (x 1505-1862, y 2218-2392) is joined by a hook mark to a '160' lot to the south that runs off the bottom edge of the image, so it cannot be closed. No polygon given.",
+  "acres_registry": 700
+ },
+ {
+  "name": "Henry C. Hogg ranch",
+  "status": "traced",
+  "px": [
+   [
+    1522,
+    411
+   ],
+   [
+    1868,
+    411
+   ],
+   [
+    1868,
+    469
+   ],
+   [
+    1522,
+    469
+   ]
+  ],
+  "ring": [
+   [
+    -122.031919,
+    37.271123
+   ],
+   [
+    -122.023249,
+    37.271138
+   ],
+   [
+    -122.02323,
+    37.269998
+   ],
+   [
+    -122.0319,
+    37.269983
+   ],
+   [
+    -122.031919,
+    37.271123
+   ]
+  ],
+  "acres_traced": 24.0,
+  "acres_on_map": null,
+  "label_on_map": "Est. H. Hogg",
+  "confidence": "medium",
+  "note": "No acreage lettered; strip east of the road between L. McGuire and the J.W./Mrs. K./R.C. Hogg lots. Traced 24 a. vs registry 36. Registry also mentions other Hogg parcels (A. J. Hogg 26.06, R. C. Hogg 22.3) not included.",
+  "acres_registry": 36
+ },
+ {
+  "name": "Dr. J. J. Shaner fruit ranch (Quito Road)",
+  "status": "traced",
+  "px": [
+   [
+    2603,
+    1480
+   ],
+   [
+    2827,
+    1480
+   ],
+   [
+    2827,
+    1577
+   ],
+   [
+    2900,
+    1580
+   ],
+   [
+    2893,
+    1620
+   ],
+   [
+    2880,
+    1680
+   ],
+   [
+    2870,
+    1740
+   ],
+   [
+    2850,
+    1780
+   ],
+   [
+    2835,
+    1810
+   ],
+   [
+    2840,
+    1843
+   ],
+   [
+    2790,
+    1858
+   ],
+   [
+    2740,
+    1868
+   ],
+   [
+    2700,
+    1880
+   ],
+   [
+    2670,
+    1895
+   ],
+   [
+    2645,
+    1915
+   ],
+   [
+    2625,
+    1940
+   ],
+   [
+    2610,
+    1940
+   ],
+   [
+    2608,
+    1836
+   ]
+  ],
+  "ring": [
+   [
+    -122.004474,
+    37.250147
+   ],
+   [
+    -121.99886,
+    37.250157
+   ],
+   [
+    -121.998828,
+    37.248249
+   ],
+   [
+    -121.996998,
+    37.248193
+   ],
+   [
+    -121.99716,
+    37.247406
+   ],
+   [
+    -121.997465,
+    37.246226
+   ],
+   [
+    -121.997696,
+    37.245046
+   ],
+   [
+    -121.998184,
+    37.244258
+   ],
+   [
+    -121.99855,
+    37.243668
+   ],
+   [
+    -121.998413,
+    37.243019
+   ],
+   [
+    -121.999661,
+    37.242722
+   ],
+   [
+    -122.000911,
+    37.242523
+   ],
+   [
+    -122.001909,
+    37.242285
+   ],
+   [
+    -122.002656,
+    37.241989
+   ],
+   [
+    -122.003276,
+    37.241595
+   ],
+   [
+    -122.003769,
+    37.241102
+   ],
+   [
+    -122.004145,
+    37.241101
+   ],
+   [
+    -122.004229,
+    37.243147
+   ],
+   [
+    -122.004474,
+    37.250147
+   ]
+  ],
+  "acres_traced": 120.5,
+  "acres_on_map": 149,
+  "label_on_map": "Mrs. M. M. Shaner 149.A",
+  "confidence": "medium",
+  "note": "West = dotted line, north = dotted heavy line, east = west edge of the double-line road, small unlabelled lot at the north-east corner excluded. A hook mark crosses the south line, so the wedge between that line and the curving Saratoga-Los Gatos road is included (about 13 a.). Traced 19% under the lettered figure; lines are clear. The '8' near the north-east corner is a section number, not an acreage.",
+  "acres_registry": 150
+ },
+ {
+  "name": "James M. Kenyon orchard",
+  "status": "traced",
+  "px": [
+   [
+    2240,
+    928
+   ],
+   [
+    2330,
+    928
+   ],
+   [
+    2330,
+    948
+   ],
+   [
+    2455,
+    948
+   ],
+   [
+    2455,
+    1120
+   ],
+   [
+    2240,
+    1120
+   ]
+  ],
+  "ring": [
+   [
+    -122.013754,
+    37.260987
+   ],
+   [
+    -122.011499,
+    37.260991
+   ],
+   [
+    -122.011492,
+    37.260598
+   ],
+   [
+    -122.00836,
+    37.260603
+   ],
+   [
+    -122.008302,
+    37.25722
+   ],
+   [
+    -122.01369,
+    37.257211
+   ],
+   [
+    -122.013754,
+    37.260987
+   ]
+  ],
+  "acres_traced": 46.4,
+  "acres_on_map": 50,
+  "label_on_map": "J. M. Kenyon 50",
+  "confidence": "high",
+  "note": "East line (x about 2455) fades in its last 20 px before the heavy south line.",
+  "acres_registry": 50
+ },
+ {
+  "name": "James T. Richards orchard (Piedmont Ranch)",
+  "status": "traced",
+  "px": [
+   [
+    1775,
+    1567
+   ],
+   [
+    1862,
+    1567
+   ],
+   [
+    1862,
+    1847
+   ],
+   [
+    1722,
+    1847
+   ],
+   [
+    1730,
+    1820
+   ],
+   [
+    1708,
+    1785
+   ],
+   [
+    1722,
+    1765
+   ],
+   [
+    1735,
+    1740
+   ],
+   [
+    1750,
+    1700
+   ],
+   [
+    1752,
+    1650
+   ],
+   [
+    1770,
+    1658
+   ],
+   [
+    1795,
+    1645
+   ],
+   [
+    1790,
+    1620
+   ],
+   [
+    1775,
+    1600
+   ]
+  ],
+  "ring": [
+   [
+    -122.025193,
+    37.248401
+   ],
+   [
+    -122.023013,
+    37.248405
+   ],
+   [
+    -122.02292,
+    37.242898
+   ],
+   [
+    -122.026428,
+    37.242892
+   ],
+   [
+    -122.026237,
+    37.243424
+   ],
+   [
+    -122.0268,
+    37.244111
+   ],
+   [
+    -122.026455,
+    37.244505
+   ],
+   [
+    -122.026138,
+    37.244997
+   ],
+   [
+    -122.025776,
+    37.245784
+   ],
+   [
+    -122.025742,
+    37.246768
+   ],
+   [
+    -122.025288,
+    37.246611
+   ],
+   [
+    -122.024666,
+    37.246868
+   ],
+   [
+    -122.0248,
+    37.247359
+   ],
+   [
+    -122.025182,
+    37.247752
+   ],
+   [
+    -122.025193,
+    37.248401
+   ]
+  ],
+  "acres_traced": 38.0,
+  "acres_on_map": null,
+  "label_on_map": "J. T. Richards",
+  "confidence": "medium",
+  "note": "No acreage lettered. Traced the lot carrying the name: irregular west line, 10.1 lot at the north-east excluded. A hook-like mark at about (1790,1585) appears to join it to the 'PIEDMONT 67' lot to the west; not verified. alt_px is the Piedmont lot alone (about 55 a. traced).",
+  "acres_registry": 110,
+  "alt_px": [
+   [
+    1650,
+    1480
+   ],
+   [
+    1790,
+    1480
+   ],
+   [
+    1780,
+    1500
+   ],
+   [
+    1778,
+    1530
+   ],
+   [
+    1772,
+    1545
+   ],
+   [
+    1775,
+    1567
+   ],
+   [
+    1775,
+    1600
+   ],
+   [
+    1790,
+    1620
+   ],
+   [
+    1795,
+    1645
+   ],
+   [
+    1770,
+    1658
+   ],
+   [
+    1752,
+    1650
+   ],
+   [
+    1750,
+    1700
+   ],
+   [
+    1735,
+    1740
+   ],
+   [
+    1722,
+    1765
+   ],
+   [
+    1708,
+    1785
+   ],
+   [
+    1730,
+    1820
+   ],
+   [
+    1722,
+    1847
+   ],
+   [
+    1565,
+    1847
+   ],
+   [
+    1648,
+    1705
+   ]
+  ],
+  "alt_ring": [
+   [
+    -122.028355,
+    37.250107
+   ],
+   [
+    -122.024847,
+    37.250113
+   ],
+   [
+    -122.025091,
+    37.249719
+   ],
+   [
+    -122.025131,
+    37.249129
+   ],
+   [
+    -122.025276,
+    37.248833
+   ],
+   [
+    -122.025193,
+    37.248401
+   ],
+   [
+    -122.025182,
+    37.247752
+   ],
+   [
+    -122.0248,
+    37.247359
+   ],
+   [
+    -122.024666,
+    37.246868
+   ],
+   [
+    -122.025288,
+    37.246611
+   ],
+   [
+    -122.025742,
+    37.246768
+   ],
+   [
+    -122.025776,
+    37.245784
+   ],
+   [
+    -122.026138,
+    37.244997
+   ],
+   [
+    -122.026455,
+    37.244505
+   ],
+   [
+    -122.0268,
+    37.244111
+   ],
+   [
+    -122.026237,
+    37.243424
+   ],
+   [
+    -122.026428,
+    37.242892
+   ],
+   [
+    -122.030362,
+    37.242886
+   ],
+   [
+    -122.02833,
+    37.245682
+   ],
+   [
+    -122.028355,
+    37.250107
+   ]
+  ],
+  "alt_acres": 54.1
+ },
+ {
+  "name": "John Cox farm",
+  "status": "traced",
+  "px": [
+   [
+    1867,
+    9
+   ],
+   [
+    2198,
+    9
+   ],
+   [
+    2198,
+    52
+   ],
+   [
+    2298,
+    105
+   ],
+   [
+    2268,
+    150
+   ],
+   [
+    2240,
+    180
+   ],
+   [
+    2222,
+    200
+   ],
+   [
+    2203,
+    240
+   ],
+   [
+    2188,
+    277
+   ],
+   [
+    1867,
+    112
+   ]
+  ],
+  "ring": [
+   [
+    -122.023408,
+    37.279044
+   ],
+   [
+    -122.015114,
+    37.279058
+   ],
+   [
+    -122.015099,
+    37.278212
+   ],
+   [
+    -122.012576,
+    37.277174
+   ],
+   [
+    -122.013312,
+    37.276288
+   ],
+   [
+    -122.014004,
+    37.275697
+   ],
+   [
+    -122.014448,
+    37.275303
+   ],
+   [
+    -122.014911,
+    37.274515
+   ],
+   [
+    -122.015275,
+    37.273787
+   ],
+   [
+    -122.023374,
+    37.277018
+   ],
+   [
+    -122.023408,
+    37.279044
+   ]
+  ],
+  "acres_traced": 85.7,
+  "acres_on_map": 123,
+  "label_on_map": "John Cox. 123.",
+  "confidence": "low",
+  "note": "PARTIAL. A hook mark crosses the line at y=9, so the parcel continues north beyond the top edge of the image. Only the part inside the image is traced (85.7 a. of 123). South = dashed diagonal line, east = the road/railway.",
+  "acres_registry": 105
+ },
+ {
+  "name": "Johnson Kerr ranch (later Miljevich ranch)",
+  "status": "traced",
+  "px": [
+   [
+    1522,
+    270
+   ],
+   [
+    1868,
+    270
+   ],
+   [
+    1868,
+    324
+   ],
+   [
+    1522,
+    324
+   ]
+  ],
+  "ring": [
+   [
+    -122.031967,
+    37.273896
+   ],
+   [
+    -122.023296,
+    37.273911
+   ],
+   [
+    -122.023278,
+    37.272849
+   ],
+   [
+    -122.031948,
+    37.272834
+   ],
+   [
+    -122.031967,
+    37.273896
+   ]
+  ],
+  "acres_traced": 22.4,
+  "acres_on_map": 30,
+  "label_on_map": "J. A. Kerr 30",
+  "confidence": "medium",
+  "note": "Lines clear, but the strip as drawn measures 25% under the lettered 30 (neighbours Herrold and McGuire measure close to theirs).",
+  "acres_registry": null
+ },
+ {
+  "name": "Mrs. K. C. W. Post ranch",
+  "status": "traced",
+  "px": [
+   [
+    1522,
+    118
+   ],
+   [
+    1868,
+    118
+   ],
+   [
+    1868,
+    205
+   ],
+   [
+    1522,
+    205
+   ]
+  ],
+  "ring": [
+   [
+    -122.032017,
+    37.276885
+   ],
+   [
+    -122.023347,
+    37.2769
+   ],
+   [
+    -122.023318,
+    37.275189
+   ],
+   [
+    -122.031988,
+    37.275175
+   ],
+   [
+    -122.032017,
+    37.276885
+   ]
+  ],
+  "acres_traced": 36.0,
+  "acres_on_map": 35,
+  "label_on_map": "Mrs. K. C. Post 35.",
+  "confidence": "high",
+  "note": "",
+  "acres_registry": 35
+ },
+ {
+  "name": "La Cresta (Paul Masson Mountain Winery); earlier the Rodoni place",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 160,
+  "label_on_map": "Paul Masson Champ. Co 160 (pin lot); P.M.C. Co 80 to the north",
+  "confidence": "high",
+  "note": "Registry entry covers several lettered parcels (160 + 80 + 160 + 80). candidate_px is the single 160-acre square under the pin (traced 153 a.); wavy lines inside it are creeks/roads.",
+  "acres_registry": 160,
+  "candidate_px": [
+   [
+    52,
+    1122
+   ],
+   [
+    420,
+    1122
+   ],
+   [
+    420,
+    1468
+   ],
+   [
+    47,
+    1468
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.068519,
+    37.257079
+   ],
+   [
+    -122.059297,
+    37.257094
+   ],
+   [
+    -122.059182,
+    37.25029
+   ],
+   [
+    -122.068529,
+    37.250274
+   ],
+   [
+    -122.068519,
+    37.257079
+   ]
+  ],
+  "candidate_acres": 153.5
+ },
+ {
+  "name": "Lawrence Russell orchard",
+  "status": "traced",
+  "px": [
+   [
+    1348,
+    252
+   ],
+   [
+    1502,
+    252
+   ],
+   [
+    1502,
+    507
+   ],
+   [
+    1408,
+    507
+   ],
+   [
+    1408,
+    497
+   ],
+   [
+    1250,
+    497
+   ],
+   [
+    1262,
+    477
+   ],
+   [
+    1290,
+    458
+   ],
+   [
+    1343,
+    458
+   ],
+   [
+    1345,
+    328
+   ]
+  ],
+  "ring": [
+   [
+    -122.036333,
+    37.274243
+   ],
+   [
+    -122.032474,
+    37.274249
+   ],
+   [
+    -122.032389,
+    37.269235
+   ],
+   [
+    -122.034744,
+    37.269231
+   ],
+   [
+    -122.034747,
+    37.269427
+   ],
+   [
+    -122.038707,
+    37.269421
+   ],
+   [
+    -122.038413,
+    37.269814
+   ],
+   [
+    -122.037718,
+    37.270189
+   ],
+   [
+    -122.036389,
+    37.270192
+   ],
+   [
+    -122.036383,
+    37.272748
+   ],
+   [
+    -122.036333,
+    37.274243
+   ]
+  ],
+  "acres_traced": 50.9,
+  "acres_on_map": 79.5,
+  "label_on_map": "L. Russell 79.5",
+  "confidence": "medium",
+  "note": "Lines enclosing the name give 51 a., 36% under the lettered 79.5; no hook marks to neighbouring lots seen. Two unlabelled '16' lots lie to the south (51+16+16 is about 83). South-west corner: a 20 px strip south of the Gloyd lot is open to the west on the map and was closed by a straight segment (vertices 5-6).",
+  "acres_registry": 80
+ },
+ {
+  "name": "Loyst Brothers ranch",
+  "status": "traced",
+  "px": [
+   [
+    632,
+    408
+   ],
+   [
+    805,
+    408
+   ],
+   [
+    805,
+    558
+   ],
+   [
+    790,
+    590
+   ],
+   [
+    775,
+    625
+   ],
+   [
+    760,
+    660
+   ],
+   [
+    748,
+    700
+   ],
+   [
+    738,
+    748
+   ],
+   [
+    634,
+    748
+   ]
+  ],
+  "ring": [
+   [
+    -122.054223,
+    37.271144
+   ],
+   [
+    -122.049888,
+    37.271152
+   ],
+   [
+    -122.049838,
+    37.268202
+   ],
+   [
+    -122.050203,
+    37.267572
+   ],
+   [
+    -122.050567,
+    37.266883
+   ],
+   [
+    -122.050931,
+    37.266194
+   ],
+   [
+    -122.051219,
+    37.265407
+   ],
+   [
+    -122.051453,
+    37.264463
+   ],
+   [
+    -122.05406,
+    37.264458
+   ],
+   [
+    -122.054223,
+    37.271144
+   ]
+  ],
+  "acres_traced": 61.2,
+  "acres_on_map": 65,
+  "label_on_map": "A. J. Loyst 65",
+  "confidence": "medium",
+  "note": "Label reads 'A. J.' above a creek and 'Loyst 65' below it; treated as one parcel with the creek crossing it. East = section-line then west edge of Pierce Road; south = lower curved line (same choice as Bazata). Registry ranch is 164 a.; this is the 1914 lot only.",
+  "acres_registry": 164
+ },
+ {
+  "name": "Lyman McGuire orchard",
+  "status": "traced",
+  "px": [
+   [
+    1522,
+    324
+   ],
+   [
+    1868,
+    324
+   ],
+   [
+    1868,
+    411
+   ],
+   [
+    1522,
+    411
+   ]
+  ],
+  "ring": [
+   [
+    -122.031948,
+    37.272834
+   ],
+   [
+    -122.023278,
+    37.272849
+   ],
+   [
+    -122.023249,
+    37.271138
+   ],
+   [
+    -122.031919,
+    37.271123
+   ],
+   [
+    -122.031948,
+    37.272834
+   ]
+  ],
+  "acres_traced": 36.0,
+  "acres_on_map": 33,
+  "label_on_map": "L. McGuire 33",
+  "confidence": "high",
+  "note": "East side of the road. 'F. McGuire 26' on the west side not included.",
+  "acres_registry": 36
+ },
+ {
+  "name": "Odd Fellows Home tract",
+  "status": "traced",
+  "px": [
+   [
+    2417,
+    1120
+   ],
+   [
+    2585,
+    1120
+   ],
+   [
+    2585,
+    1475
+   ],
+   [
+    2417,
+    1475
+   ]
+  ],
+  "ring": [
+   [
+    -122.009255,
+    37.257219
+   ],
+   [
+    -122.005045,
+    37.257226
+   ],
+   [
+    -122.004926,
+    37.250245
+   ],
+   [
+    -122.009136,
+    37.250238
+   ],
+   [
+    -122.009255,
+    37.257219
+   ]
+  ],
+  "acres_traced": 71.4,
+  "acres_on_map": 80,
+  "label_on_map": "Odd Fellows Home of Cal. 80",
+  "confidence": "high",
+  "note": "",
+  "acres_registry": 82
+ },
+ {
+  "name": "Rawdon Dell",
+  "status": "traced",
+  "px": [
+   [
+    1949,
+    385
+   ],
+   [
+    2175,
+    385
+   ],
+   [
+    2196,
+    412
+   ],
+   [
+    2150,
+    447
+   ],
+   [
+    2100,
+    490
+   ],
+   [
+    2050,
+    527
+   ],
+   [
+    2012,
+    562
+   ],
+   [
+    1982,
+    530
+   ],
+   [
+    1972,
+    490
+   ],
+   [
+    1961,
+    440
+   ]
+  ],
+  "ring": [
+   [
+    -122.021228,
+    37.271653
+   ],
+   [
+    -122.015564,
+    37.271663
+   ],
+   [
+    -122.015029,
+    37.271133
+   ],
+   [
+    -122.01617,
+    37.270442
+   ],
+   [
+    -122.017409,
+    37.269595
+   ],
+   [
+    -122.018649,
+    37.268865
+   ],
+   [
+    -122.01959,
+    37.268175
+   ],
+   [
+    -122.020352,
+    37.268803
+   ],
+   [
+    -122.020616,
+    37.269589
+   ],
+   [
+    -122.020909,
+    37.270572
+   ],
+   [
+    -122.021228,
+    37.271653
+   ]
+  ],
+  "acres_traced": 30.5,
+  "acres_on_map": 32,
+  "label_on_map": "John Smith 32",
+  "confidence": "medium",
+  "note": "South-east side taken to the north-west edge of the heavy road; the thin double line crossing the parcel was read as the railway. North line read as continuing past the railway to x=2175 then a short diagonal to the road (faint).",
+  "acres_registry": 32
+ },
+ {
+  "name": "Dr. Robert L. Hogg orchard",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 22.3,
+  "label_on_map": "R. C. Hogg (or Hagg) 22.3",
+  "confidence": "medium",
+  "note": "Label does not match the registry owner (Robert L.); R. C. matches Raymond C. Hogg named in the Henry C. Hogg entry. candidate_px is the lot under the pin (20.5 a. traced).",
+  "acres_registry": 30,
+  "candidate_px": [
+   [
+    1743,
+    470
+   ],
+   [
+    1868,
+    470
+   ],
+   [
+    1868,
+    607
+   ],
+   [
+    1743,
+    607
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.026362,
+    37.269973
+   ],
+   [
+    -122.023229,
+    37.269978
+   ],
+   [
+    -122.023183,
+    37.267284
+   ],
+   [
+    -122.026316,
+    37.267278
+   ],
+   [
+    -122.026362,
+    37.269973
+   ]
+  ],
+  "candidate_acres": 20.5
+ },
+ {
+  "name": "San Tomas Orchard",
+  "status": "traced",
+  "px": [
+   [
+    2675,
+    103
+   ],
+   [
+    2850,
+    105
+   ],
+   [
+    2850,
+    25
+   ],
+   [
+    2998,
+    25
+   ],
+   [
+    2998,
+    300
+   ],
+   [
+    2757,
+    293
+   ],
+   [
+    2675,
+    243
+   ]
+  ],
+  "ring": [
+   [
+    -122.003129,
+    37.27723
+   ],
+   [
+    -121.998743,
+    37.277198
+   ],
+   [
+    -121.99877,
+    37.278771
+   ],
+   [
+    -121.995061,
+    37.278777
+   ],
+   [
+    -121.994969,
+    37.273369
+   ],
+   [
+    -122.001011,
+    37.273497
+   ],
+   [
+    -122.003082,
+    37.274476
+   ],
+   [
+    -122.003129,
+    37.27723
+   ]
+  ],
+  "acres_traced": 85.7,
+  "acres_on_map": 95,
+  "label_on_map": "Mrs. M. M. & F. Mitchell 95.",
+  "confidence": "medium",
+  "note": "East side is the image edge (x=3000): the parcel lines run to the edge under the 'QUITO ROAD' lettering and the road itself is not visible. The 21.58 lot at the north-west is excluded; south-west corner cut by the railway.",
+  "acres_registry": 118
+ },
+ {
+  "name": "Villa Montalvo",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 80,
+  "label_on_map": "James Phelan 80 (pin lot); the lettering runs north into a lot marked 46",
+  "confidence": "high",
+  "note": "Registry entry covers several lettered parcels ('James Phelan 80', the '46' lot north of it, and 'Jas. Phelan 39.4' elsewhere). candidate_px is the 80-acre lot under the pin (83.3 a. traced).",
+  "acres_registry": 177,
+  "candidate_px": [
+   [
+    1502,
+    1847
+   ],
+   [
+    1687,
+    1847
+   ],
+   [
+    1692,
+    2218
+   ],
+   [
+    1502,
+    2218
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.031941,
+    37.242883
+   ],
+   [
+    -122.027305,
+    37.242891
+   ],
+   [
+    -122.027056,
+    37.235595
+   ],
+   [
+    -122.031817,
+    37.235587
+   ],
+   [
+    -122.031941,
+    37.242883
+   ]
+  ],
+  "candidate_acres": 83.3
+ },
+ {
+  "name": "Wakefield Ranch",
+  "status": "traced",
+  "px": [
+   [
+    2238,
+    743
+   ],
+   [
+    2585,
+    743
+   ],
+   [
+    2585,
+    450
+   ],
+   [
+    2550,
+    462
+   ],
+   [
+    2525,
+    468
+   ],
+   [
+    2500,
+    465
+   ],
+   [
+    2475,
+    460
+   ],
+   [
+    2450,
+    465
+   ],
+   [
+    2430,
+    460
+   ],
+   [
+    2410,
+    470
+   ],
+   [
+    2395,
+    490
+   ],
+   [
+    2375,
+    500
+   ],
+   [
+    2350,
+    512
+   ],
+   [
+    2325,
+    525
+   ],
+   [
+    2300,
+    530
+   ],
+   [
+    2270,
+    535
+   ],
+   [
+    2238,
+    538
+   ]
+  ],
+  "ring": [
+   [
+    -122.013866,
+    37.264625
+   ],
+   [
+    -122.005171,
+    37.26464
+   ],
+   [
+    -122.005268,
+    37.270402
+   ],
+   [
+    -122.006141,
+    37.270164
+   ],
+   [
+    -122.006766,
+    37.270045
+   ],
+   [
+    -122.007393,
+    37.270103
+   ],
+   [
+    -122.008022,
+    37.2702
+   ],
+   [
+    -122.008646,
+    37.270101
+   ],
+   [
+    -122.009149,
+    37.270199
+   ],
+   [
+    -122.009647,
+    37.270001
+   ],
+   [
+    -122.010016,
+    37.269607
+   ],
+   [
+    -122.010514,
+    37.26941
+   ],
+   [
+    -122.011137,
+    37.269173
+   ],
+   [
+    -122.011759,
+    37.268916
+   ],
+   [
+    -122.012384,
+    37.268816
+   ],
+   [
+    -122.013134,
+    37.268717
+   ],
+   [
+    -122.013935,
+    37.268656
+   ],
+   [
+    -122.013866,
+    37.264625
+   ]
+  ],
+  "acres_traced": 105.2,
+  "acres_on_map": 98,
+  "label_on_map": "L. H. Wakefield 98.",
+  "confidence": "high",
+  "note": "Name is lettered south of a lane and '98.' north of it, joined by a hook mark; north boundary is a creek line.",
+  "acres_registry": 104
+ }
+]

@@ -3,7 +3,11 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, Map as MlMap } from "maplibre-gl";
+import OUTLINES_JSON from "@/content/orchard-outlines.json";
 import { partsOf, type Overlay } from "@/content/overlays";
+
+/** Boundaries traced from an owners\u2019 map, by orchard name. */
+const OUTLINES = OUTLINES_JSON as Record<string, { ring: number[][]; map: string; label: string }>;
 
 /** First and last year an orchard is on record, read from its "years" text. */
 function span(years: string | null | undefined): [number, number] {
@@ -166,7 +170,15 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
             popup?.remove();
             m.setFilter("orchard-on", ["==", ["get", "name"], p.name]);
             const acres = Number(p.acres);
-            extent(acres > 0 ? ring(at[0], at[1], acres) : null);
+            const traced = OUTLINES[p.name];
+            extent(
+              traced
+                ? { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [traced.ring] } }
+                : acres > 0
+                  ? ring(at[0], at[1], acres)
+                  : null,
+            );
+            m.setPaintProperty("extent", "line-dasharray", traced ? [1, 0] : [2, 1.5]);
             popup = new ml.Popup({ maxWidth: "300px", offset: 14, focusAfterOpen: false })
               .setLngLat(at)
               .setHTML(
@@ -174,7 +186,9 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
                   `<br><span style="opacity:.75">${esc([p.acres ? `${p.acres} acres` : "", p.years].filter(Boolean).join(" · "))}</span>` +
                   `<p style="margin:.5em 0 0"><b>Owners:</b> ${esc(p.owners)}</p>` +
                   (p.crops ? `<p style="margin:.3em 0 0"><b>Grew:</b> ${esc(p.crops)}</p>` : "") +
-                  (Number(p.acres) > 0 ? `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">The dashed ring encloses ${esc(String(p.acres))} acres, to show its size. It is not the true boundary.</p>` : "") +
+                  (traced
+                    ? `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">The outline is the parcel lettered \u201c${esc(traced.label)}\u201d on the ${esc(traced.map)} map, traced by hand. The orchard may have been larger or smaller at other dates.</p>`
+                    : Number(p.acres) > 0 ? `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">The dashed ring encloses ${esc(String(p.acres))} acres, to show its size. It is not the true boundary.</p>` : "") +
                   `<p style="margin:.5em 0 0;font-size:.85em;opacity:.75">${esc(p.basis)}. Marker positions are approximate.</p>` +
                   `<p style="margin:.6em 0 0"><a href="#${orchardSlug(p.name)}" data-orchard="${esc(p.name)}" style="color:#9c2f55;text-decoration:underline">Read the full entry and its sources</a></p>`,
               )
