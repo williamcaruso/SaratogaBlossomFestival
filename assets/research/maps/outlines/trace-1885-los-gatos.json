@@ -1,0 +1,498 @@
+[
+ {
+  "name": "D. B. Austin place (Austin Corners)",
+  "status": "traced",
+  "px": [
+   [
+    59,
+    802
+   ],
+   [
+    75,
+    790
+   ],
+   [
+    87,
+    776
+   ],
+   [
+    306,
+    804
+   ],
+   [
+    250,
+    849
+   ],
+   [
+    288,
+    872
+   ],
+   [
+    287,
+    907
+   ],
+   [
+    268,
+    947
+   ],
+   [
+    244,
+    992
+   ],
+   [
+    200,
+    1038
+   ],
+   [
+    161,
+    1065
+   ],
+   [
+    117,
+    1099
+   ],
+   [
+    59,
+    1040
+   ]
+  ],
+  "ring": [
+   [
+    -121.997606,
+    37.243977
+   ],
+   [
+    -121.997278,
+    37.244162
+   ],
+   [
+    -121.997033,
+    37.24438
+   ],
+   [
+    -121.992525,
+    37.243923
+   ],
+   [
+    -121.993672,
+    37.243226
+   ],
+   [
+    -121.992888,
+    37.242864
+   ],
+   [
+    -121.992905,
+    37.242319
+   ],
+   [
+    -121.993292,
+    37.241696
+   ],
+   [
+    -121.993781,
+    37.240997
+   ],
+   [
+    -121.994681,
+    37.240283
+   ],
+   [
+    -121.995481,
+    37.239865
+   ],
+   [
+    -121.996382,
+    37.239339
+   ],
+   [
+    -121.997581,
+    37.240264
+   ],
+   [
+    -121.997606,
+    37.243977
+   ]
+  ],
+  "acres_traced": 43.3,
+  "acres_on_map": 58.41,
+  "label_on_map": "D. B. Austin 58.41",
+  "confidence": "low",
+  "note": "POSSIBLY PARTIAL. West side is the map frame (x 59); the lines enclosing the name give 43 a., 26% under the lettered 58.41, so the parcel probably continues west beyond the sheet edge. South-east side is partly a dashed/curved line shared with G. W. Lynch.",
+  "acres_registry": 58.41
+ },
+ {
+  "name": "Mrs. E. V. Bigelow orchard and vineyard",
+  "status": "traced",
+  "px": [
+   [
+    57,
+    1355
+   ],
+   [
+    189,
+    1200
+   ],
+   [
+    259,
+    1268
+   ],
+   [
+    334,
+    1348
+   ],
+   [
+    380,
+    1398
+   ],
+   [
+    457,
+    1461
+   ],
+   [
+    405,
+    1543
+   ],
+   [
+    323,
+    1671
+   ],
+   [
+    259,
+    1764
+   ],
+   [
+    57,
+    1657
+   ]
+  ],
+  "ring": [
+   [
+    -121.99759,
+    37.235352
+   ],
+   [
+    -121.99489,
+    37.237757
+   ],
+   [
+    -121.993443,
+    37.23669
+   ],
+   [
+    -121.991892,
+    37.235436
+   ],
+   [
+    -121.990941,
+    37.234652
+   ],
+   [
+    -121.98935,
+    37.233662
+   ],
+   [
+    -121.990411,
+    37.232388
+   ],
+   [
+    -121.992085,
+    37.230399
+   ],
+   [
+    -121.993391,
+    37.228954
+   ],
+   [
+    -121.997558,
+    37.230641
+   ],
+   [
+    -121.99759,
+    37.235352
+   ]
+  ],
+  "acres_traced": 108.4,
+  "acres_on_map": 108,
+  "label_on_map": "E. V. Bigelow 108",
+  "confidence": "medium",
+  "note": "West side is the map frame (x 57), with no drawn west line; area inside the frame matches the lettered figure. M. S. Bowdish 11 triangle at the north-west excluded.",
+  "acres_registry": 108
+ },
+ {
+  "name": "Geo. W. Lynch orchard and vineyard",
+  "status": "traced",
+  "px": [
+   [
+    268,
+    947
+   ],
+   [
+    423,
+    1010
+   ],
+   [
+    396,
+    1088
+   ],
+   [
+    352,
+    1204
+   ],
+   [
+    309,
+    1296
+   ],
+   [
+    117,
+    1099
+   ],
+   [
+    161,
+    1065
+   ],
+   [
+    200,
+    1038
+   ],
+   [
+    244,
+    992
+   ]
+  ],
+  "ring": [
+   [
+    -121.993292,
+    37.241696
+   ],
+   [
+    -121.990097,
+    37.2407
+   ],
+   [
+    -121.990644,
+    37.239486
+   ],
+   [
+    -121.991537,
+    37.23768
+   ],
+   [
+    -121.992412,
+    37.236249
+   ],
+   [
+    -121.996382,
+    37.239339
+   ],
+   [
+    -121.995481,
+    37.239865
+   ],
+   [
+    -121.994681,
+    37.240283
+   ],
+   [
+    -121.993781,
+    37.240997
+   ],
+   [
+    -121.993292,
+    37.241696
+   ]
+  ],
+  "acres_traced": 42.3,
+  "acres_on_map": 39.53,
+  "label_on_map": "G. W. Lynch 39.53",
+  "confidence": "medium",
+  "note": "The W. Moir line stops about 15 px short of the road (under the road lettering); it was extended to the north edge of the Los Gatos and Saratoga Road.",
+  "acres_registry": 39.53
+ },
+ {
+  "name": "L. M. Hawkins orchard (Quito Road)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "L. M. Hawkin[s] (no acreage)",
+  "confidence": "medium",
+  "note": "Name is lettered in a strip between the west map frame and Quito Road, between tick lines at about y 292 and y 497. That strip is only about 3.5 a. against the registry 19: the parcel runs off the west edge of the image. No polygon given.",
+  "acres_registry": 19
+ },
+ {
+  "name": "Mrs. M. A. Scott place (Quito Road)",
+  "status": "traced",
+  "px": [
+   [
+    162,
+    330
+   ],
+   [
+    485,
+    366
+   ],
+   [
+    496,
+    384
+   ],
+   [
+    496,
+    420
+   ],
+   [
+    458,
+    615
+   ],
+   [
+    349,
+    605
+   ],
+   [
+    339,
+    639
+   ],
+   [
+    352,
+    805
+   ],
+   [
+    87,
+    775
+   ],
+   [
+    89,
+    725
+   ],
+   [
+    93,
+    681
+   ],
+   [
+    102,
+    637
+   ],
+   [
+    113,
+    592
+   ],
+   [
+    129,
+    548
+   ],
+   [
+    135,
+    513
+   ],
+   [
+    144,
+    455
+   ],
+   [
+    146,
+    428
+   ],
+   [
+    151,
+    389
+   ]
+  ],
+  "ring": [
+   [
+    -121.995537,
+    37.251329
+   ],
+   [
+    -121.988889,
+    37.250739
+   ],
+   [
+    -121.98866,
+    37.250457
+   ],
+   [
+    -121.988657,
+    37.249896
+   ],
+   [
+    -121.989418,
+    37.246858
+   ],
+   [
+    -121.991661,
+    37.247023
+   ],
+   [
+    -121.991863,
+    37.246494
+   ],
+   [
+    -121.991579,
+    37.243904
+   ],
+   [
+    -121.997033,
+    37.244395
+   ],
+   [
+    -121.996997,
+    37.245175
+   ],
+   [
+    -121.99692,
+    37.245861
+   ],
+   [
+    -121.996739,
+    37.246546
+   ],
+   [
+    -121.996517,
+    37.247247
+   ],
+   [
+    -121.996193,
+    37.247932
+   ],
+   [
+    -121.996073,
+    37.248477
+   ],
+   [
+    -121.995894,
+    37.249381
+   ],
+   [
+    -121.995856,
+    37.249802
+   ],
+   [
+    -121.995757,
+    37.25041
+   ],
+   [
+    -121.995537,
+    37.251329
+   ]
+  ],
+  "acres_traced": 105.5,
+  "acres_on_map": 100,
+  "label_on_map": "Mrs M. A. Scott 100",
+  "confidence": "medium",
+  "note": "West side taken as the east bank of the Arroyo de San Tomas Aquino (the strip between creek and Quito Road not included); D. J. Farley 25.86 lot cut out of the south-east. A short curved road stub and two building marks lie inside the north-east corner.",
+  "acres_registry": 100
+ },
+ {
+  "name": "Walter B. Harrub ranch and vineyard",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 247.5,
+  "label_on_map": "Walter B. Harrub 247 1/2",
+  "confidence": "high",
+  "note": "Parcel runs off the top edge of this map (and continues on the foot of the 1886 Quito map, lettered W. B. Harrub 247 1/2). The part inside this image is roughly 180 a. Not traced.",
+  "acres_registry": 247.5
+ }
+]

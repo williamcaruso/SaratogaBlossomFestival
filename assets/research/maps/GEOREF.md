@@ -63,3 +63,10 @@ they were fitted together: seven present-day street corners (Big Basin Way, form
 The 1876 web copy was trimmed of its page margin (crop from pixel 1,1; `sips --cropOffset 0 0` crops centred).
 Twenty-two registry entries were given markers from a present-day street address in the source
 (US Census geocoder) or a named landmark; each marker's basis says which.
+
+## Traced parcel outlines, added 2026-12-27
+
+`src/content/orchard-outlines.json` holds a boundary for 88 orchards, traced by eye from the owners' maps
+(1885 Los Gatos, 1886 Quito, 1888, 1890, 1914) in image pixels and converted through each map's corners.
+The full results, including skipped entries, candidate polygons, traced versus lettered acreage and notes, are in
+`outlines/trace-*.json`; `_scripts/merge_outlines.py` merges the traced, non-low-confidence ones.
