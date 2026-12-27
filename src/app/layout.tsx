@@ -27,6 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  appleWebApp: { title: "Blossom Festival", statusBarStyle: "default" },
   metadataBase: new URL("https://saratogablossomfestival.com"),
   alternates: { canonical: "/" },
   title: "The Saratoga Blossom Festival: A Virtual Museum",
