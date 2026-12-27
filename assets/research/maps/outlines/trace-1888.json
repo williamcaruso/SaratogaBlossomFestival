@@ -1,0 +1,1913 @@
+[
+ {
+  "name": "Alfred Malpas ranch",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 185,
+  "label_on_map": "A. Malpas 185 (name lettered three times in one enclosed area)",
+  "confidence": "medium",
+  "note": "Runs off the image: the parcel reaches the east border of the map (x=2022) along its whole height. The part inside the border measures 130.9 a. against 185 lettered. candidate_px is that visible part: west side follows McDonald/Herrick lot lines, a road, then the Norton lot lines; thin wavy lines inside are creeks and were not treated as boundaries. The map's border (neatline) cuts this parcel; land beyond the border is not shown.",
+  "acres_registry": 187,
+  "candidate_px": [
+   [
+    1800,
+    1562
+   ],
+   [
+    1918,
+    1562
+   ],
+   [
+    1920,
+    1505
+   ],
+   [
+    2022,
+    1405
+   ],
+   [
+    2022,
+    2482
+   ],
+   [
+    1921,
+    2482
+   ],
+   [
+    1921,
+    2106
+   ],
+   [
+    1760,
+    2083
+   ],
+   [
+    1723,
+    2038
+   ],
+   [
+    1728,
+    1985
+   ],
+   [
+    1745,
+    1960
+   ],
+   [
+    1765,
+    1935
+   ],
+   [
+    1783,
+    1897
+   ],
+   [
+    1855,
+    1828
+   ],
+   [
+    1833,
+    1822
+   ],
+   [
+    1833,
+    1727
+   ],
+   [
+    1800,
+    1727
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.034202,
+    37.250019
+   ],
+   [
+    -122.031874,
+    37.250021
+   ],
+   [
+    -122.031841,
+    37.250913
+   ],
+   [
+    -122.029838,
+    37.252481
+   ],
+   [
+    -122.029726,
+    37.235618
+   ],
+   [
+    -122.031719,
+    37.235616
+   ],
+   [
+    -122.031758,
+    37.241503
+   ],
+   [
+    -122.034937,
+    37.241861
+   ],
+   [
+    -122.035672,
+    37.242564
+   ],
+   [
+    -122.035579,
+    37.243394
+   ],
+   [
+    -122.035246,
+    37.243786
+   ],
+   [
+    -122.034854,
+    37.244178
+   ],
+   [
+    -122.034503,
+    37.244773
+   ],
+   [
+    -122.033089,
+    37.245855
+   ],
+   [
+    -122.033524,
+    37.245948
+   ],
+   [
+    -122.033534,
+    37.247436
+   ],
+   [
+    -122.034185,
+    37.247435
+   ],
+   [
+    -122.034202,
+    37.250019
+   ]
+  ],
+  "candidate_acres": 130.9
+ },
+ {
+  "name": "Bartholomew Sheehan vineyard",
+  "status": "traced",
+  "px": [
+   [
+    1360,
+    1331
+   ],
+   [
+    1459,
+    1335
+   ],
+   [
+    1459,
+    1562
+   ],
+   [
+    1360,
+    1562
+   ]
+  ],
+  "ring": [
+   [
+    -122.042908,
+    37.253627
+   ],
+   [
+    -122.040954,
+    37.253567
+   ],
+   [
+    -122.040931,
+    37.250012
+   ],
+   [
+    -122.042884,
+    37.250011
+   ],
+   [
+    -122.042908,
+    37.253627
+   ]
+  ],
+  "acres_traced": 17.0,
+  "acres_on_map": 16,
+  "label_on_map": "B. Sheehan 16",
+  "confidence": "high",
+  "note": "Rectangle south of the Turnpike; north side is the south edge of the road.",
+  "acres_registry": null
+ },
+ {
+  "name": "Bernard and Baille winery",
+  "status": "traced",
+  "px": [
+   [
+    80,
+    2484
+   ],
+   [
+    541,
+    2484
+   ],
+   [
+    541,
+    2942
+   ],
+   [
+    80,
+    2942
+   ]
+  ],
+  "ring": [
+   [
+    -122.068043,
+    37.235551
+   ],
+   [
+    -122.058947,
+    37.235559
+   ],
+   [
+    -122.0589,
+    37.228388
+   ],
+   [
+    -122.067996,
+    37.22838
+   ],
+   [
+    -122.068043,
+    37.235551
+   ]
+  ],
+  "acres_traced": 158.5,
+  "acres_on_map": 160,
+  "label_on_map": "Bernard and Baille 160",
+  "confidence": "high",
+  "note": "Quarter-section square. West and south sides are the map border (x=80, y=2942); the area inside matches 160 a., so the border is taken as the lot line. Ranch road crosses it.",
+  "acres_registry": 160
+ },
+ {
+  "name": "C. A. Eberlin place (Pierce Road)",
+  "status": "traced",
+  "px": [
+   [
+    1060,
+    422
+   ],
+   [
+    1066,
+    406
+   ],
+   [
+    1088,
+    396
+   ],
+   [
+    1112,
+    386
+   ],
+   [
+    1118,
+    381
+   ],
+   [
+    1289,
+    360
+   ],
+   [
+    1283,
+    404
+   ],
+   [
+    1270,
+    476
+   ],
+   [
+    1126,
+    474
+   ]
+  ],
+  "ring": [
+   [
+    -122.048922,
+    37.267854
+   ],
+   [
+    -122.048805,
+    37.268105
+   ],
+   [
+    -122.048372,
+    37.268262
+   ],
+   [
+    -122.0479,
+    37.268419
+   ],
+   [
+    -122.047782,
+    37.268497
+   ],
+   [
+    -122.04441,
+    37.268829
+   ],
+   [
+    -122.044524,
+    37.26814
+   ],
+   [
+    -122.044773,
+    37.267013
+   ],
+   [
+    -122.047615,
+    37.267041
+   ],
+   [
+    -122.048922,
+    37.267854
+   ]
+  ],
+  "acres_traced": 14.7,
+  "acres_on_map": 17,
+  "label_on_map": "E. A. Eberlin 17",
+  "confidence": "high",
+  "note": "North-west side is the east edge of Pierce Road. Map initial is E. A.; registry has C. A.",
+  "acres_registry": 17
+ },
+ {
+  "name": "Capt. Charles A. French ranch",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 20.5,
+  "label_on_map": "Chas. A. French 20 1/2",
+  "confidence": "medium",
+  "note": "Runs off the image: the strip between the Mountain View road and the east map border measures 11.9 a. against 20 1/2 lettered. candidate_px is that visible strip. The map's border (neatline) cuts this parcel; land beyond the border is not shown.",
+  "acres_registry": 20.5,
+  "candidate_px": [
+   [
+    1927,
+    481
+   ],
+   [
+    2024,
+    481
+   ],
+   [
+    2024,
+    644
+   ],
+   [
+    1927,
+    644
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.031809,
+    37.266947
+   ],
+   [
+    -122.029895,
+    37.266948
+   ],
+   [
+    -122.029878,
+    37.264396
+   ],
+   [
+    -122.031792,
+    37.264395
+   ],
+   [
+    -122.031809,
+    37.266947
+   ]
+  ],
+  "candidate_acres": 11.9
+ },
+ {
+  "name": "Congress Hall (Pacific Congress Springs)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "'Congress Hall' beside a building symbol; 'L. A. Sage' lettered four times on surrounding land",
+  "confidence": "high",
+  "note": "'Congress Hall' labels a building, not a parcel; no lines enclose it separately from the L. A. Sage land, which is lettered in several places with no acreage. No polygon.",
+  "acres_registry": null
+ },
+ {
+  "name": "D. W. Miller peach orchard",
+  "status": "traced",
+  "px": [
+   [
+    1283,
+    404
+   ],
+   [
+    1383,
+    404
+   ],
+   [
+    1383,
+    594
+   ],
+   [
+    1250,
+    594
+   ],
+   [
+    1270,
+    476
+   ]
+  ],
+  "ring": [
+   [
+    -122.044524,
+    37.26814
+   ],
+   [
+    -122.042551,
+    37.268142
+   ],
+   [
+    -122.042531,
+    37.265167
+   ],
+   [
+    -122.045155,
+    37.265165
+   ],
+   [
+    -122.044773,
+    37.267013
+   ],
+   [
+    -122.044524,
+    37.26814
+   ]
+  ],
+  "acres_traced": 16.7,
+  "acres_on_map": 18,
+  "label_on_map": "D. W. Miller 18",
+  "confidence": "medium",
+  "note": "West side taken as the straight slanted lot line (continuation of Eberlin's east line), not the double-line lane just east of it. Lettered 18; registry 13 (part sold).",
+  "acres_registry": 13
+ },
+ {
+  "name": "Diseren place (Pierce Road)",
+  "status": "traced",
+  "px": [
+   [
+    1000,
+    464
+   ],
+   [
+    1030,
+    442
+   ],
+   [
+    1060,
+    422
+   ],
+   [
+    1126,
+    474
+   ],
+   [
+    1270,
+    476
+   ],
+   [
+    1250,
+    596
+   ],
+   [
+    1228,
+    714
+   ],
+   [
+    1002,
+    762
+   ]
+  ],
+  "ring": [
+   [
+    -122.050102,
+    37.267196
+   ],
+   [
+    -122.049512,
+    37.267541
+   ],
+   [
+    -122.048922,
+    37.267854
+   ],
+   [
+    -122.047615,
+    37.267041
+   ],
+   [
+    -122.044773,
+    37.267013
+   ],
+   [
+    -122.045155,
+    37.265133
+   ],
+   [
+    -122.045577,
+    37.263286
+   ],
+   [
+    -122.050031,
+    37.26253
+   ],
+   [
+    -122.050102,
+    37.267196
+   ]
+  ],
+  "acres_traced": 51.5,
+  "acres_on_map": 40,
+  "label_on_map": "I. S. Disaren 40",
+  "confidence": "medium",
+  "note": "Lines are clear but the lot as drawn measures 51.5 a., 29% over the lettered 40. West = quarter-section line x=1000, north-west = Pierce Road and Eberlin's lot, south = slanted line shared with Mrs. L. B. Sadler (Sadler measures about 35 a. against 44 lettered, so that line may be drawn too far south).",
+  "acres_registry": 40
+ },
+ {
+  "name": "Doidge orchard (Pierce Road)",
+  "status": "traced",
+  "px": [
+   [
+    840,
+    636
+   ],
+   [
+    929,
+    636
+   ],
+   [
+    929,
+    862
+   ],
+   [
+    814,
+    862
+   ],
+   [
+    815,
+    770
+   ],
+   [
+    815,
+    723
+   ],
+   [
+    828,
+    684
+   ]
+  ],
+  "ring": [
+   [
+    -122.053241,
+    37.2645
+   ],
+   [
+    -122.051485,
+    37.264501
+   ],
+   [
+    -122.051461,
+    37.260963
+   ],
+   [
+    -122.05373,
+    37.260961
+   ],
+   [
+    -122.05372,
+    37.262401
+   ],
+   [
+    -122.053725,
+    37.263137
+   ],
+   [
+    -122.053472,
+    37.263748
+   ],
+   [
+    -122.053241,
+    37.2645
+   ]
+  ],
+  "acres_traced": 18.5,
+  "acres_on_map": 25,
+  "label_on_map": "R. Doidge 25",
+  "confidence": "medium",
+  "note": "West = east edge of Pierce Road, east = line shared with T. E. Gallup. Measures 18.5 a., 26% under the lettered 25; lines are clear.",
+  "acres_registry": 25
+ },
+ {
+  "name": "E. H. Guppy vineyard",
+  "status": "traced",
+  "px": [
+   [
+    261,
+    178
+   ],
+   [
+    529,
+    177
+   ],
+   [
+    476,
+    342
+   ],
+   [
+    461,
+    334
+   ],
+   [
+    431,
+    327
+   ],
+   [
+    394,
+    321
+   ],
+   [
+    368,
+    325
+   ],
+   [
+    359,
+    330
+   ]
+  ],
+  "ring": [
+   [
+    -122.064713,
+    37.27166
+   ],
+   [
+    -122.059425,
+    37.27168
+   ],
+   [
+    -122.060453,
+    37.269096
+   ],
+   [
+    -122.06075,
+    37.269221
+   ],
+   [
+    -122.061343,
+    37.26933
+   ],
+   [
+    -122.062074,
+    37.269423
+   ],
+   [
+    -122.062586,
+    37.26936
+   ],
+   [
+    -122.062763,
+    37.269282
+   ],
+   [
+    -122.064713,
+    37.27166
+   ]
+  ],
+  "acres_traced": 22.1,
+  "acres_on_map": 24,
+  "label_on_map": "E. H. Guppy 24",
+  "confidence": "high",
+  "note": "The 24-acre lot only (registry 60 a. includes 35 a. bought later, not shown under this name). East = west edge of the double-line road, south = the curving road.",
+  "acres_registry": 60
+ },
+ {
+  "name": "Edward Norton orchard",
+  "status": "traced",
+  "px": [
+   [
+    1464,
+    2026
+   ],
+   [
+    1713,
+    2026
+   ],
+   [
+    1723,
+    2038
+   ],
+   [
+    1760,
+    2083
+   ],
+   [
+    1921,
+    2106
+   ],
+   [
+    1921,
+    2259
+   ],
+   [
+    1464,
+    2259
+   ]
+  ],
+  "ring": [
+   [
+    -122.040784,
+    37.242747
+   ],
+   [
+    -122.035871,
+    37.242752
+   ],
+   [
+    -122.035672,
+    37.242564
+   ],
+   [
+    -122.034937,
+    37.241861
+   ],
+   [
+    -122.031758,
+    37.241503
+   ],
+   [
+    -122.031742,
+    37.239108
+   ],
+   [
+    -122.040759,
+    37.239099
+   ],
+   [
+    -122.040784,
+    37.242747
+   ]
+  ],
+  "acres_traced": 70.7,
+  "acres_on_map": 70,
+  "label_on_map": "E. Norton 70",
+  "confidence": "high",
+  "note": "East side at x=1921 (line shared with A. Malpas); the double-line road and a creek cross the lot and were not treated as boundaries (with them as the east side the area would be 42-48 a.).",
+  "acres_registry": null
+ },
+ {
+  "name": "Mrs. G. C. Taylor orchard",
+  "status": "traced",
+  "px": [
+   [
+    1383,
+    404
+   ],
+   [
+    1461,
+    404
+   ],
+   [
+    1461,
+    594
+   ],
+   [
+    1383,
+    594
+   ]
+  ],
+  "ring": [
+   [
+    -122.042551,
+    37.268142
+   ],
+   [
+    -122.041012,
+    37.268144
+   ],
+   [
+    -122.040992,
+    37.265169
+   ],
+   [
+    -122.042531,
+    37.265167
+   ],
+   [
+    -122.042551,
+    37.268142
+   ]
+  ],
+  "acres_traced": 11.1,
+  "acres_on_map": 8,
+  "label_on_map": "Mrs G. C Taylor 8",
+  "confidence": "medium",
+  "note": "Lot lines are clear, but the lot measures 11.1 a., 39% over the lettered 8. A double-line lane loops through its north end; if the lane's south edge (y about 470) were the north side the area would be about 7.3 a. Traced to the straight lot lines.",
+  "acres_registry": 8
+ },
+ {
+  "name": "George E. Pinder orchard",
+  "status": "traced",
+  "px": [
+   [
+    1300,
+    730
+   ],
+   [
+    1460,
+    730
+   ],
+   [
+    1460,
+    720
+   ],
+   [
+    1549,
+    781
+   ],
+   [
+    1460,
+    815
+   ],
+   [
+    1458,
+    868
+   ],
+   [
+    1300,
+    868
+   ]
+  ],
+  "ring": [
+   [
+    -122.044155,
+    37.263036
+   ],
+   [
+    -122.040998,
+    37.263039
+   ],
+   [
+    -122.040999,
+    37.263196
+   ],
+   [
+    -122.039236,
+    37.262242
+   ],
+   [
+    -122.040989,
+    37.261708
+   ],
+   [
+    -122.041023,
+    37.260879
+   ],
+   [
+    -122.04414,
+    37.260876
+   ],
+   [
+    -122.044155,
+    37.263036
+   ]
+  ],
+  "acres_traced": 19.7,
+  "acres_on_map": 24,
+  "label_on_map": "G. E. Pinder 24",
+  "confidence": "medium",
+  "note": "East line is open between y=730 and y=815 on the map, so the small triangle east of it (between the diagonal line and the line running ENE from the lot's east corner) is included.",
+  "acres_registry": null
+ },
+ {
+  "name": "J. Maclay place and winery (Saratoga Creek)",
+  "status": "traced",
+  "px": [
+   [
+    1460,
+    1335
+   ],
+   [
+    1510,
+    1342
+   ],
+   [
+    1561,
+    1345
+   ],
+   [
+    1591,
+    1340
+   ],
+   [
+    1591,
+    1562
+   ],
+   [
+    1460,
+    1562
+   ]
+  ],
+  "ring": [
+   [
+    -122.040935,
+    37.253567
+   ],
+   [
+    -122.039947,
+    37.253458
+   ],
+   [
+    -122.038941,
+    37.253412
+   ],
+   [
+    -122.038349,
+    37.253491
+   ],
+   [
+    -122.038326,
+    37.250015
+   ],
+   [
+    -122.040911,
+    37.250012
+   ],
+   [
+    -122.040935,
+    37.253567
+   ]
+  ],
+  "acres_traced": 21.7,
+  "acres_on_map": 40,
+  "label_on_map": "J. Maclay 40 (with 'Winery.' at the building by the road)",
+  "confidence": "low",
+  "note": "The lines enclosing the name give 21.7 a., 46% under the lettered 40 (the 1890 map says 30). Neighbour B. Sheehan measures 17.0 against 16 lettered, so scale is not the cause. No hook mark to adjoining land seen. Lines themselves are clear.",
+  "acres_registry": 40
+ },
+ {
+  "name": "J. Thodt (Taudt) winery",
+  "status": "traced",
+  "px": [
+   [
+    80,
+    2020
+   ],
+   [
+    541,
+    2020
+   ],
+   [
+    541,
+    2484
+   ],
+   [
+    80,
+    2484
+   ]
+  ],
+  "ring": [
+   [
+    -122.068092,
+    37.242816
+   ],
+   [
+    -122.058996,
+    37.242824
+   ],
+   [
+    -122.058947,
+    37.235559
+   ],
+   [
+    -122.068043,
+    37.235551
+   ],
+   [
+    -122.068092,
+    37.242816
+   ]
+  ],
+  "acres_traced": 160.6,
+  "acres_on_map": 160,
+  "label_on_map": "J. Thudt 160 (reads Thudt or Thodt), 'Winery' at buildings",
+  "confidence": "high",
+  "note": "Quarter-section square. West side is the map border (x=80); area inside matches 160 a.",
+  "acres_registry": 160
+ },
+ {
+  "name": "James P. Springer orchard",
+  "status": "traced",
+  "px": [
+   [
+    1000,
+    866
+   ],
+   [
+    1458,
+    868
+   ],
+   [
+    1458,
+    815
+   ],
+   [
+    1549,
+    781
+   ],
+   [
+    1782,
+    932
+   ],
+   [
+    1733,
+    993
+   ],
+   [
+    1780,
+    1035
+   ],
+   [
+    1768,
+    1050
+   ],
+   [
+    1755,
+    1070
+   ],
+   [
+    1745,
+    1085
+   ],
+   [
+    1730,
+    1097
+   ],
+   [
+    1715,
+    1112
+   ],
+   [
+    1690,
+    1118
+   ],
+   [
+    1650,
+    1127
+   ],
+   [
+    1625,
+    1133
+   ],
+   [
+    1602,
+    1140
+   ],
+   [
+    1546,
+    1098
+   ],
+   [
+    1000,
+    1098
+   ]
+  ],
+  "ring": [
+   [
+    -122.05006,
+    37.260901
+   ],
+   [
+    -122.041023,
+    37.260879
+   ],
+   [
+    -122.041028,
+    37.261708
+   ],
+   [
+    -122.039236,
+    37.262242
+   ],
+   [
+    -122.034623,
+    37.259883
+   ],
+   [
+    -122.035584,
+    37.258927
+   ],
+   [
+    -122.034652,
+    37.25827
+   ],
+   [
+    -122.034887,
+    37.258035
+   ],
+   [
+    -122.035142,
+    37.257721
+   ],
+   [
+    -122.035337,
+    37.257486
+   ],
+   [
+    -122.035632,
+    37.257298
+   ],
+   [
+    -122.035926,
+    37.257063
+   ],
+   [
+    -122.036419,
+    37.256969
+   ],
+   [
+    -122.037207,
+    37.256827
+   ],
+   [
+    -122.0377,
+    37.256732
+   ],
+   [
+    -122.038153,
+    37.256622
+   ],
+   [
+    -122.039262,
+    37.257279
+   ],
+   [
+    -122.050036,
+    37.257269
+   ],
+   [
+    -122.05006,
+    37.260901
+   ]
+  ],
+  "acres_traced": 142.3,
+  "acres_on_map": 160,
+  "label_on_map": "Mrs. Mary Springer 160",
+  "confidence": "medium",
+  "note": "West = quarter-section line x=1000, south = line shared with Hustache/Shirley then a short diagonal to the creek, south-east = the creek, north-east = the long diagonal line shared with Jarboe, with two small unlabelled village lots excluded. Not checked whether land west of x=1000 (where the map title box sits) belongs to it.",
+  "acres_registry": 143
+ },
+ {
+  "name": "N. Wadsworth winery (Saratoga village)",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": 100,
+  "label_on_map": "N. Wadsworth, 'Winery', '100' with a double-headed arrow across a double-line lane",
+  "confidence": "medium",
+  "note": "Runs off the image: the land reaches the east map border and the part inside measures 75.2 a. against 100. candidate_px is the visible part: both sides of the lane (the arrow is read as joining them), bounded by Oak St., the cross street south of M. Cornish, the cemetery lot (excluded) and the lines closing the triangle at the section-12 mark. The map's border (neatline) cuts this parcel; land beyond the border is not shown.",
+  "acres_registry": 100,
+  "candidate_px": [
+   [
+    1704,
+    1326
+   ],
+   [
+    1941,
+    1086
+   ],
+   [
+    2022,
+    1164
+   ],
+   [
+    2022,
+    1405
+   ],
+   [
+    1920,
+    1505
+   ],
+   [
+    1918,
+    1553
+   ],
+   [
+    1727,
+    1553
+   ],
+   [
+    1784,
+    1497
+   ],
+   [
+    1700,
+    1416
+   ],
+   [
+    1733,
+    1372
+   ],
+   [
+    1692,
+    1340
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.036121,
+    37.253712
+   ],
+   [
+    -122.03147,
+    37.257474
+   ],
+   [
+    -122.029864,
+    37.256254
+   ],
+   [
+    -122.029838,
+    37.252481
+   ],
+   [
+    -122.031841,
+    37.250913
+   ],
+   [
+    -122.031875,
+    37.250162
+   ],
+   [
+    -122.035644,
+    37.250158
+   ],
+   [
+    -122.034525,
+    37.251036
+   ],
+   [
+    -122.036191,
+    37.252303
+   ],
+   [
+    -122.035544,
+    37.252992
+   ],
+   [
+    -122.036356,
+    37.253493
+   ],
+   [
+    -122.036121,
+    37.253712
+   ]
+  ],
+  "candidate_acres": 75.2
+ },
+ {
+  "name": "O. B. Kimball orchard",
+  "status": "traced",
+  "px": [
+   [
+    1461,
+    124
+   ],
+   [
+    1698,
+    124
+   ],
+   [
+    1698,
+    272
+   ],
+   [
+    1650,
+    273
+   ],
+   [
+    1623,
+    304
+   ],
+   [
+    1461,
+    304
+   ]
+  ],
+  "ring": [
+   [
+    -122.041041,
+    37.272528
+   ],
+   [
+    -122.036365,
+    37.272532
+   ],
+   [
+    -122.03635,
+    37.270215
+   ],
+   [
+    -122.037297,
+    37.270198
+   ],
+   [
+    -122.037826,
+    37.269712
+   ],
+   [
+    -122.041022,
+    37.269709
+   ],
+   [
+    -122.041041,
+    37.272528
+   ]
+  ],
+  "acres_traced": 30.6,
+  "acres_on_map": 28,
+  "label_on_map": "O. B. Kimball 28",
+  "confidence": "medium",
+  "note": "North side taken as the top map border (y=124): the lot's side lines run through the dashed section line to the border. Stopping at the dashed line (y=172) would give about 21 a. Lettered 28; registry 32.",
+  "acres_registry": 32
+ },
+ {
+  "name": "R. Maher place (Pierce Road)",
+  "status": "traced",
+  "px": [
+   [
+    1000,
+    172
+   ],
+   [
+    1461,
+    172
+   ],
+   [
+    1461,
+    404
+   ],
+   [
+    1283,
+    404
+   ],
+   [
+    1289,
+    360
+   ],
+   [
+    1118,
+    381
+   ],
+   [
+    1112,
+    386
+   ],
+   [
+    1088,
+    396
+   ],
+   [
+    1066,
+    406
+   ],
+   [
+    1060,
+    422
+   ],
+   [
+    1030,
+    442
+   ],
+   [
+    1000,
+    464
+   ]
+  ],
+  "ring": [
+   [
+    -122.050132,
+    37.271768
+   ],
+   [
+    -122.041036,
+    37.271776
+   ],
+   [
+    -122.041012,
+    37.268144
+   ],
+   [
+    -122.044524,
+    37.26814
+   ],
+   [
+    -122.04441,
+    37.268829
+   ],
+   [
+    -122.047782,
+    37.268497
+   ],
+   [
+    -122.0479,
+    37.268419
+   ],
+   [
+    -122.048372,
+    37.268262
+   ],
+   [
+    -122.048805,
+    37.268105
+   ],
+   [
+    -122.048922,
+    37.267854
+   ],
+   [
+    -122.049512,
+    37.267541
+   ],
+   [
+    -122.050102,
+    37.267196
+   ],
+   [
+    -122.050132,
+    37.271768
+   ]
+  ],
+  "acres_traced": 77.5,
+  "acres_on_map": 80,
+  "label_on_map": "R. Maher 80",
+  "confidence": "medium",
+  "note": "The name is lettered east of Pierce Road; the area east of the road alone is 38.3 a. (alt_px). Traced instead across the road to the quarter-section line x=1000, which gives 77.5 a.; the land west of the road carries no other name. North = section line y=172 (solid east of the road, dashed west of it).",
+  "acres_registry": 80,
+  "alt_px": [
+   [
+    1339,
+    172
+   ],
+   [
+    1461,
+    172
+   ],
+   [
+    1461,
+    404
+   ],
+   [
+    1283,
+    404
+   ],
+   [
+    1289,
+    360
+   ],
+   [
+    1118,
+    381
+   ],
+   [
+    1122,
+    365
+   ],
+   [
+    1140,
+    340
+   ],
+   [
+    1170,
+    312
+   ],
+   [
+    1200,
+    290
+   ],
+   [
+    1240,
+    268
+   ],
+   [
+    1270,
+    256
+   ],
+   [
+    1283,
+    258
+   ],
+   [
+    1290,
+    250
+   ],
+   [
+    1305,
+    222
+   ],
+   [
+    1322,
+    195
+   ]
+  ],
+  "alt_ring": [
+   [
+    -122.043443,
+    37.271774
+   ],
+   [
+    -122.041036,
+    37.271776
+   ],
+   [
+    -122.041012,
+    37.268144
+   ],
+   [
+    -122.044524,
+    37.26814
+   ],
+   [
+    -122.04441,
+    37.268829
+   ],
+   [
+    -122.047782,
+    37.268497
+   ],
+   [
+    -122.047705,
+    37.268748
+   ],
+   [
+    -122.047352,
+    37.26914
+   ],
+   [
+    -122.046763,
+    37.269579
+   ],
+   [
+    -122.046174,
+    37.269924
+   ],
+   [
+    -122.045387,
+    37.270269
+   ],
+   [
+    -122.044796,
+    37.270457
+   ],
+   [
+    -122.044539,
+    37.270426
+   ],
+   [
+    -122.044402,
+    37.270552
+   ],
+   [
+    -122.044109,
+    37.27099
+   ],
+   [
+    -122.043776,
+    37.271413
+   ],
+   [
+    -122.043443,
+    37.271774
+   ]
+  ],
+  "alt_acres": 38.3
+ },
+ {
+  "name": "Saratoga Park (Haswell place; incl. the 'John Brown place')",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "'SARATOGA PARK' lettered across subdivided lots; 'F. B. Haswell 80' twice and 'F. B. Haswell' once",
+  "confidence": "high",
+  "note": "Registry entry (320 a.) covers several lettered parcels and a grid of subdivided lots. No polygon.",
+  "acres_registry": 320
+ },
+ {
+  "name": "Shady Oak Glen (Shumer Ranch; later Gloyd, then Nelson Gardens)",
+  "status": "traced",
+  "px": [
+   [
+    1461,
+    547
+   ],
+   [
+    1664,
+    547
+   ],
+   [
+    1664,
+    633
+   ],
+   [
+    1815,
+    633
+   ],
+   [
+    1815,
+    665
+   ],
+   [
+    1602,
+    748
+   ],
+   [
+    1598,
+    760
+   ],
+   [
+    1549,
+    781
+   ],
+   [
+    1460,
+    720
+   ]
+  ],
+  "ring": [
+   [
+    -122.040997,
+    37.265905
+   ],
+   [
+    -122.036992,
+    37.265908
+   ],
+   [
+    -122.036983,
+    37.264562
+   ],
+   [
+    -122.034003,
+    37.264565
+   ],
+   [
+    -122.034,
+    37.264064
+   ],
+   [
+    -122.038194,
+    37.26276
+   ],
+   [
+    -122.038272,
+    37.262572
+   ],
+   [
+    -122.039236,
+    37.262242
+   ],
+   [
+    -122.040999,
+    37.263196
+   ],
+   [
+    -122.040997,
+    37.265905
+   ]
+  ],
+  "acres_traced": 38.1,
+  "acres_on_map": 49,
+  "label_on_map": "J. Shumer 49",
+  "confidence": "medium",
+  "note": "South = north edge of the lane along S. S. Parker, then the short line to the diagonal, then the diagonal up to Foye's corner. Measures 38.1 a., 22% under the lettered 49. A double-line lane/creek winds through it.",
+  "acres_registry": 49
+ },
+ {
+  "name": "Springer Brothers orchard",
+  "status": "skipped",
+  "px": [],
+  "ring": [],
+  "acres_traced": null,
+  "acres_on_map": null,
+  "label_on_map": "Springer Bros. (no acreage lettered)",
+  "confidence": "low",
+  "note": "Extent not established. The lines enclosing the name (candidate_px: west of the Mountain View road, wrapping south of Kimball to x=1461, north to the top map border) give 53.3 a. against 81 in the registry. The lot touches the top border and may continue north of it; unlabelled lots east of the road may also belong. A double-headed arrow at about (1500,395) crosses the lane on the south side, apparently joining a small piece south of it (west of G. Wolf, not included). Not verified.",
+  "acres_registry": 81,
+  "candidate_px": [
+   [
+    1698,
+    124
+   ],
+   [
+    1908,
+    124
+   ],
+   [
+    1908,
+    372
+   ],
+   [
+    1812,
+    372
+   ],
+   [
+    1812,
+    367
+   ],
+   [
+    1668,
+    367
+   ],
+   [
+    1668,
+    357
+   ],
+   [
+    1578,
+    357
+   ],
+   [
+    1548,
+    402
+   ],
+   [
+    1461,
+    404
+   ],
+   [
+    1461,
+    304
+   ],
+   [
+    1623,
+    304
+   ],
+   [
+    1650,
+    273
+   ],
+   [
+    1698,
+    272
+   ]
+  ],
+  "candidate_ring": [
+   [
+    -122.036365,
+    37.272532
+   ],
+   [
+    -122.032221,
+    37.272536
+   ],
+   [
+    -122.032196,
+    37.268653
+   ],
+   [
+    -122.03409,
+    37.268651
+   ],
+   [
+    -122.03409,
+    37.268729
+   ],
+   [
+    -122.036932,
+    37.268727
+   ],
+   [
+    -122.036933,
+    37.268883
+   ],
+   [
+    -122.038708,
+    37.268882
+   ],
+   [
+    -122.039296,
+    37.268177
+   ],
+   [
+    -122.041012,
+    37.268144
+   ],
+   [
+    -122.041022,
+    37.269709
+   ],
+   [
+    -122.037826,
+    37.269712
+   ],
+   [
+    -122.037297,
+    37.270198
+   ],
+   [
+    -122.03635,
+    37.270215
+   ],
+   [
+    -122.036365,
+    37.272532
+   ]
+  ],
+  "candidate_acres": 53.3
+ },
+ {
+  "name": "William Rice orchard",
+  "status": "traced",
+  "px": [
+   [
+    1664,
+    465
+   ],
+   [
+    1912,
+    465
+   ],
+   [
+    1912,
+    625
+   ],
+   [
+    1815,
+    665
+   ],
+   [
+    1815,
+    633
+   ],
+   [
+    1664,
+    633
+   ]
+  ],
+  "ring": [
+   [
+    -122.037,
+    37.267192
+   ],
+   [
+    -122.032107,
+    37.267197
+   ],
+   [
+    -122.03209,
+    37.264692
+   ],
+   [
+    -122.034,
+    37.264064
+   ],
+   [
+    -122.034003,
+    37.264565
+   ],
+   [
+    -122.036983,
+    37.264562
+   ],
+   [
+    -122.037,
+    37.267192
+   ]
+  ],
+  "acres_traced": 32.2,
+  "acres_on_map": 30,
+  "label_on_map": "Wm. Rice 30",
+  "confidence": "high",
+  "note": "South-east corner cut by the lane along S. S. Parker.",
+  "acres_registry": 30
+ }
+]
