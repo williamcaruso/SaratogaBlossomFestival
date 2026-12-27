@@ -12,3 +12,25 @@ The interactive map at /orchards stretches each historic sheet between four corn
 Pixel positions were picked by eye. Not yet aligned: 1876 Thompson & West, c.1885 Brainard "Vicinity of Saratoga" (rancho land, no section grid), and the 1939 and 1956 aerials (the 1939 frame is rotated roughly 30° from north; junction matching by eye was not reliable enough).
 
 Orchard markers: `pin` in `src/content/orchards.json`, from the position of the owner's label on the 1914 or 1888 map, or an estimate from a present-day address. Section data: BLM National PLSS CadNSDI. Lot lines: County of Santa Clara, Parcels Public View (geometry only, no attributes).
+
+## Brainard Map 12 (Quito) and Map 4 (Los Gatos), added 2026-12-27
+
+These two sheets carry no survey sections (they lie on rancho land), so they were fitted to
+present-day road junctions taken from OpenStreetMap instead of BLM section corners.
+Pixel positions are in the web copies (`public/archive/maps/1886-brainard-quito.jpg`, 2107x3000;
+`1885-brainard-los-gatos.jpg`, 2076x3000).
+
+Quito, eight junctions, residuals 11 to 69 m (2.74 m per pixel):
+Saratoga Ave x Prospect Rd (555,1418); Saratoga Ave x Payne Ave (905,1035);
+San Tomas Aquino Rd x Payne Ave (1060,1038); Saratoga Ave x Williams Rd (1053,740);
+Saratoga Ave x Stevens Creek Blvd (1305,115); Quito Rd x Pollard Rd (505,2595);
+Quito Rd x McCoy Ave (507,2050); Winchester Blvd x Williams Rd (1940,725).
+
+Los Gatos, five junctions, residuals 9 to 27 m (1.82 m per pixel):
+Kennedy Rd x Los Gatos Blvd (1505,1850); Shannon Rd x Los Gatos Blvd (1660,1505);
+E Main St x Los Gatos Blvd (1210,2265); Daves Ave x Winchester Blvd (1078,1045);
+Los Gatos-Saratoga Rd x N Santa Cruz Ave (850,1755).
+
+Caveat: roads have been straightened and moved since 1885, and the Los Gatos sheet is a
+sketch map, so error away from the junctions may reach 150 m. Corners are in
+`_scripts/corners.json` under `1886q` and `1885lg`.
