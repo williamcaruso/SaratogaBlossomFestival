@@ -12,7 +12,7 @@ Every row must still be on the site, unchanged in substance, after the redesign.
 | Source citations in all | 775 |
 | Roll-call names | 276 |
 | Registry orchards | 186 |
-| Strings written directly in components and pages | 138 |
+| Strings written directly in components and pages | 122 |
 
 ## 1. Entries by file
 
@@ -14267,31 +14267,21 @@ Headings, intros, labels and notes that live in the code, not the content module
 
 | File:line | Text |
 |---|---|
-| src/components/Archive.tsx:19 | Paper, silver &amp; celluloid |
-| src/components/Archive.tsx:24 | Three original programs, the photographs and three reels of film. Open |
-| src/components/Archive.tsx:63 | Read all {p.pages.length} pages |
-| src/components/Archive.tsx:73 | The {p.year} program |
-| src/components/Archive.tsx:117 | Wanted for the archive |
-| src/components/Archive.tsx:131 | Send us a record |
-| src/components/Archive.tsx:151 | Programs, 1900–1941 |
-| src/components/Archive.tsx:171 | : in the archive |
-| src/components/Archive.tsx:184 | In the archive |
-| src/components/Archive.tsx:185 | Known in a library |
-| src/components/Archive.tsx:244 | Reel {i + 1} |
+| src/components/Archive.tsx:28 | The collection |
+| src/components/Archive.tsx:104 | We hold the programs of 1902, 1912 and 1913. Copies of 1901 and 1918 are catalogued on Calisphere. |
+| src/components/Archive.tsx:105 | For the other {missing} springs we have none. |
+| src/components/Archive.tsx:117 | Write to {SITE.contactEmail}. The subject line is filled in for you. |
+| src/components/Archive.tsx:125 | Programs, 1900–1941 |
+| src/components/Archive.tsx:136 | : in the collection |
+| src/components/Archive.tsx:149 | Filled: in the collection. Outlined: known in a library. Plain: wanted. |
 | src/components/Blossom.tsx:110 | Array.from({ length: n }, (_, i) => ( |
-| src/components/Footer.tsx:19 | This museum is unfinished, on purpose. |
-| src/components/Footer.tsx:22 | Many festival years are still thin in the record. If your family kept a |
-| src/components/Footer.tsx:32 | Share a record |
-| src/components/Footer.tsx:43 | Sources &amp; credits |
-| src/components/Footer.tsx:66 | Back to the entrance ↑ |
-| src/components/Footer.tsx:71 | Historical photographs and documents are reproduced for education. Credits |
-| src/components/Footer.tsx:75 | Fête,” reflects its time and is presented as a historical record. |
-| src/components/Hero.tsx:51 | A free virtual museum · Saratoga, California |
-| src/components/Hero.tsx:57 | The Saratoga |
-| src/components/Hero.tsx:74 | Each spring, beginning in 1900, a foothill village invited the world to walk |
-| src/components/Hero.tsx:81 | Watch the story · 5 min |
-| src/components/Hero.tsx:92 | Enter the museum |
-| src/components/Hero.tsx:93 | · or press ↓ |
+| src/components/Footer.tsx:9 | What is still missing |
+| src/components/Footer.tsx:11 | Many festival years are still thin in the record. If your family kept a program, a |
+| src/components/Footer.tsx:17 | Write to  |
+| src/components/Footer.tsx:28 | Sources and credits |
+| src/components/Footer.tsx:47 | Historical photographs and documents are reproduced for education. Credits |
+| src/components/Footer.tsx:51 | Fête,” reflects its time and is presented as a historical record. |
+| src/components/Footer.tsx:54 | Back to the top |
 | src/components/InteractiveMap.tsx:68 | show.current((e as CustomEvent |
 | src/components/InteractiveMap.tsx:193 | Read the full entry and its sources |
 | src/components/InteractiveMap.tsx:305 | Lay an old map over today |
@@ -14303,28 +14293,25 @@ Headings, intros, labels and notes that live in the code, not the content module
 | src/components/InteractiveMap.tsx:362 | Interactive map of Saratoga with historic maps laid over the present day |
 | src/components/InteractiveMap.tsx:365 | The interactive map could not start in this browser. The same maps are in the viewer below. |
 | src/components/InteractiveMap.tsx:379 | On a phone, use two fingers to move the map. |
-| src/components/KeyboardNav.tsx:105 | Previous stop (up arrow) |
-| src/components/KeyboardNav.tsx:105 | Previous  ↑ |
-| src/components/KeyboardNav.tsx:111 | Next stop (down arrow) |
 | src/components/MapViewer.tsx:36 | Choose a map by year |
 | src/components/MapViewer.tsx:110 | View at the source |
 | src/components/MapViewer.tsx:114 | Open our full-size copy |
-| src/components/Nav.tsx:84 | Skip to the museum |
-| src/components/Nav.tsx:87 | Galleries |
-| src/components/Nav.tsx:88 | Saratoga Blossom Festival virtual museum, back to the entrance |
-| src/components/Nav.tsx:103 | Saratoga Blossom Festival |
-| src/components/Nav.tsx:104 | · Virtual Museum |
-| src/components/Nav.tsx:186 | Orchard Map |
-| src/components/Orchard.tsx:17 | Six trees, one long spring |
-| src/components/Orchard.tsx:17 | one long spring |
-| src/components/Orchard.tsx:22 | The festival had no fixed date. It was held when the orchards said so, and |
-| src/components/Orchard.tsx:24 | February to the last pear in April. Click any sprig to watch it open. |
-| src/components/Orchard.tsx:72 | Bloom calendar |
-| src/components/Orchard.tsx:74 | Typical year |
-| src/components/Orchard.tsx:117 | Windows are approximate for the Santa Clara Valley and shift by weeks with |
-| src/components/Orchard.tsx:119 | 1902, March 23 in 1912, March 29 in 1913 and April 5 in 1919. |
-| src/components/Orchard.tsx:124 | Whose trees were they?  |
-| src/components/Orchard.tsx:126 | See the orchards on the map, and the families who grew them → |
+| src/components/Masthead.tsx:61 | Skip to the text |
+| src/components/Masthead.tsx:65 | Saratoga Blossom Festival |
+| src/components/Masthead.tsx:67 | Contents |
+| src/components/Masthead.tsx:72 | Contents |
+| src/components/Opening.tsx:30 | Each spring when its orchards bloomed, the village of Saratoga set a day and asked the |
+| src/components/Opening.tsx:31 | Bay cities down to see them. This is the record of that festival: its programs, |
+| src/components/Opening.tsx:36 | How it began, in 1900 |
+| src/components/Opening.tsx:39 | The collection: programs, photographs and films |
+| src/components/Opening.tsx:42 | The story told aloud, with pictures (about five minutes) |
+| src/components/Orchard.tsx:15 | What was in bloom, and when |
+| src/components/Orchard.tsx:17 | The festival had no fixed date. Each year it was set by the state of the bloom, which |
+| src/components/Orchard.tsx:29 | Six kinds of tree, in the order they flower. Select a drawing to watch the flower open. |
+| src/components/Orchard.tsx:62 | Windows are approximate for the Santa Clara Valley and shift by weeks with |
+| src/components/Orchard.tsx:64 | 1902, March 23 in 1912, March 29 in 1913 and April 5 in 1919. |
+| src/components/Orchard.tsx:67 | Whose trees were they? The orchard map shows who grew what, and where. |
+| src/components/Orchard.tsx:67 | The orchard map shows who grew what, and where |
 | src/components/OrchardRegistry.tsx:85 | Filter by fruit |
 | src/components/OrchardRegistry.tsx:87 | All fruit |
 | src/components/OrchardRegistry.tsx:96 | Search a name or family |
@@ -14334,19 +14321,16 @@ Headings, intros, labels and notes that live in the code, not the content module
 | src/components/OrchardRegistry.tsx:166 | Show on the map |
 | src/components/OrchardRegistry.tsx:171 | Notes and {e.sources.length} {e.sources.length === 1 ? "source" : "sources"} |
 | src/components/OrchardRegistry.tsx:206 | Nothing matches. Try another fruit or a shorter search. |
-| src/components/Origins.tsx:103 | From the 1902 program |
-| src/components/Origins.tsx:106 | A festival day, hour by hour |
-| src/components/Origins.tsx:106 | hour by hour |
-| src/components/Origins.tsx:113 | Read the original program → |
-| src/components/People.tsx:17 | The people behind the bloom |
-| src/components/People.tsx:17 | behind the bloom |
-| src/components/People.tsx:22 | A minister with a nickname, a senator with a villa, a hall-keeper, a |
-| src/components/People.tsx:39 | From the printed programs |
-| src/components/People.tsx:42 | It took a village, and the programs list it, name by name. |
-| src/components/People.tsx:45 | Transcribed from the originals in the archive. Spellings follow the printed |
-| src/components/RollCall.tsx:71 | See the original pages → |
-| src/components/Sprig.tsx:124 | Click to watch it open again |
-| src/components/Sprig.tsx:130 | L.leaves.map(([x, y, r, turn], i) => ( |
+| src/components/Origins.tsx:58 | One festival day, from its program |
+| src/components/Origins.tsx:64 | rder of the |
+| src/components/Origins.tsx:68 | Third Annual Blossom Festival, Tuesday, April 8, 1902 |
+| src/components/Origins.tsx:90 | The printed original: the inside of the 1902 program, with the same order of the day |
+| src/components/Origins.tsx:91 | See the whole program |
+| src/components/People.tsx:14 | The people who ran it |
+| src/components/People.tsx:16 | A minister, a senator, the keeper of the village hall, a schoolteacher, a Welsh tenor |
+| src/components/People.tsx:63 | The committee rolls |
+| src/components/RollCall.tsx:28 | See the printed pages |
+| src/components/Sprig.tsx:136 | L.leaves.map(([x, y, r, turn], i) => ( |
 | src/components/StoryPlayer.tsx:178 | The museum |
 | src/components/StoryPlayer.tsx:191 | The Blossom Festival, in ten scenes |
 | src/components/StoryPlayer.tsx:191 | in ten scenes |
@@ -14356,15 +14340,15 @@ Headings, intros, labels and notes that live in the code, not the content module
 | src/components/StoryPlayer.tsx:246 | Play again |
 | src/components/StoryPlayer.tsx:274 | Previous scene |
 | src/components/StoryPlayer.tsx:289 | Next scene |
-| src/components/Timeline.tsx:33 | Every festival,  |
-| src/components/Timeline.tsx:41 | One entry for every spring. Where the record is rich, we tell the |
-| src/components/Timeline.tsx:326 | Read the {pr.year} program → |
-| src/components/Timeline.tsx:331 | Watch the film → |
-| src/components/Timeline.tsx:345 | No record |
-| src/components/Today.tsx:70 | The Heritage Orchard through the year. Photographs by Somesh Kumar. |
-| src/components/Today.tsx:81 | Visit the Heritage Orchard · City of Saratoga |
-| src/components/Today.tsx:92 | Visit, read, take part |
-| src/app/layout.tsx:57 | Scroll-reveal hides content until it scrolls into view. Only do that |
+| src/components/Timeline.tsx:19 | Year by year, {first} to {last} |
+| src/components/Timeline.tsx:22 | One entry for each spring. Where the record is rich the entry runs long; where it is |
+| src/components/Timeline.tsx:28 | it belongs here |
+| src/components/Timeline.tsx:30 | Periods of the festival |
+| src/components/Timeline.tsx:161 | Watch the film |
+| src/components/Today.tsx:33 | Visiting the Heritage Orchard: the City of Saratoga&rsquo;s page |
+| src/components/Today.tsx:47 | The Heritage Orchard through the year. Photographs by Somesh Kumar. |
+| src/components/Today.tsx:52 | Places to visit and things to read |
+| src/app/layout.tsx:59 | Scroll-reveal hides content until it scrolls into view. Only do that |
 | src/app/library/page.tsx:31 | Cited for  |
 | src/app/library/page.tsx:55 | Cited for  |
 | src/app/library/page.tsx:72 | Skip to the library |

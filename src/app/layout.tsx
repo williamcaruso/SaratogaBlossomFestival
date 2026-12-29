@@ -1,29 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces, Newsreader } from "next/font/google";
+import { Libre_Caslon_Display, Libre_Caslon_Text, Libre_Franklin } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// All three are under the SIL Open Font License. next/font downloads them at
+// build time and serves them from this site: the browser never calls Google.
+const caslon = Libre_Caslon_Text({
+  variable: "--font-caslon",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const caslonDisplay = Libre_Caslon_Display({
+  variable: "--font-caslon-display",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const franklin = Libre_Franklin({
+  variable: "--font-franklin",
   subsets: ["latin"],
 });
 
 /** Colours the phone's status bar to match the page, and lets the header reach under the notch. */
 export const viewport: Viewport = {
-  themeColor: "#f7f1e6",
+  themeColor: "#fbf9f4",
   viewportFit: "cover",
 };
 
@@ -31,13 +33,13 @@ export const metadata: Metadata = {
   appleWebApp: { title: "Blossom Festival", statusBarStyle: "default" },
   metadataBase: new URL("https://saratogablossomfestival.com"),
   alternates: { canonical: "/" },
-  title: "The Saratoga Blossom Festival: A Virtual Museum",
+  title: "The Saratoga Blossom Festival, 1900 to 1941",
   description:
-    "A free virtual museum of the Saratoga Blossom Festival: its founding in 1900, every festival year by year, the people who ran it, original programs, photographs and film, and the orchards that made the Valley of Heart's Delight.",
+    "A history of the Saratoga Blossom Festival: its founding in 1900, every festival year by year, the people who ran it, original programs, photographs and film, and the orchards that made the Valley of Heart's Delight.",
   openGraph: {
-    title: "The Saratoga Blossom Festival: A Virtual Museum",
+    title: "The Saratoga Blossom Festival, 1900 to 1941",
     description:
-      "Walk through four decades of blossom time in Saratoga, California, from the first festival in 1900 to the orchards that still bloom today.",
+      "The spring festival of Saratoga, California, from the first in 1900 to the last in 1941, with its programs, photographs and films.",
     images: ["/archive/photos/poster.jpg"],
     type: "website",
     url: "/",
@@ -50,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${newsreader.variable} ${dmSans.variable} antialiased`}
+      className={`${caslon.variable} ${caslonDisplay.variable} ${franklin.variable} antialiased`}
     >
       <head>
         {/*
@@ -65,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="grain min-h-screen">
+      <body className="min-h-screen">
         {children}
         <Analytics />
       </body>

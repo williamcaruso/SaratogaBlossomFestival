@@ -1,35 +1,85 @@
 @import "tailwindcss";
 
+/*
+  The programme edition. The look is taken from the festival's own printed
+  programs of 1912 and 1913: one green ink on plain stock, Caslon capitals,
+  a dateline for every day. Colours are sampled from those scans.
+*/
 @theme inline {
-  --color-paper: #f7f1e6;
-  --color-paper-deep: #efe6d4;
-  --color-paper-soft: #fbf7ef;
-  --color-ink: #2b221d;
-  --color-ink-soft: #5d5048;
-  --color-ink-faint: #6b6058;
-  --color-rule: #d9cdb8;
-  --color-blossom: #f1a9b8;
-  --color-blossom-deep: #c9607c;
-  /* Rose dark enough for text on paper (5.6:1). blossom-deep is for lines and shapes. */
-  --color-blossom-ink: #a23c5a;
-  --color-blush: #fbe6e8;
+  /* Roles */
+  --color-paper: #fbf9f4; /* the 1913 sheet where it has not yellowed, lightened */
+  --color-paper-deep: #eceee3; /* behind an image while it loads */
+  --color-paper-soft: #f4f5ed;
+  --color-ink: #20231c;
+  --color-ink-soft: #454a3f;
+  --color-ink-faint: #62675b; /* 5.5:1 on paper */
+  --color-rule: #cdd0c2;
+  --color-accent: #44553a; /* the program's ink, from the 1912 cover lettering. 7.6:1 on paper */
+  --color-accent-soft: #e9ecdf;
+  --color-night: #1c1f19;
+
+  /* Older names, still used by /story, /orchards and /library until they are restyled. */
+  --color-blossom: #c5d0b4;
+  --color-blossom-deep: var(--color-accent);
+  --color-blossom-ink: var(--color-accent);
+  --color-blush: var(--color-accent-soft);
   --color-sky: #7ec3d4;
   --color-sage: #9dbba3;
   --color-leaf: #5c7a5f;
   --color-bark: #5a4336;
   --color-marigold: #e3a03f;
-  --color-night: #1f1916;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caslon-display), var(--font-caslon), "Iowan Old Style", Georgia, serif;
+  --font-serif: var(--font-caslon), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
 
   --ease-bloom: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+:root {
+  /* Type scale */
+  --size-note: 0.875rem;
+  --size-small: 1rem;
+  --size-body: 1.1875rem;
+  --size-lead: 1.375rem;
+  --size-h3: 1.625rem;
+  --size-h2: clamp(1.9rem, 1.45rem + 2vw, 2.625rem);
+  --size-h1: clamp(2.25rem, 1.2rem + 5vw, 4.25rem);
+  --leading-text: 1.6;
+  --leading-tight: 1.15;
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+
+  /* The page */
+  --gutter: 1.25rem;
+  --margin-col: 8rem;
+  --measure: 40rem;
+  --note-col: 17rem;
+  --header: 3.5rem;
+  /* The width of the sheet between its outer margins, for rules that stop where the text does. */
+  --wide: calc(100% - 2 * var(--gutter));
+}
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@media (min-width: 72rem) {
+  :root {
+    --wide: min(68rem, 100% - 2 * var(--gutter));
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: calc(var(--header) + var(--space-s));
   background: var(--color-paper);
 }
 
@@ -37,51 +87,37 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: var(--size-body);
+  line-height: var(--leading-text);
+  font-variant-numeric: oldstyle-nums proportional-nums;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-blossom);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-blossom-ink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Paper grain: one fixed, very faint layer over everything. */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  /* Plain transparency, not a blend mode: a blended layer over the whole
-     screen makes a phone recomposite every frame of every scroll. */
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 /* ---------- Type helpers ---------- */
 
+/* Small working text for controls, table heads and filters. Sentence case. */
 .label {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .display {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 60, "WONK" 0;
-  font-weight: 340;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-weight: 400;
+  line-height: var(--leading-tight);
 }
 
 .prose-museum p + p {
@@ -89,63 +125,723 @@ body {
 }
 
 .link {
-  background-image: linear-gradient(var(--color-blossom-deep), var(--color-blossom-deep));
-  background-size: 100% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s var(--ease-bloom), color 0.2s;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 .link:hover {
-  background-size: 100% 0.55em;
-  background-image: linear-gradient(var(--color-blush), var(--color-blush));
+  color: var(--color-ink);
 }
 
-/* ---------- Scroll reveal ---------- */
-
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s var(--ease-bloom),
-    transform 0.7s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+/* Capitals and small capitals, as the program covers set their titles. */
+.caps {
+  text-transform: uppercase;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
 }
-.js [data-in="true"] [data-reveal],
-.js [data-in="true"][data-reveal] {
-  opacity: 1;
-  transform: none;
+.caps b {
+  font-weight: inherit;
+  font-size: 1.25em;
+  letter-spacing: 0.02em;
 }
 
-.js [data-reveal="fade"] {
-  transform: none;
+/* Years in tables and lists line up. */
+.figures {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.js [data-reveal="rule"] {
-  opacity: 1;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.9s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+/* ---------- The sheet: one grid for every part of the page ---------- */
+
+.sheet {
+  display: grid;
+  grid-template-columns:
+    [full-start] var(--gutter)
+    [wide-start margin-start margin-end text-start] minmax(0, 1fr)
+    [text-end note-start note-end wide-end] var(--gutter)
+    [full-end];
 }
-.js [data-in="true"] [data-reveal="rule"] {
-  transform: scaleX(1);
+.sheet > * {
+  grid-column: text;
+}
+.sheet > .at-wide {
+  grid-column: wide;
+}
+.sheet > .at-full {
+  grid-column: full;
+}
+.sheet > .at-margin,
+.sheet > .at-note {
+  grid-column: text;
+}
+@media (min-width: 48rem) {
+  .sheet {
+    grid-template-columns:
+      [full-start] var(--gutter)
+      [wide-start margin-start] 6rem
+      [margin-end text-start] minmax(0, 1fr)
+      [text-end note-start note-end wide-end] var(--gutter)
+      [full-end];
+  }
+  .sheet > .at-margin {
+    grid-column: margin;
+  }
+}
+@media (min-width: 72rem) {
+  .sheet {
+    grid-template-columns:
+      [full-start] minmax(var(--gutter), 1fr)
+      [wide-start margin-start] var(--margin-col)
+      [margin-end text-start] minmax(0, var(--measure))
+      [text-end] 3rem
+      [note-start] minmax(0, var(--note-col))
+      [note-end wide-end] minmax(var(--gutter), 1fr)
+      [full-end];
+  }
+  .sheet > .at-note {
+    grid-column: note;
+  }
+}
+/* A block that spans the sheet and lays its own children on the same lines. */
+.rows {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+}
+.rows > * {
+  grid-column: text;
+}
+.rows > .at-wide {
+  grid-column: wide;
+}
+.rows > .rows,
+.rows > .at-full {
+  grid-column: full;
+}
+.rows > .at-margin,
+.rows > .at-note {
+  grid-column: text;
+}
+@media (min-width: 48rem) {
+  .rows > .at-margin {
+    grid-column: margin;
+  }
+}
+@media (min-width: 72rem) {
+  .rows > .at-note {
+    grid-column: note;
+  }
+  .rows > .at-text-note {
+    grid-column: text-start / note-end;
+  }
 }
 
-.js [data-reveal="image"] {
-  opacity: 0;
-  transform: scale(1.03);
-  clip-path: inset(0 0 100% 0);
-  transition:
-    clip-path 0.9s var(--ease-bloom),
-    opacity 0.5s ease,
-    transform 1.4s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+/* Rules stop at the edges of the sheet, as they would on a printed page. */
+.ruled,
+.part,
+.entry,
+.bloom-row {
+  background: linear-gradient(var(--color-rule), var(--color-rule)) top center / var(--wide) 1px no-repeat;
 }
-.js [data-in="true"] [data-reveal="image"],
-.js [data-in="true"][data-reveal="image"] {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 0 0);
+.ruled-double {
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) top center / var(--wide) 1px no-repeat,
+    linear-gradient(var(--color-accent), var(--color-accent)) center 3px / var(--wide) 1px no-repeat;
+}
+.part {
+  padding-block: var(--space-xl);
+}
+@media (min-width: 48rem) {
+  .part {
+    padding-block: var(--space-2xl);
+  }
+}
+
+.head {
+  font-family: var(--font-display);
+  font-size: var(--size-h2);
+  line-height: var(--leading-tight);
+  color: var(--color-accent);
+  text-wrap: balance;
+}
+.subhead {
+  font-family: var(--font-display);
+  font-size: var(--size-h3);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.lead {
+  font-size: var(--size-lead);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.small {
+  font-size: var(--size-small);
+  line-height: 1.55;
+}
+.note {
+  font-size: var(--size-note);
+  line-height: 1.5;
+  color: var(--color-ink-faint);
+}
+.note a,
+.small a,
+.plate figcaption a,
+.text a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.note a:hover,
+.small a:hover,
+.plate figcaption a:hover,
+.text a:hover {
+  color: var(--color-ink);
+}
+.text a,
+.note a {
+  overflow-wrap: anywhere;
+}
+.text > p + p {
+  margin-top: var(--space-s);
+}
+.stack-xs > * + * {
+  margin-top: var(--space-xs);
+}
+.stack-s > * + * {
+  margin-top: var(--space-s);
+}
+.stack-m > * + * {
+  margin-top: var(--space-m);
+}
+.stack-l > * + * {
+  margin-top: var(--space-l);
+}
+.stack-xl > * + * {
+  margin-top: var(--space-xl);
+}
+
+/* A photograph or document, with its label. Never enlarged past its own pixels. */
+.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-paper-deep);
+}
+.plate figcaption {
+  margin-top: var(--space-xs);
+  max-width: var(--measure);
+  font-size: var(--size-note);
+  line-height: 1.5;
+  color: var(--color-ink-faint);
+}
+.plate figcaption b {
+  font-weight: 400;
+  font-size: var(--size-small);
+  color: var(--color-ink);
+}
+
+/* Label and value pairs. */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  column-gap: var(--space-m);
+  font-size: var(--size-small);
+  line-height: 1.5;
+  border-top: 1px solid var(--color-rule);
+}
+.facts > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--color-rule);
+}
+.facts dt {
+  color: var(--color-ink-faint);
+  font-style: italic;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--header);
+  padding-top: env(safe-area-inset-top);
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+}
+.masthead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: var(--header);
+  padding-inline: var(--gutter);
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.masthead-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.masthead nav ul {
+  display: flex;
+  gap: var(--space-m);
+  font-size: var(--size-small);
+  white-space: nowrap;
+}
+.masthead nav a {
+  display: block;
+  padding-block: var(--space-xs);
+  color: var(--color-ink-soft);
+}
+.masthead nav a:hover,
+.masthead nav a[aria-current="true"] {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.masthead details {
+  display: none;
+}
+@media (max-width: 71.99rem) {
+  .masthead nav.row {
+    display: none;
+  }
+  .masthead details {
+    display: block;
+  }
+  .masthead summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-xs);
+    margin-right: calc(-1 * var(--space-xs));
+    font-size: var(--size-small);
+    cursor: pointer;
+    list-style: none;
+  }
+  .masthead summary::-webkit-details-marker {
+    display: none;
+  }
+  .masthead details nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-rule);
+    padding: var(--space-xs) var(--gutter) var(--space-s);
+    max-height: calc(100svh - var(--header));
+    overflow-y: auto;
+  }
+  .masthead details nav ul {
+    display: block;
+    font-size: var(--size-body);
+  }
+  .masthead details nav li + li {
+    border-top: 1px solid var(--color-rule);
+  }
+  .masthead details nav a {
+    padding-block: 0.7rem;
+    color: var(--color-ink);
+  }
+}
+
+/* ---------- Opening ---------- */
+
+.opening {
+  padding-block: var(--space-l) var(--space-xl);
+}
+.opening .opening-plate,
+.opening .opening-intro {
+  margin-top: var(--space-m);
+}
+@media (min-width: 48rem) {
+  .opening .opening-plate {
+    grid-column: margin-start / text-end;
+  }
+}
+.rows > .plate,
+.rows > .entry-plates {
+  margin-top: var(--space-m);
+}
+.entry > .entry-plates {
+  margin-top: 0;
+}
+.opening h1 {
+  font-family: var(--font-display);
+  font-size: var(--size-h1);
+  line-height: 1.02;
+  color: var(--color-accent);
+}
+.dateline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-s);
+  padding-block: var(--space-xs);
+  border-block: 1px solid var(--color-accent);
+  font-style: italic;
+  color: var(--color-accent);
+}
+.dateline > :last-child {
+  margin-left: auto;
+}
+
+/* ---------- The 1902 order of the day, set as the program set it ---------- */
+
+.programme {
+  border: 1px solid var(--color-accent);
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+  padding: var(--space-m);
+  color: var(--color-ink);
+}
+.programme h3 {
+  text-align: center;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--size-h3);
+  line-height: 1.2;
+}
+.programme .sub {
+  text-align: center;
+  font-style: italic;
+  color: var(--color-accent);
+  padding-bottom: var(--space-s);
+  margin-bottom: var(--space-xs);
+  border-bottom: 3px double var(--color-accent);
+}
+.programme ol > li {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  column-gap: var(--space-s);
+  padding-block: var(--space-xs);
+}
+.programme ol > li + li {
+  border-top: 1px solid var(--color-rule);
+}
+.programme .time {
+  color: var(--color-accent);
+}
+
+/* ---------- Blossoms ---------- */
+
+.bloom-row {
+  padding-block: var(--space-m);
+  align-items: start;
+  row-gap: var(--space-s);
+}
+.bloom-sprig {
+  width: 6rem;
+}
+.bloom-scale {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-ink-faint);
+}
+.bloom-scale > span {
+  border-left: 1px solid var(--color-rule);
+  padding-left: var(--space-2xs);
+}
+.bloom-bar {
+  position: relative;
+  height: 0.75rem;
+  background:
+    linear-gradient(var(--color-rule), var(--color-rule)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--color-rule), var(--color-rule)) 33.333% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--color-rule), var(--color-rule)) 66.666% 0 / 1px 100% no-repeat;
+}
+.bloom-bar > span {
+  position: absolute;
+  inset-block: 0;
+  background: var(--color-accent);
+}
+
+@media (min-width: 72rem) {
+  .bloom-row:not(.first) .bloom-scale {
+    display: none;
+  }
+}
+
+/* A sprig is shown finished. It opens only when asked. */
+.finished .petal,
+.finished .sepal,
+.finished .stamens,
+.finished .bud,
+.finished .leaf {
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+.finished .draw {
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+}
+
+/* ---------- Timeline ---------- */
+
+.years {
+  position: sticky;
+  top: calc(var(--header) + env(safe-area-inset-top));
+  z-index: 40;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+}
+.years ol {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.years ol::-webkit-scrollbar {
+  display: none;
+}
+.years li {
+  flex: 1 0 auto;
+}
+.years a {
+  display: block;
+  padding: 0.7rem 0.3rem;
+  text-align: center;
+  color: var(--color-ink-faint);
+}
+.years a:hover {
+  color: var(--color-ink);
+}
+@media (min-width: 72rem) {
+  .years a {
+    padding-inline: 0.1rem;
+  }
+}
+.years a[data-held="false"] {
+  text-decoration: line-through;
+}
+.years a[aria-current="true"] {
+  color: var(--color-paper);
+  background: var(--color-accent);
+}
+
+.era {
+  padding-top: var(--space-xl);
+  scroll-margin-top: calc(var(--header) + 3rem);
+}
+.entry {
+  padding-block: var(--space-m);
+  scroll-margin-top: calc(var(--header) + 2.75rem);
+  row-gap: var(--space-s);
+  align-items: start;
+}
+.entry-year {
+  font-family: var(--font-display);
+  font-size: var(--size-h2);
+  line-height: 1;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums;
+}
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .entry-year {
+    font-size: var(--size-h3);
+    padding-top: 0.2rem;
+  }
+}
+.entry-line {
+  font-style: italic;
+  color: var(--color-accent);
+}
+.entry-line .caps {
+  font-style: normal;
+}
+.entry h4 {
+  font-family: var(--font-display);
+  font-size: var(--size-h3);
+  line-height: 1.2;
+}
+.entry.thin {
+  padding-block: var(--space-s);
+}
+.entry.thin .entry-year {
+  font-size: var(--size-h3);
+  color: var(--color-ink-faint);
+}
+.entry-plates {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.entry-plates > .lead-plate {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .entry-plates.many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- People ---------- */
+
+.index {
+  display: grid;
+  gap: var(--space-m) var(--space-l);
+}
+@media (min-width: 48rem) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.index > li {
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--color-rule);
+}
+.roll {
+  border-bottom: 1px solid var(--color-rule);
+}
+.roll:first-of-type {
+  border-top: 1px solid var(--color-rule);
+}
+.roll > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-s);
+  padding-block: var(--space-s);
+  cursor: pointer;
+}
+.roll > summary::marker {
+  color: var(--color-accent);
+}
+.roll-groups {
+  columns: 16rem;
+  column-gap: var(--space-l);
+  padding-bottom: var(--space-s);
+}
+.roll-groups > div {
+  break-inside: avoid;
+  margin-bottom: var(--space-s);
+}
+
+/* ---------- The collection ---------- */
+
+.program {
+  row-gap: var(--space-m);
+  align-items: start;
+  scroll-margin-top: calc(var(--header) + var(--space-s));
+}
+.program-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.program-pages button {
+  width: 3rem;
+  height: 4rem;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+}
+.program-pages button:hover {
+  border-color: var(--color-accent);
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l) var(--space-m);
+  align-items: start;
+}
+.plates > .size-l,
+.plates > .size-m {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .plates {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .plates > .size-s {
+    grid-column: span 4;
+  }
+  .plates > .size-m {
+    grid-column: span 6;
+  }
+  .plates > .size-l {
+    grid-column: 1 / -1;
+  }
+}
+.year-table {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-rule);
+  border: 1px solid var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.year-table > li {
+  background: var(--color-paper);
+  color: var(--color-ink-faint);
+}
+.year-table > li > * {
+  display: block;
+  padding-block: 0.6rem;
+}
+.year-table > li[data-state="held"] {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+.year-table > li[data-state="known"] {
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.film-frame > button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  color: #fff;
+  background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.7));
+  font-family: var(--font-sans);
+  font-size: var(--size-small);
+  text-align: left;
+}
+.film-frame > button svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+/* ---------- Colophon ---------- */
+
+.colophon {
+  padding-block: var(--space-xl);
 }
 
 /* ---------- Blossoms ---------- */
@@ -325,19 +1021,9 @@ body {
   }
 }
 
-/* Archival photo treatment. The warm tint lifts on hover, so it is only
-   applied where there is a pointer to hover with; filters are costly on phones. */
+/* Photographs are shown in their own tone: no tint, no zoom. */
 .photo {
-  transition: filter 0.5s ease, transform 0.9s var(--ease-bloom);
-}
-@media (hover: hover) {
-  .photo {
-    filter: sepia(0.18) contrast(1.02);
-  }
-  .group:hover .photo {
-    filter: sepia(0) contrast(1.05);
-    transform: scale(1.025);
-  }
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -407,7 +1093,6 @@ html:not(.js) #top [style] {
   background: var(--color-ink);
   color: var(--color-paper);
   padding: 0.7rem 1.1rem;
-  border-radius: 999px;
   transition: transform 0.25s var(--ease-bloom);
 }
 .skip-link:focus {

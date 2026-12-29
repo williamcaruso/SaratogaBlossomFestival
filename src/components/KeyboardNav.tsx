@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 /**
  * Walk the whole museum with the keyboard.
@@ -15,13 +15,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const STOPS =
   'main > section, footer, [id^="era-"], li[id^="y"], [id^="program-"], #film, [data-stop]';
-const OFFSET = 76; // clears the fixed header
+const OFFSET = 104; // clears the masthead and the strip of years
 const PAGE = 0.82; // fraction of the viewport to move when a stop is far away
 
 export function KeyboardNav() {
   const goal = useRef<number | null>(null);
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [edge, setEdge] = useState<"top" | "middle" | "bottom">("top");
 
   const move = useCallback((dir: 1 | -1) => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -71,48 +70,19 @@ export function KeyboardNav() {
       move(dir);
     };
 
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setEdge(window.scrollY < 40 ? "top" : window.scrollY > max - 40 ? "bottom" : "middle");
-      });
-    };
     // The user taking over with wheel or touch cancels any chained goal.
     const release = () => (goal.current = null);
 
     window.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("wheel", release, { passive: true });
     window.addEventListener("touchstart", release, { passive: true });
-    onScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", release);
       window.removeEventListener("touchstart", release);
     };
   }, [move]);
 
-  const btn =
-    "flex h-9 w-9 items-center justify-center text-ink-soft transition-colors duration-300 hover:bg-blush hover:text-ink disabled:pointer-events-none disabled:opacity-30";
-
-  return (
-    <div className="fixed bottom-5 right-5 z-40 hidden flex-col overflow-hidden rounded-full border border-rule bg-paper/85 shadow-[0_8px_24px_-12px_rgba(43,34,29,0.4)] backdrop-blur-md md:flex">
-      <button type="button" aria-label="Previous stop (up arrow)" title="Previous  ↑" disabled={edge === "top"} onClick={() => move(-1)} className={btn}>
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 rotate-180">
-          <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-        </svg>
-      </button>
-      <span className="mx-auto h-px w-5 bg-rule" />
-      <button type="button" aria-label="Next stop (down arrow)" title="Next  ↓" disabled={edge === "bottom"} onClick={() => move(1)} className={btn}>
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
-          <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-        </svg>
-      </button>
-    </div>
-  );
+  // No controls on screen: the keys are the whole interface.
+  return null;
 }

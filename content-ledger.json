@@ -94317,58 +94317,38 @@
  "jsx": [
   {
    "file": "src/components/Archive.tsx",
-   "line": 19,
-   "text": "Paper, silver &amp; celluloid"
+   "line": 28,
+   "text": "The collection"
   },
   {
    "file": "src/components/Archive.tsx",
-   "line": 24,
-   "text": "Three original programs, the photographs and three reels of film. Open"
+   "line": 104,
+   "text": "We hold the programs of 1902, 1912 and 1913. Copies of 1901 and 1918 are catalogued on Calisphere."
   },
   {
    "file": "src/components/Archive.tsx",
-   "line": 63,
-   "text": "Read all {p.pages.length} pages"
-  },
-  {
-   "file": "src/components/Archive.tsx",
-   "line": 73,
-   "text": "The {p.year} program"
+   "line": 105,
+   "text": "For the other {missing} springs we have none."
   },
   {
    "file": "src/components/Archive.tsx",
    "line": 117,
-   "text": "Wanted for the archive"
+   "text": "Write to {SITE.contactEmail}. The subject line is filled in for you."
   },
   {
    "file": "src/components/Archive.tsx",
-   "line": 131,
-   "text": "Send us a record"
-  },
-  {
-   "file": "src/components/Archive.tsx",
-   "line": 151,
+   "line": 125,
    "text": "Programs, 1900–1941"
   },
   {
    "file": "src/components/Archive.tsx",
-   "line": 171,
-   "text": ": in the archive"
+   "line": 136,
+   "text": ": in the collection"
   },
   {
    "file": "src/components/Archive.tsx",
-   "line": 184,
-   "text": "In the archive"
-  },
-  {
-   "file": "src/components/Archive.tsx",
-   "line": 185,
-   "text": "Known in a library"
-  },
-  {
-   "file": "src/components/Archive.tsx",
-   "line": 244,
-   "text": "Reel {i + 1}"
+   "line": 149,
+   "text": "Filled: in the collection. Outlined: known in a library. Plain: wanted."
   },
   {
    "file": "src/components/Blossom.tsx",
@@ -94377,68 +94357,38 @@
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 19,
-   "text": "This museum is unfinished, on purpose."
+   "line": 9,
+   "text": "What is still missing"
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 22,
-   "text": "Many festival years are still thin in the record. If your family kept a"
+   "line": 11,
+   "text": "Many festival years are still thin in the record. If your family kept a program, a"
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 32,
-   "text": "Share a record"
+   "line": 17,
+   "text": "Write to "
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 43,
-   "text": "Sources &amp; credits"
+   "line": 28,
+   "text": "Sources and credits"
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 66,
-   "text": "Back to the entrance ↑"
-  },
-  {
-   "file": "src/components/Footer.tsx",
-   "line": 71,
+   "line": 47,
    "text": "Historical photographs and documents are reproduced for education. Credits"
   },
   {
    "file": "src/components/Footer.tsx",
-   "line": 75,
+   "line": 51,
    "text": "Fête,” reflects its time and is presented as a historical record."
   },
   {
-   "file": "src/components/Hero.tsx",
-   "line": 51,
-   "text": "A free virtual museum · Saratoga, California"
-  },
-  {
-   "file": "src/components/Hero.tsx",
-   "line": 57,
-   "text": "The Saratoga"
-  },
-  {
-   "file": "src/components/Hero.tsx",
-   "line": 74,
-   "text": "Each spring, beginning in 1900, a foothill village invited the world to walk"
-  },
-  {
-   "file": "src/components/Hero.tsx",
-   "line": 81,
-   "text": "Watch the story · 5 min"
-  },
-  {
-   "file": "src/components/Hero.tsx",
-   "line": 92,
-   "text": "Enter the museum"
-  },
-  {
-   "file": "src/components/Hero.tsx",
-   "line": 93,
-   "text": "· or press ↓"
+   "file": "src/components/Footer.tsx",
+   "line": 54,
+   "text": "Back to the top"
   },
   {
    "file": "src/components/InteractiveMap.tsx",
@@ -94496,21 +94446,6 @@
    "text": "On a phone, use two fingers to move the map."
   },
   {
-   "file": "src/components/KeyboardNav.tsx",
-   "line": 105,
-   "text": "Previous stop (up arrow)"
-  },
-  {
-   "file": "src/components/KeyboardNav.tsx",
-   "line": 105,
-   "text": "Previous  ↑"
-  },
-  {
-   "file": "src/components/KeyboardNav.tsx",
-   "line": 111,
-   "text": "Next stop (down arrow)"
-  },
-  {
    "file": "src/components/MapViewer.tsx",
    "line": 36,
    "text": "Choose a map by year"
@@ -94526,84 +94461,84 @@
    "text": "Open our full-size copy"
   },
   {
-   "file": "src/components/Nav.tsx",
-   "line": 84,
-   "text": "Skip to the museum"
+   "file": "src/components/Masthead.tsx",
+   "line": 61,
+   "text": "Skip to the text"
   },
   {
-   "file": "src/components/Nav.tsx",
-   "line": 87,
-   "text": "Galleries"
-  },
-  {
-   "file": "src/components/Nav.tsx",
-   "line": 88,
-   "text": "Saratoga Blossom Festival virtual museum, back to the entrance"
-  },
-  {
-   "file": "src/components/Nav.tsx",
-   "line": 103,
+   "file": "src/components/Masthead.tsx",
+   "line": 65,
    "text": "Saratoga Blossom Festival"
   },
   {
-   "file": "src/components/Nav.tsx",
-   "line": 104,
-   "text": "· Virtual Museum"
+   "file": "src/components/Masthead.tsx",
+   "line": 67,
+   "text": "Contents"
   },
   {
-   "file": "src/components/Nav.tsx",
-   "line": 186,
-   "text": "Orchard Map"
-  },
-  {
-   "file": "src/components/Orchard.tsx",
-   "line": 17,
-   "text": "Six trees, one long spring"
-  },
-  {
-   "file": "src/components/Orchard.tsx",
-   "line": 17,
-   "text": "one long spring"
-  },
-  {
-   "file": "src/components/Orchard.tsx",
-   "line": 22,
-   "text": "The festival had no fixed date. It was held when the orchards said so, and"
-  },
-  {
-   "file": "src/components/Orchard.tsx",
-   "line": 24,
-   "text": "February to the last pear in April. Click any sprig to watch it open."
-  },
-  {
-   "file": "src/components/Orchard.tsx",
+   "file": "src/components/Masthead.tsx",
    "line": 72,
-   "text": "Bloom calendar"
+   "text": "Contents"
+  },
+  {
+   "file": "src/components/Opening.tsx",
+   "line": 30,
+   "text": "Each spring when its orchards bloomed, the village of Saratoga set a day and asked the"
+  },
+  {
+   "file": "src/components/Opening.tsx",
+   "line": 31,
+   "text": "Bay cities down to see them. This is the record of that festival: its programs,"
+  },
+  {
+   "file": "src/components/Opening.tsx",
+   "line": 36,
+   "text": "How it began, in 1900"
+  },
+  {
+   "file": "src/components/Opening.tsx",
+   "line": 39,
+   "text": "The collection: programs, photographs and films"
+  },
+  {
+   "file": "src/components/Opening.tsx",
+   "line": 42,
+   "text": "The story told aloud, with pictures (about five minutes)"
   },
   {
    "file": "src/components/Orchard.tsx",
-   "line": 74,
-   "text": "Typical year"
+   "line": 15,
+   "text": "What was in bloom, and when"
   },
   {
    "file": "src/components/Orchard.tsx",
-   "line": 117,
+   "line": 17,
+   "text": "The festival had no fixed date. Each year it was set by the state of the bloom, which"
+  },
+  {
+   "file": "src/components/Orchard.tsx",
+   "line": 29,
+   "text": "Six kinds of tree, in the order they flower. Select a drawing to watch the flower open."
+  },
+  {
+   "file": "src/components/Orchard.tsx",
+   "line": 62,
    "text": "Windows are approximate for the Santa Clara Valley and shift by weeks with"
   },
   {
    "file": "src/components/Orchard.tsx",
-   "line": 119,
+   "line": 64,
    "text": "1902, March 23 in 1912, March 29 in 1913 and April 5 in 1919."
   },
   {
    "file": "src/components/Orchard.tsx",
-   "line": 124,
-   "text": "Whose trees were they? "
+   "line": 67,
+   "text": "Whose trees were they? The orchard map shows who grew what, and where."
   },
   {
    "file": "src/components/Orchard.tsx",
-   "line": 126,
-   "text": "See the orchards on the map, and the families who grew them →"
+   "line": 67,
+   "text": "The orchard map shows who grew what, and where"
   },
   {
    "file": "src/components/OrchardRegistry.tsx",
@@ -94652,67 +94587,52 @@
   },
   {
    "file": "src/components/Origins.tsx",
-   "line": 103,
-   "text": "From the 1902 program"
+   "line": 58,
+   "text": "One festival day, from its program"
   },
   {
    "file": "src/components/Origins.tsx",
-   "line": 106,
-   "text": "A festival day, hour by hour"
+   "line": 64,
+   "text": "rder of the"
   },
   {
    "file": "src/components/Origins.tsx",
-   "line": 106,
-   "text": "hour by hour"
+   "line": 68,
+   "text": "Third Annual Blossom Festival, Tuesday, April 8, 1902"
   },
   {
    "file": "src/components/Origins.tsx",
-   "line": 113,
-   "text": "Read the original program →"
+   "line": 90,
+   "text": "The printed original: the inside of the 1902 program, with the same order of the day"
+  },
+  {
+   "file": "src/components/Origins.tsx",
+   "line": 91,
+   "text": "See the whole program"
   },
   {
    "file": "src/components/People.tsx",
-   "line": 17,
-   "text": "The people behind the bloom"
+   "line": 14,
+   "text": "The people who ran it"
   },
   {
    "file": "src/components/People.tsx",
-   "line": 17,
-   "text": "behind the bloom"
+   "line": 16,
+   "text": "A minister, a senator, the keeper of the village hall, a schoolteacher, a Welsh tenor"
   },
   {
    "file": "src/components/People.tsx",
-   "line": 22,
-   "text": "A minister with a nickname, a senator with a villa, a hall-keeper, a"
-  },
-  {
-   "file": "src/components/People.tsx",
-   "line": 39,
-   "text": "From the printed programs"
-  },
-  {
-   "file": "src/components/People.tsx",
-   "line": 42,
-   "text": "It took a village, and the programs list it, name by name."
-  },
-  {
-   "file": "src/components/People.tsx",
-   "line": 45,
-   "text": "Transcribed from the originals in the archive. Spellings follow the printed"
+   "line": 63,
+   "text": "The committee rolls"
   },
   {
    "file": "src/components/RollCall.tsx",
-   "line": 71,
-   "text": "See the original pages →"
+   "line": 28,
+   "text": "See the printed pages"
   },
   {
    "file": "src/components/Sprig.tsx",
-   "line": 124,
-   "text": "Click to watch it open again"
-  },
-  {
-   "file": "src/components/Sprig.tsx",
-   "line": 130,
+   "line": 136,
    "text": "L.leaves.map(([x, y, r, turn], i) => ("
   },
   {
@@ -94762,47 +94682,47 @@
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 33,
-   "text": "Every festival, "
+   "line": 19,
+   "text": "Year by year, {first} to {last}"
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 41,
-   "text": "One entry for every spring. Where the record is rich, we tell the"
+   "line": 22,
+   "text": "One entry for each spring. Where the record is rich the entry runs long; where it is"
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 326,
-   "text": "Read the {pr.year} program →"
+   "line": 28,
+   "text": "it belongs here"
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 331,
-   "text": "Watch the film →"
+   "line": 30,
+   "text": "Periods of the festival"
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 345,
-   "text": "No record"
+   "line": 161,
+   "text": "Watch the film"
   },
   {
    "file": "src/components/Today.tsx",
-   "line": 70,
+   "line": 33,
+   "text": "Visiting the Heritage Orchard: the City of Saratoga&rsquo;s page"
+  },
+  {
+   "file": "src/components/Today.tsx",
+   "line": 47,
    "text": "The Heritage Orchard through the year. Photographs by Somesh Kumar."
   },
   {
    "file": "src/components/Today.tsx",
-   "line": 81,
-   "text": "Visit the Heritage Orchard · City of Saratoga"
-  },
-  {
-   "file": "src/components/Today.tsx",
-   "line": 92,
-   "text": "Visit, read, take part"
+   "line": 52,
+   "text": "Places to visit and things to read"
   },
   {
    "file": "src/app/layout.tsx",
-   "line": 57,
+   "line": 59,
    "text": "Scroll-reveal hides content until it scrolls into view. Only do that"
   },
   {

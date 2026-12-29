@@ -1,373 +1,199 @@
-import Image from "next/image";
-import { SourceList } from "./SourceList";
-import type { CSSProperties } from "react";
 import { photo, program } from "@/content/archive";
+import { SITE } from "@/content/site";
 import { AFTER, ERAS, FESTIVALS } from "@/content/timeline";
 import type { Festival } from "@/content/types";
-import { Blossom, LOOKS, type Species } from "./Blossom";
-import { GalleryHeading } from "./GalleryHeading";
-import { Zoomable } from "./Lightbox";
-import { Reveal } from "./Reveal";
-import { MiniTimeline } from "./MiniTimeline";
-import { TimelineRail } from "./TimelineRail";
-
-const MARKERS: Species[] = ["prune", "apricot", "peach", "cherry", "almond"];
+import { Figure } from "./Figure";
+import { SourceList } from "./SourceList";
+import { YearStrip } from "./YearStrip";
 
 export function Timeline() {
-  const held = FESTIVALS.filter((f) => f.status === "held").length;
   const first = FESTIVALS[0].year;
   const last = FESTIVALS[FESTIVALS.length - 1].year;
-  const marks = FESTIVALS.map((f) => ({
-    year: f.year,
-    held: f.status === "held",
-    eraStart: ERAS.some((e) => e.from === f.year),
-  }));
+  const held = FESTIVALS.filter((f) => f.status === "held").length;
+  const marks = FESTIVALS.map((f) => ({ year: f.year, held: f.status === "held" }));
 
   return (
-    <section id="timeline" className="relative py-28 sm:py-36">
-      <GalleryHeading
-        number="III"
-        kicker="Year by year"
-        title={
-          <>
-            Every festival,{" "}
-            <em className="text-blossom-ink">
-              {first}–{last}
-            </em>
-          </>
-        }
-      >
-        <p>
-          One entry for every spring. Where the record is rich, we tell the
-          story; where it is thin, we say so. If you hold a program, a
-          clipping or a family photograph, it belongs here.
+    <section id="timeline" className="sheet part" style={{ paddingBottom: 0 }}>
+      <div className="rows">
+        <h2 className="head">
+          Year by year, <span className="figures">{first} to {last}</span>
+        </h2>
+        <p className="lead" style={{ marginTop: "var(--space-s)" }}>
+          One entry for each spring. Where the record is rich the entry runs long; where it is
+          thin it says so.
         </p>
-      </GalleryHeading>
-
-      <Reveal className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
-        <ul data-reveal className="flex flex-wrap gap-x-2 gap-y-2">
-          {ERAS.map((e) => (
-            <li key={e.id}>
-              <a
-                href={`#era-${e.id}`}
-                className="label inline-block rounded-full border border-rule px-4 py-2 text-ink-soft transition-colors duration-300 hover:border-blossom-deep hover:bg-blush hover:text-ink"
-              >
-                {e.from}–{e.to}
-              </a>
-            </li>
-          ))}
-          <li className="label ml-auto self-center text-ink-faint">
-            {FESTIVALS.length} springs · {held} festivals held
-          </li>
-        </ul>
-      </Reveal>
-
-      <div className="mx-auto mt-16 max-w-5xl px-5 sm:px-8">
-        <div className="relative">
-          <MiniTimeline marks={marks} />
-          <TimelineRail>
-            {ERAS.map((era) => (
-              <div key={era.id} id={`era-${era.id}`} className="scroll-mt-28 xl:scroll-mt-20">
-                <Reveal className="relative pb-10 pl-10 pt-14 md:pl-[calc(9rem+2.5rem+1.5rem)]">
-                  <p data-reveal className="label text-blossom-ink">
-                    {era.from}–{era.to}
-                  </p>
-                  <h3
-                    data-reveal
-                    style={{ "--i": 1 } as CSSProperties}
-                    className="display mt-2 text-[clamp(1.9rem,3.6vw,2.8rem)]"
-                  >
-                    {era.title}
-                  </h3>
-                  <p
-                    data-reveal
-                    style={{ "--i": 2 } as CSSProperties}
-                    className="mt-3 max-w-xl text-ink-soft"
-                  >
-                    {era.blurb}
-                  </p>
-                </Reveal>
-                <ol>
-                  {FESTIVALS.filter(
-                    (f) => f.year >= era.from && f.year <= era.to,
-                  ).map((f) => (
-                    <Entry key={f.year} f={f} />
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </TimelineRail>
-        </div>
-
-        <Reveal className="mt-20 border-t border-rule pt-10">
-          <p data-reveal className="label text-blossom-ink">
-            Afterwards
-          </p>
-          <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-            {AFTER.map((a, i) => (
-              <li
-                key={a.year}
-                data-reveal
-                style={{ "--i": i + 1 } as CSSProperties}
-              >
-                <span className="display block text-[1.7rem] text-ink">
-                  {a.year}
-                </span>
-                <span className="mt-1 block text-[0.98rem] leading-snug text-ink-soft">
-                  {a.text}
-                </span>
+        <p className="small text" style={{ marginTop: "var(--space-s)" }}>
+          {FESTIVALS.length} springs, {held} festivals held. If you hold a program, a clipping or a
+          family photograph from any of them,{" "}
+          {SITE.contactEmail ? <a href="#wanted">it belongs here</a> : "it belongs here"}.
+        </p>
+        <nav aria-label="Periods of the festival" className="small text" style={{ marginTop: "var(--space-m)" }}>
+          <ul className="facts" style={{ display: "block" }}>
+            {ERAS.map((e) => (
+              <li key={e.id} style={{ padding: "var(--space-xs) 0", borderBottom: "1px solid var(--color-rule)" }}>
+                <a href={`#era-${e.id}`}>
+                  <span className="figures">
+                    {e.from}–{e.to}
+                  </span>
+                  . {e.title}
+                </a>
               </li>
             ))}
+          </ul>
+        </nav>
+      </div>
+
+      <YearStrip marks={marks} />
+
+      {ERAS.map((era) => (
+        <div key={era.id} className="rows" style={{ rowGap: 0 }}>
+          <header id={`era-${era.id}`} className="rows era">
+            <p className="at-margin small figures" style={{ color: "var(--color-accent)", paddingTop: "0.45rem" }}>
+              {era.from}–{era.to}
+            </p>
+            <div className="stack-xs" style={{ paddingBottom: "var(--space-m)" }}>
+              <h3 className="head">{era.title}</h3>
+              <p style={{ color: "var(--color-ink-soft)" }}>{era.blurb}</p>
+            </div>
+          </header>
+          <ol className="rows">
+            {FESTIVALS.filter((f) => f.year >= era.from && f.year <= era.to).map((f) => (
+              <Entry key={f.year} f={f} />
+            ))}
           </ol>
-        </Reveal>
+        </div>
+      ))}
+
+      <div className="rows ruled-double" data-stop style={{ marginTop: "var(--space-l)", paddingBlock: "var(--space-xl)" }}>
+        <h3 className="subhead">Afterwards</h3>
+        <dl className="facts" style={{ marginTop: "var(--space-s)" }}>
+          {AFTER.map((a) => (
+            <div key={a.year}>
+              <dt className="figures" style={{ fontStyle: "normal", color: "var(--color-accent)" }}>
+                {a.year}
+              </dt>
+              <dd>{a.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
 }
 
+/** A year with little on record is set small, as a line or two. */
+function isThin(f: Festival) {
+  const words = (f.body ?? []).join(" ").length;
+  return f.status === "undocumented" || (!f.photo && !f.program && !f.facts?.length && !f.people?.length && words < 330);
+}
+
 function Entry({ f }: { f: Festival }) {
-  const isHeld = f.status !== "undocumented";
   const took = f.status === "held";
+  const thin = isThin(f);
   const ph = f.photo ? photo(f.photo) : null;
   const more = (f.photos ?? []).map(photo);
   const set = ph ? [ph, ...more] : more;
   const pr = f.program ? program(f.program) : null;
+  const line = [f.status === "not-held" && "Not held", f.status === "undocumented" && "No record", f.date].filter(Boolean).join(", ");
 
   return (
-    <Reveal
-      as="li"
-      id={`y${f.year}`}
-      margin="0px 0px -20% 0px"
-      className={`relative grid scroll-mt-28 xl:scroll-mt-24 grid-cols-[28px_minmax(0,1fr)] gap-x-3 md:grid-cols-[9rem_2.5rem_1fr] md:gap-x-0 ${
-        isHeld ? "py-9" : "py-4"
-      }`}
-    >
-      {/* Year */}
-      <div className="col-start-2 md:col-start-1 md:row-start-1 md:pr-6 md:text-right">
-        <span
-          data-reveal
-          aria-hidden={isHeld && !!f.title}
-          className={`display block tabular-nums ${
-            isHeld
-              ? "text-[2.6rem] text-ink md:text-[3.1rem]"
-              : "text-[1.5rem] text-ink-faint md:text-[1.7rem]"
-          }`}
-        >
-          {f.year}
-        </span>
-      </div>
+    <li id={`y${f.year}`} className={`rows entry ${thin ? "thin" : ""}`}>
+      <p className="at-margin entry-year" aria-hidden={!!f.title}>
+        <time dateTime={String(f.year)}>{f.year}</time>
+      </p>
 
-      {/* Marker on the rail */}
-      <div className="col-start-1 row-start-1 flex justify-center md:col-start-2">
-        {took ? (
-          <svg
-            viewBox="-16 -16 32 32"
-            className="relative z-10 mt-2 h-7 w-7 md:mt-3 md:h-9 md:w-9"
-            aria-hidden
-          >
-            <circle r="15" fill="var(--color-paper)" />
-            <Blossom
-              id={`tl${f.year}`}
-              r={13}
-              look={LOOKS[MARKERS[f.year % MARKERS.length]]}
-              delay={0.1}
-              sway={false}
-              turn={(f.year * 37) % 72}
-            />
-          </svg>
-        ) : (
-          <span
-            aria-hidden
-            className={`relative z-10 mt-[0.7rem] block h-2.5 w-2.5 rounded-full border bg-paper md:mt-[0.85rem] ${
-              f.status === "not-held"
-                ? "border-ink-faint"
-                : "border-dashed border-ink-faint"
-            }`}
-          />
+      <div className="stack-xs">
+        {(f.ordinal || line) && (
+          <p className="entry-line">
+            {f.ordinal && <span className="caps">{f.ordinal}</span>}
+            {f.ordinal && line && <span aria-hidden> · </span>}
+            {line}
+          </p>
         )}
-      </div>
-
-      {/* Content */}
-      <div className="col-start-2 md:col-start-3 md:pl-6">
-        {isHeld ? (
-          <>
-            <p
-              data-reveal
-              style={{ "--i": 1 } as CSSProperties}
-              className="label pt-1 text-blossom-ink md:pt-4"
-            >
-              {[!took && "Not held", f.ordinal, f.date].filter(Boolean).join(" · ") ||
-                "Festival held"}
-            </p>
+        {thin ? (
+          <p className={took ? undefined : "small"} style={took ? undefined : { color: "var(--color-ink-soft)" }}>
             {f.title && (
-              <h4
-                data-reveal
-                style={{ "--i": 2 } as CSSProperties}
-                className="display mt-2 text-[1.75rem] leading-tight"
-              >
+              <b style={{ fontWeight: 400, fontFamily: "var(--font-display)", fontSize: "1.1em" }}>
+                <span className="sr-only">{f.year}: </span>
+                {f.title}
+                {/[.?!”]$/.test(f.title) ? " " : ". "}
+              </b>
+            )}
+            {f.body?.join(" ")}
+          </p>
+        ) : (
+          <>
+            {f.title && (
+              <h4>
                 <span className="sr-only">{f.year}: </span>
                 {f.title}
               </h4>
             )}
-            {f.body?.map((p, i) => (
-              <p
-                key={i}
-                data-reveal
-                style={{ "--i": 3 + i } as CSSProperties}
-                className="mt-3 max-w-2xl text-[1.06rem] text-ink-soft"
-              >
-                {p}
-              </p>
-            ))}
-
-            {f.facts && f.facts.length > 0 && (
-              <dl
-                data-reveal
-                style={{ "--i": 5 } as CSSProperties}
-                className="mt-5 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 border-t border-rule pt-4 sm:grid-cols-3"
-              >
-                {f.facts.map((x) => (
-                  <div key={x.label}>
-                    <dt className="label text-ink-faint">{x.label}</dt>
-                    <dd className="mt-0.5 font-display text-[1.08rem] leading-snug">
-                      {x.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-
-            {f.people && f.people.length > 0 && (
-              <div
-                data-reveal
-                style={{ "--i": 6 } as CSSProperties}
-                className="mt-5 max-w-2xl border-t border-rule pt-4"
-              >
-                <p className="label text-ink-faint">Who ran it</p>
-                <ul className="mt-2 space-y-1 text-[1rem]">
-                  {f.people.map((p) => (
-                    <li key={p.role}>
-                      <span className="italic text-ink-faint">{p.role}:</span>{" "}
-                      {p.names}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {ph && (
-              <figure className="mt-6 max-w-xl">
-                <Zoomable plates={set} className="bleed-entry w-full">
-                  <span
-                    data-reveal="image"
-                    style={{ "--i": 4 } as CSSProperties}
-                    className="block overflow-hidden bg-paper-deep"
-                  >
-                    <Image
-                      src={ph.src}
-                      width={ph.w}
-                      height={ph.h}
-                      alt={ph.alt}
-                      sizes="(min-width: 768px) 576px, 90vw"
-                      className="photo h-auto w-full"
-                    />
-                  </span>
-                </Zoomable>
-                <figcaption
-                  data-reveal
-                  style={{ "--i": 6 } as CSSProperties}
-                  className="mt-2 text-[0.92rem] leading-snug text-ink-faint"
-                >
-                  {ph.caption} <span>· {ph.credit}</span>
-                </figcaption>
-                {more.length > 0 && (
-                  <div
-                    data-reveal
-                    style={{ "--i": 6 } as CSSProperties}
-                    className="mt-3 grid grid-cols-4 gap-2"
-                  >
-                    {more.map((m, k) => (
-                      <Zoomable
-                        key={m.src}
-                        plates={set}
-                        start={k + 1}
-                        className={m.w / m.h > 2.5 ? "bleed-entry col-span-4 w-full" : "w-full"}
-                      >
-                        <span
-                          style={m.w / m.h > 2.5 ? { aspectRatio: `${m.w} / ${m.h}` } : undefined}
-                          className={`block overflow-hidden bg-paper-deep ${m.w / m.h > 2.5 ? "" : "aspect-[4/3]"}`}
-                        >
-                          <Image
-                            src={m.src}
-                            width={m.w}
-                            height={m.h}
-                            alt={m.alt}
-                            sizes={m.w / m.h > 2.5 ? "(min-width: 768px) 576px, 90vw" : "150px"}
-                            className="photo h-full w-full object-cover"
-                          />
-                        </span>
-                      </Zoomable>
-                    ))}
-                  </div>
-                )}
-              </figure>
-            )}
-
-            <div
-              data-reveal
-              style={{ "--i": 7 } as CSSProperties}
-              className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2"
-            >
-              {pr && (
-                <a
-                  href={`#program-${pr.id}`}
-                  className="label link pb-0.5 text-ink"
-                >
-                  Read the {pr.year} program →
-                </a>
-              )}
-              {f.film && (
-                <a href={`#film-${f.year}`} className="label link pb-0.5 text-ink">
-                  Watch the film →
-                </a>
-              )}
+            <div className="text">
+              {f.body?.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
-            <Sources f={f} />
           </>
-        ) : (
-          <div
-            data-reveal
-            style={{ "--i": 1 } as CSSProperties}
-            className="pt-1 md:pt-2"
-          >
-            <p className="text-[1rem] text-ink-faint">
-              <span className="label mr-3 text-ink-faint">
-                No record
-              </span>
-              {f.title}
-            </p>
-            {f.body?.map((p, i) => (
-              <p
-                key={i}
-                className="mt-1 max-w-2xl text-[0.98rem] text-ink-faint"
-              >
-                {p}
-              </p>
+        )}
+
+        {((f.facts?.length ?? 0) > 0 || (f.people?.length ?? 0) > 0) && (
+          <dl className="facts" style={{ marginTop: "var(--space-s)" }}>
+            {f.facts?.map((x) => (
+              <div key={x.label}>
+                <dt>{x.label}</dt>
+                <dd>{x.value}</dd>
+              </div>
             ))}
-            <Sources f={f} />
-          </div>
+            {f.people?.map((p) => (
+              <div key={p.role}>
+                <dt>{p.role}</dt>
+                <dd>{p.names}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {(pr || f.film) && (
+          <p className="small text" style={{ marginTop: "var(--space-s)" }}>
+            {pr && <a href={`#program-${pr.id}`}>Read the {pr.year} program</a>}
+            {pr && f.film && " · "}
+            {f.film && <a href={`#film-${f.year}`}>Watch the film</a>}
+          </p>
         )}
       </div>
-    </Reveal>
-  );
-}
 
-function Sources({ f }: { f: Festival }) {
-  if (!f.sources?.length) return null;
-  return (
-    <p className="mt-3 max-w-2xl text-[0.82rem] leading-snug text-ink-faint">
-      <span className="label mr-2 !text-[0.68rem]">Source</span>
-      <SourceList sources={f.sources} />
-    </p>
+      {f.sources && f.sources.length > 0 && (
+        <p className="note at-note">
+          <i>{f.sources.length > 1 ? "Sources." : "Source."}</i> <SourceList sources={f.sources} />
+        </p>
+      )}
+
+      {set.length > 0 && (
+        <div className={`entry-plates at-text-note ${more.length > 2 ? "many" : ""}`}>
+          {set.map((m, k) => {
+            const lead = k === 0 || m.w / m.h > 2.5;
+            return (
+              <Figure
+                key={m.src}
+                plate={m}
+                plates={set}
+                start={k}
+                sizes={lead ? "(min-width: 72rem) 60rem, 100vw" : "(min-width: 48rem) 20rem, 50vw"}
+                className={lead ? "lead-plate" : undefined}
+              >
+                {lead ? (
+                  <>
+                    {m.caption} <span>{m.credit}.</span>
+                  </>
+                ) : (
+                  (m as { title?: string }).title ?? m.caption
+                )}
+              </Figure>
+            );
+          })}
+        </div>
+      )}
+    </li>
   );
 }

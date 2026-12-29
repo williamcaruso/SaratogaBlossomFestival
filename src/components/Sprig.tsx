@@ -4,8 +4,8 @@ import { useState, type CSSProperties } from "react";
 import { Blossom, Bud, Leaf, LOOKS, type Species } from "./Blossom";
 
 /**
- * A botanical sprig for one species. Click (or press Enter) to watch it
- * open again.
+ * A botanical sprig for one species, drawn in full flower. Select it to
+ * watch it open.
  */
 
 type Layout = {
@@ -120,11 +120,17 @@ export function Sprig({ species, name }: { species: Species; name: string }) {
     <button
       type="button"
       onClick={() => setRun((n) => n + 1)}
-      aria-label={`Watch the ${name} blossom open again`}
-      title="Click to watch it open again"
+      aria-label={`Watch the ${name} blossom open`}
       className="block w-full cursor-pointer"
     >
-      <svg key={run} viewBox="0 0 300 350" className="h-auto w-full" style={{ overflow: "visible" }}>
+      {/* Drawn finished. It opens only when selected. */}
+      <svg
+        key={run}
+        viewBox="0 0 300 350"
+        data-in={run > 0 ? "true" : undefined}
+        className={`h-auto w-full ${run === 0 ? "finished" : ""}`}
+        style={{ overflow: "visible" }}
+      >
         <g transform={s.mirror ? "translate(300 0) scale(-1 1)" : undefined}>
           {s.leaves &&
             L.leaves.map(([x, y, r, turn], i) => (
