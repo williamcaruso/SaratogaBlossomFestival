@@ -51,7 +51,7 @@ next-env.d.ts
 /assets/research/web/
 .DS_Store
 
-# Held by Los Gatos Library; permission needed before publishing
+# Held by Los Gatos Library; shown on the site by permission, full-size copies stay local
 /assets/research/photo-candidates/*los-gatos-library*
 
 # Research downloads stay local (large); MANIFEST.md is tracked

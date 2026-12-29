@@ -290,9 +290,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Children's songs", names: "Mrs. Fred Otis, Mothers' Club of the Pageant Committee" },
     ],
     program: "1912",
-    photo: "wagons-left-1912",
-    photos: ["wagons-right-1912", "admission-1912", "padres-1912", "motoring-1912", "hill-corner-1912"],
-    sources: [PROGRAM, OVERLAND, NRHP],
+    photo: "float-california-1912",
+    photos: ["wagons-left-1912", "wagons-right-1912", "admission-1912", "padres-1912", "motoring-1912", "hill-corner-1912"],
+    sources: [PROGRAM, OVERLAND, NRHP, { label: "Los Gatos Library: the float “California”", url: "https://hub.catalogit.app/los-gatos-library/folder/entry/farwell-bessie-on-float" }],
   },
   1913: {
     status: "held",
@@ -607,8 +607,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ],
     film: true,
     photo: "film-stage-1931",
-    photos: ["film-cars-1931", "film-valley-1931"],
-    sources: [{ label: "Pioneers Film Archive, California Pioneers of Santa Clara County", url: "https://www.californiapioneers.com/" }],
+    photos: ["film-cars-1931", "film-valley-1931", "friends-blossoms-1931", "friends-orchard-1931", "friends-tree-1931"],
+    sources: [{ label: "Los Gatos Library, Templeman Collection", url: "https://hub.catalogit.app/los-gatos-library/folder/entry/saratoga-blossom-festival-2" }, { label: "Pioneers Film Archive, California Pioneers of Santa Clara County", url: "https://www.californiapioneers.com/" }],
   },
   1932: {
     status: "held",

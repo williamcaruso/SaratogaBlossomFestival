@@ -130,8 +130,8 @@ export const PEOPLE: Person[] = [
     portrait: { src: "/archive/people/fontaine.jpg", w: 459, h: 562, alt: "Lilian Fontaine seated with her two young daughters, Joan and Olivia.", caption: "Lilian Fontaine with her daughters, Joan and Olivia, about 1922.", credit: "Photographer unknown, about 1922 · Wikimedia Commons · public domain" },
     role: "Director of the festival dances",
     years: "Active 1927",
-    bio: "“Mrs. George Fontaine is in charge of the dances,” reported the papers in 1927, when pageants were “an innovation” at the festival. A Foothill Club member, she was the mother of Olivia de Havilland and Joan Fontaine. The National Register form for the clubhouse says her daughters often starred in what she directed; we have not yet found a newspaper that names them on the festival stage.",
-    sources: [NRHP, { label: "Menlo Park Recorder, Mar. 25, 1927", url: "https://archive.org/details/cmen_000127", scan: "cmen-000127" }],
+    bio: "“Mrs. George Fontaine is in charge of the dances,” reported the papers in 1927, when pageants were “an innovation” at the festival. A Foothill Club member, she was the mother of Olivia de Havilland and Joan Fontaine. The National Register form for the clubhouse says her daughters often starred in what she directed; a photograph at the Los Gatos Library, dated there to about 1930, shows Olivia in costume as a festival dancer. We have not yet found a newspaper that names them on the festival stage.",
+    sources: [NRHP, { label: "Los Gatos Library: Olivia de Havilland", url: "https://hub.catalogit.app/los-gatos-library/folder/entry/saratoga-blossom-festival-1" }, { label: "Menlo Park Recorder, Mar. 25, 1927", url: "https://archive.org/details/cmen_000127", scan: "cmen-000127" }],
   },
   {
     name: "Earl Towner",
