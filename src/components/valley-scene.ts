@@ -105,7 +105,7 @@ const GROUND_F = /* glsl */ `
 
 const TREE_V = /* glsl */ `
   ${COMMON}
-  in vec3 aAt; in vec4 aT; // from, to, size, kind
+  in vec3 aAt; in vec4 aT; // from, to, size, kind (10 and up: a row of vines, and which way it runs)
   uniform float uBlossom; uniform float uBig;
   out vec3 vC; out float vD; out float vL;
   void main() {
@@ -115,14 +115,16 @@ const TREE_V = /* glsl */ `
     float s = grown * (1.0 - gone) * aT.z * uBig * (uHide.z > 0.0 ? mix(0.5, 1.0, smoothstep(uHide.z, uHide.z * 4.0, distance(aAt.xz, uHide.xy))) : 1.0);
     if (uYear < aT.x || s < 0.02 || distance(aAt.xz, uHide.xy) < uHide.z) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     float r = hash(aAt.xz);
-    vec3 dim = uBlossom > 0.5 ? vec3(0.105, 0.088, 0.105) : aT.w > 1.5 ? vec3(0.07, 0.09, 0.07) : aT.w > 0.5 ? vec3(0.13, 0.27, 0.13) : vec3(0.16, 0.13, 0.16);
+    bool vine = aT.w > 9.5;
+    vec3 dim = vine ? vec3(0.066, 0.034, 0.020) : uBlossom > 0.5 ? vec3(0.105, 0.088, 0.105) : aT.w > 1.5 ? vec3(0.07, 0.09, 0.07) : aT.w > 0.5 ? vec3(0.13, 0.27, 0.13) : vec3(0.16, 0.13, 0.16);
     vec3 p = position; p.y = p.y * 0.5 + 0.5;
     if (uBlossom < 0.5 && aT.w > 0.5 && aT.w < 1.5) p.xz *= 1.25 * (1.05 - p.y);
-    float a = r * 6.28; p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz;
-    vec4 m = modelViewMatrix * vec4(aAt + p * dim * s, 1.0);
+    float a = vine ? -(aT.w - 10.0) / 32.0 * 3.14159 : r * 6.28; if (vine) p *= dim;
+    p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz; if (!vine) p *= dim;
+    vec4 m = modelViewMatrix * vec4(aAt + p * s, 1.0); p /= dim;
     vec3 n = normalize(vec3(p.x, (p.y - 0.35) * 1.3, p.z));
     vL = 0.55 + 0.55 * max(0.0, dot(n, uSun)) + 0.12 * p.y;
-    vC = uBlossom > 0.5 ? mix(vec3(0.99, 0.95, 0.93), vec3(0.97, 0.76, 0.81), r * r) : aT.w > 1.5 ? mix(vec3(0.33, 0.44, 0.26), vec3(0.50, 0.55, 0.31), r) : aT.w > 0.5 ? mix(vec3(0.15, 0.25, 0.17), vec3(0.23, 0.33, 0.20), r) : mix(vec3(0.27, 0.36, 0.20), vec3(0.42, 0.46, 0.25), r);
+    vC = vine ? mix(vec3(0.42, 0.58, 0.16), vec3(0.56, 0.70, 0.22), r) : uBlossom > 0.5 ? mix(vec3(0.99, 0.95, 0.93), vec3(0.97, 0.76, 0.81), r * r) : aT.w > 1.5 ? mix(vec3(0.33, 0.44, 0.26), vec3(0.50, 0.55, 0.31), r) : aT.w > 0.5 ? mix(vec3(0.15, 0.25, 0.17), vec3(0.23, 0.33, 0.20), r) : mix(vec3(0.27, 0.36, 0.20), vec3(0.42, 0.46, 0.25), r);
     vD = -m.z; gl_Position = projectionMatrix * m;
   }
 `;
@@ -185,7 +187,7 @@ export async function makeScene(
   const step = <T,>(p: Promise<T>) => p.then((v) => (opts.progress(++got / 6), v));
   const bin = (f: string) => step(fetch(DIR + f).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f)))));
   const img = (f: string) => step(new THREE.TextureLoader().loadAsync(DIR + f));
-  const [hills, houses, orchard, trees, ground, lines] = await Promise.all([bin("hills.bin"), bin("houses.bin"), bin("orchard.bin"), bin("trees.bin"), img("ground.png"), img("lines.webp")]);
+  const [hills, houses, orchard, trees, vines, ground, lines] = await Promise.all([bin("hills.bin"), bin("houses.bin"), bin("orchard.bin"), bin("trees.bin"), bin("vines.bin"), img("ground.png"), img("lines.webp")]);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   let ratio = Math.min(window.devicePixelRatio, opts.small ? 1.75 : 2);
@@ -270,8 +272,8 @@ export async function makeScene(
     out.set([x, height(x, z) - 0.004, z], i * 3);
   };
   const share = opts.small ? 0.5 : 1;
-  const forest = (buf: ArrayBuffer, shape: THREE.BufferGeometry, blossom: number) => {
-    const v = new DataView(buf), n = Math.floor((buf.byteLength / 8) * share), at = new Float32Array(n * 3), t = new Float32Array(n * 4);
+  const forest = (buf: ArrayBuffer, shape: THREE.BufferGeometry, blossom: number, part = share) => {
+    const v = new DataView(buf), n = Math.floor((buf.byteLength / 8) * part), at = new Float32Array(n * 3), t = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) {
       const o = i * 8;
       place(v, o, at, i);
@@ -284,6 +286,7 @@ export async function makeScene(
   };
   forest(orchard, new THREE.OctahedronGeometry(1, opts.small ? 0 : 1), 1);
   forest(trees, new THREE.IcosahedronGeometry(1, 0), 0);
+  forest(vines, new THREE.IcosahedronGeometry(1, 0), 0, 1);
   {
     const v = new DataView(houses), n = houses.byteLength / 10, at = new Float32Array(n * 3), s = new Float32Array(n * 4), y = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) {

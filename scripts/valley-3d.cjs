@@ -65,7 +65,8 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
 
   const LAST = json(path.join(ROOT, "src/content/orchards-today.json")).orchards;
   const inside = (ring, x, y) => { let on = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) on = !on; } return on; };
-  const still = (lon, lat) => LAST.some((o) => o.rings.some((r) => inside(r, lon, lat)) && !o.holes.some((r) => inside(r, lon, lat)));
+  const VINES = json(path.join(ROOT, "src/content/orchards-today.json")).vineyards, vine = (lon, lat) => VINES.some((r) => inside(r, lon, lat));
+  const still = (lon, lat, old) => LAST.some((o) => (!old || o.old) && o.rings.some((r) => inside(r, lon, lat)) && !o.holes.some((r) => inside(r, lon, lat)));
 
   // The first survey on which each place is orchard, and the last; and the first on which it is built up.
   const cell = (lon, lat) => { const i = Math.floor(((lon - W0) / (E0 - W0)) * CW), j = Math.floor(((N0 - lat) / (N0 - S0)) * CH); return i < 0 || j < 0 || i >= CW || j >= CH ? -1 : j * CW + i; };
@@ -134,7 +135,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
       const a = (rnd(e.lon * 1e5, e.lat * 1e5, 8) - 0.5) * 0.9, u = Math.abs(p * Math.cos(a) + q * Math.sin(a)), v = Math.abs(q * Math.cos(a) - p * Math.sin(a)), g = 0.75 + 0.5 * rnd(e.lon * 1e5, e.lat * 1e5, 9);
       return Math.max(u * g, v / g) < r * (0.88 + 0.24 * rnd(Math.floor(lon * 1500), Math.floor(lat * 1900), 10));
     })((e.lon - lon) * KX, (e.lat - lat) * KY, Math.sqrt(Math.min(e.acres, 120) * 4047) * 0.42) && soon(x, y, 1953) > e.from + 8) { from = e.from; to = Math.max(from + 25, Math.min(1950, between(1915, 1950, wob(lon, lat, 60)), soon(x, y, 1953) - 1)); break; }
-    if (still(lon, lat)) { from = from || planted(lon, lat); to = 1986; }
+    if (still(lon, lat)) { if (still(lon, lat, true)) from = from || planted(lon, lat); to = 1986; }
     if (from) orch.push({ x, y, from: from + Math.round(2 * rnd(x, y, 5)), to, s: 0.85 + 0.3 * rnd(x, y, 6) });
   }
   // Woods of the 1953 survey, and scattered oaks on the open valley floor before the farms.
@@ -145,6 +146,16 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
     if (at(1953, c) === 2) wild.push({ x: X, y: Y, from: Y0, to: inRow ? inRow.from : floor && at(1973, c) === 3 ? Math.max(1955, soon(X, Y) - 1) : 2200, s, kind: sl > 0.22 && e > 260 ? 1 : 0 });
     else if (rnd(x, y, 14) < (floor ? 0.17 : 0.12)) wild.push({ x: X, y: Y, from: Y0, to: floor ? between(1848, 1882, rnd(x, y, 15)) : lastSeen(c) >= 0 ? planted(lon, lat) - 1 : Math.min(2200, soon(X, Y) - 1), s: s * 1.15, kind: 0 });
   }
+  // Vineyards of today, block by block as the state maps them. The rows are drawn along the slope, by guess.
+  const vines = [];
+  for (const r of VINES) {
+    const P = r.map(([a, b]) => [(a - W0) * KX, (b - S0) * KY]), mx = P.reduce((s, p) => s + p[0], 0) / P.length, my = P.reduce((s, p) => s + p[1], 0) / P.length, el = (x, y) => elev(W0 + x / KX, S0 + y / KY);
+    const step = Math.round(((((Math.atan2(el(mx, my + 40) - el(mx, my - 40), el(mx + 40, my) - el(mx - 40, my)) + Math.PI / 2) % Math.PI) + Math.PI) % Math.PI) / Math.PI * 32) % 32, a = (step / 32) * Math.PI, c = Math.cos(a), s = Math.sin(a);
+    const far = Math.max(...P.map(([x, y]) => Math.hypot(x - mx, y - my)));
+    for (let v = -Math.ceil(far / 9) * 9; v <= far; v += 9) for (let u = -Math.ceil(far / 11) * 11; u <= far; u += 11) { const x = mx + u * c - v * s, y = my + u * s + v * c; if (inside(P, x, y) && !barn(x, y)) vines.push({ x, y, from: 2005, to: 2200, s: 0.9 + 0.2 * rnd(x, y, 6), kind: 10 + step }); }
+  }
+  for (const t of wild) if (t.to > 1980 && vine(W0 + t.x / KX, S0 + t.y / KY)) t.to = 2005;
+  console.log("vine rows", vines.length);
   // Trees in gardens and along streets came with the houses.
   for (const b of blds) if (b.when > 1880 && rnd(b.x, b.y, 21) < 0.62) { const a = rnd(b.x, b.y, 22) * 6.28, r = Math.hypot(b.w, b.d) / 2 + 3; if (!still(W0 + (b.x + Math.cos(a) * r) / KX, S0 + (b.y + Math.sin(a) * r) / KY)) wild.push({ x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r, from: b.when + 4, to: 2200, s: 0.45 + 0.35 * rnd(b.x, b.y, 23), kind: 2 }); }
   console.log("orchard trees", orch.length, "other trees", wild.length);
@@ -156,7 +167,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
   fs.writeFileSync(path.join(OUT, "houses.bin"), pack(all, 10, (b, o, t) => { b.writeUInt16LE(U(t.x, WM), o); b.writeUInt16LE(U(t.y, HM), o + 2); b[o + 4] = B8(t.w * 3); b[o + 5] = B8(t.d * 3); b[o + 6] = B8((((t.a % Math.PI) + Math.PI) % Math.PI) / Math.PI * 255); b[o + 7] = B8(t.h * 10); b[o + 8] = enc(t.when); b[o + 9] = t.gone > 2030 ? 255 : enc(t.gone); }));
   const tree = (b, o, t) => { b.writeUInt16LE(U(t.x, WM), o); b.writeUInt16LE(U(t.y, HM), o + 2); b[o + 4] = enc(t.from); b[o + 5] = t.to > 2030 ? 255 : enc(t.to); b[o + 6] = B8(t.s * 150); b[o + 7] = t.kind || 0; };
   const mix = (l) => l.sort((a, b) => !!b.kept - !!a.kept || rnd(a.x, a.y, 32) - rnd(b.x, b.y, 32));
-  fs.writeFileSync(path.join(OUT, "orchard.bin"), pack(mix(orch), 8, tree)); fs.writeFileSync(path.join(OUT, "trees.bin"), pack(mix(wild), 8, tree));
+  fs.writeFileSync(path.join(OUT, "orchard.bin"), pack(mix(orch), 8, tree)); fs.writeFileSync(path.join(OUT, "trees.bin"), pack(mix(wild), 8, tree)); fs.writeFileSync(path.join(OUT, "vines.bin"), pack(vines, 8, tree));
 
   // Ground: when it was planted, cleared and built on; and how wooded it is.
   // Upper half: planted, cleared, built. Lower half: woods.
@@ -165,7 +176,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
     const c = j * CW + i, lon = W0 + ((i + 0.5) / CW) * (E0 - W0), lat = N0 - ((j + 0.5) / CH) * (N0 - S0), k = lastSeen(c), t = wob(lon, lat, 7); let built = 255, prev = 1945;
     for (const yr of steps) { const v = at(yr, c); if (v === 3) { built = enc(between(prev, yr, t)); break; } if (v !== 255) prev = yr; }
     px[c * 3] = k < 0 ? 255 : enc(planted(lon, lat)); px[c * 3 + 1] = k < 0 ? 0 : enc(between(...ends[k], t)); px[c * 3 + 2] = built;
-    if (still(lon, lat)) { px[c * 3] = enc(planted(lon, lat)); px[c * 3 + 1] = px[c * 3 + 2] = 255; }
+    if (still(lon, lat)) { px[c * 3] = enc(k >= 0 || still(lon, lat, true) ? planted(lon, lat) : 1977); px[c * 3 + 1] = px[c * 3 + 2] = 255; }
     const d = (CW * CH + c) * 3; px[d] = px[d + 1] = px[d + 2] = at(1953, c) === 2 ? 255 : 0;
   }
   await sharp(px, { raw: { width: CW, height: CH * 2, channels: 3 } }).png({ compressionLevel: 9 }).toFile(path.join(OUT, "ground.png"));

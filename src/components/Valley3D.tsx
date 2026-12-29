@@ -15,6 +15,8 @@ const START = 5; // 1920, in bloom
 export function Valley3D() {
   const host = useRef<HTMLDivElement>(null);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
+  const plate = useRef<HTMLParagraphElement>(null);
+  const now = useRef(0);
   const scene = useRef<Scene | null>(null);
   const [t, setT] = useState(START);
   const [playing, setPlaying] = useState(false);
@@ -24,6 +26,8 @@ export function Valley3D() {
 
   useEffect(() => {
     let dead = false;
+    // Names already drawn in this frame. A name that would cover one of them waits until the view is closer.
+    let taken: number[][] = [];
     (async () => {
       try {
         const { makeScene } = await import("./valley-scene");
@@ -38,12 +42,20 @@ export function Valley3D() {
             const el = labels.current[i];
             if (!el) return;
             el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
-            el.style.visibility = shown ? "visible" : "hidden";
+            const title = plate.current;
+            if (i === 0) taken = title ? [[title.offsetLeft, title.offsetTop, title.offsetLeft + title.offsetWidth, title.offsetTop + title.offsetHeight]] : [];
+            const half = el.offsetWidth / 2, box = [x - half - 3, y - el.offsetHeight, x + half + 3, y - 18], p = PLACES[i];
+            const live = shown && now.current >= p.from && now.current < p.to;
+            const free = live && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+            if (free) taken.push(box);
+            // Out of its years a name only fades, so leave it be.
+            el.style.visibility = shown && (free || !live) ? "visible" : "hidden";
           },
         });
         if (dead) return s.dispose();
         scene.current = s;
-        s.setYear(yearAt(START));
+        now.current = yearAt(START);
+        s.setYear(now.current);
         setLoad(1);
       } catch {
         if (!dead) setFailed(true);
@@ -56,7 +68,10 @@ export function Valley3D() {
     };
   }, []);
 
-  useEffect(() => scene.current?.setYear(yearAt(t)), [t]);
+  useEffect(() => {
+    now.current = yearAt(t);
+    scene.current?.setYear(now.current);
+  }, [t]);
 
   // Playing: about three seconds from stop to stop, with a rest on each.
   useEffect(() => {
@@ -120,7 +135,7 @@ export function Valley3D() {
             </span>
           ))}
         </div>
-        <p className="display pointer-events-none absolute left-3 top-3 rounded-sm bg-paper/90 px-4 py-2.5 text-[clamp(1.8rem,4.5vw,3.2rem)] leading-none tabular-nums text-ink sm:left-5 sm:top-5">{shown}</p>
+        <p ref={plate} className="display pointer-events-none absolute left-3 top-3 rounded-sm bg-paper/90 px-4 py-2.5 text-[clamp(1.8rem,4.5vw,3.2rem)] leading-none tabular-nums text-ink sm:left-5 sm:top-5">{shown}</p>
         {load === 1 && (
           <div className="absolute right-3 top-3 flex flex-col gap-2 sm:right-5 sm:top-5">
             <button type="button" aria-label="Move closer" onClick={() => scene.current?.zoom(0.7)} className={`${tool} h-11 w-11 !p-0 !text-[1.5rem] !leading-none !tracking-normal`}>+</button>
