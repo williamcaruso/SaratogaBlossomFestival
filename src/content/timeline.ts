@@ -103,6 +103,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9", scan: "the-pacific-1901-02-28-50-9" },
       { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12", scan: "the-pacific-1901-03-21-50-12" },
       { label: "Calisphere: 1901 program", url: "https://calisphere.org/item/ark:/13030/kt6n39q9xc/" },
+      { label: "Calisphere: the same sheet, listed there as 1918", url: "https://calisphere.org/item/41cdeae6d3f810894d88d3c85c57296b/" },
     ],
   },
   1902: {
@@ -388,7 +389,6 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     sources: [
       { label: "Oakland Tribune, Apr. 6, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-06", scan: "oakland-tribune-1918-04-06" },
       { label: "Oakland Tribune, Apr. 7, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-07", scan: "oakland-tribune-1918-04-07" },
-      { label: "Calisphere: 1918 program", url: "https://calisphere.org/item/41cdeae6d3f810894d88d3c85c57296b/" },
     ],
   },
   1919: {

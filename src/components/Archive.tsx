@@ -171,7 +171,9 @@ export function Archive() {
             </ul>
             <p data-reveal style={{ "--i": 2 } as CSSProperties} aria-hidden className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.86rem] text-ink-soft">
               <span className="flex items-center gap-2"><span className="h-3 w-3 bg-ink" /> In the archive</span>
-              <span className="flex items-center gap-2"><span className="h-3 w-3 border border-ink bg-paper" /> Known in a library</span>
+              {Object.keys(ELSEWHERE).length > 0 && (
+                <span className="flex items-center gap-2"><span className="h-3 w-3 border border-ink bg-paper" /> Known in a library</span>
+              )}
               <span className="flex items-center gap-2"><span className="h-3 w-3 border border-dashed border-ink-faint" /> Wanted</span>
             </p>
             <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">

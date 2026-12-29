@@ -3,9 +3,7 @@
  * `ELSEWHERE` are programs known to survive in a library but not yet here.
  */
 export const HELD = [1901, 1902, 1912, 1913];
-export const ELSEWHERE: Record<number, string> = {
-  1918: "A copy is catalogued on Calisphere",
-};
+export const ELSEWHERE: Record<number, string> = {};
 
 export const WANTED = {
   title: "Help us find the rest",
