@@ -10,11 +10,12 @@ const PROGRAMS: Source = { label: "Festival programs" };
 export const PEOPLE: Person[] = [
   {
     name: "Rev. Edwin Sidney Williams",
+    portrait: { src: "/archive/people/williams.jpg", w: 1198, h: 1500, alt: "Rev. Edwin Sidney Williams in old age, white-bearded, in a dark overcoat and a broad-brimmed hat that shades his eyes.", caption: "Edwin Sidney Williams, as Sunset magazine printed his portrait in May 1915 with an article titled “The Father of the Blossom Festival.”", credit: "Sunset, May 1915 · scanned by the Internet Archive" },
     role: "Founder · “Father of the Blossom Festival”",
     years: "1838–1918",
     featured: true,
     bio: "A Congregationalist minister known, from his initials, as “Everlasting Sunshine.” Born in Elizabeth, New Jersey, he studied at Yale and Oberlin, helped found Carleton College while a pastor in Minnesota, and settled in California around 1890. He conceived the festival at his home, Three Oaks, wrote each year's invitation in the church weekly The Pacific under the name “Aloha,” and held sunrise services on what is still called Sunshine Hill. In 1912 he calculated that the valley's eight million fruit trees carried a hundred billion blossoms, enough to pave a path five feet wide around the world. He was also an early member of the Sempervirens Club, which saved Big Basin. He met the village one last time at the wartime festival of April 1918 and died in San Francisco on November 11, the day of the Armistice.",
-    sources: [SHF, OVERLAND, { label: "The Pacific, Nov. 1918", url: "https://archive.org/details/pacific-san-francisco_1918-11_68_41", scan: "pacific-san-francisco-1918-11-68-41" }, { label: "Oberlin necrology, 1918–19", url: "https://archive.org/details/annualreports1918ober", scan: "annualreports1918ober" }, { label: "SHF newsletter, Jan. 2018", url: "https://www.saratogahistory.com/newsletters/2018_January.pdf" }],
+    sources: [SHF, OVERLAND, { label: "The Pacific, Nov. 1918", url: "https://archive.org/details/pacific-san-francisco_1918-11_68_41", scan: "pacific-san-francisco-1918-11-68-41" }, { label: "Sunset, May 1915", url: "https://archive.org/details/sim_sunset-central-west-edition_1915-05_34_5/page/n156" }, { label: "Oberlin necrology, 1918–19", url: "https://archive.org/details/annualreports1918ober", scan: "annualreports1918ober" }, { label: "SHF newsletter, Jan. 2018", url: "https://www.saratogahistory.com/newsletters/2018_January.pdf" }],
   },
   {
     name: "The Committee of 1900",
