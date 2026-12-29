@@ -156,9 +156,10 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Florence Cunningham",
+    portrait: { src: "/archive/people/cunningham.jpg", w: 169, h: 203, alt: "Oval studio portrait of Florence Cunningham as a young woman, in spectacles and a white blouse.", caption: "Florence Cunningham.", credit: "Saratoga Historical Foundation" },
     role: "Committee member, then historian",
     years: "Active 1912 · book 1967",
     bio: "“Miss Florence Cunningham” served on the Pageant and Reception committees in 1912. Half a century later she wrote Saratoga's First Hundred Years, the source of most of what is known about the festival.",
-    sources: [PROGRAMS, { label: "Saratoga's First Hundred Years", url: "https://archive.org/details/saratogasfirsthu0000cunn" }],
+    sources: [PROGRAMS, { label: "Saratoga's First Hundred Years", url: "https://archive.org/details/saratogasfirsthu0000cunn" }, { label: "Saratoga Historical Foundation: Florence Cunningham", url: "https://saratogahistory.com/florence-cunningham.html" }],
   },
 ];
