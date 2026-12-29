@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import META from "@/content/valley.json";
+import { eyeOf, makeFestival, placeOf, RADIUS, type Festival } from "./festival-scene";
 
 /** One unit is 100 metres. Heights are stretched so the hills read from above. */
 const M = 0.01;
@@ -17,6 +18,7 @@ const COMMON = /* glsl */ `
   uniform vec3 uSun;
   uniform vec3 uSky;
   uniform vec2 uFog;
+  uniform vec3 uHide; // a round of ground given over to the festival: x, z and radius
   float since(float y, float over) { return smoothstep(0.0, over, uYear - y); }
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -26,7 +28,14 @@ const COMMON = /* glsl */ `
 
 const GROUND_V = /* glsl */ `
   out vec2 vUv; out vec3 vN; out vec3 vP; out float vD;
-  void main() { vUv = uv; vN = normal; vP = position; vec4 m = modelViewMatrix * vec4(position, 1.0); vD = -m.z; gl_Position = projectionMatrix * m; }
+#ifdef PATCH
+  in vec2 own; out vec2 vOwn;
+#endif
+  void main() { vUv = uv; vN = normal; vP = position;
+#ifdef PATCH
+  vOwn = own; vP = (modelMatrix * vec4(position, 1.0)).xyz;
+#endif
+  vec4 m = modelViewMatrix * vec4(position, 1.0); vD = -m.z; gl_Position = projectionMatrix * m; }
 `;
 const GROUND_F = /* glsl */ `
   precision highp float;
@@ -34,7 +43,16 @@ const GROUND_F = /* glsl */ `
   uniform sampler2D uGround; uniform sampler2D uLines;
   in vec2 vUv; in vec3 vN; in vec3 vP; in float vD; out vec4 o;
   const float Y0 = ${META.y0.toFixed(1)};
+#ifdef PATCH
+  uniform sampler2D uPaint; uniform float uDark; in vec2 vOwn;
+#endif
   void main() {
+    float away = distance(vP.xz, uHide.xy);
+#ifdef PATCH
+    if (away > uHide.z) discard;
+#else
+    if (away < uHide.z - 0.14) discard;
+#endif
     vec3 n = normalize(vN);
     float steep = 1.0 - n.y, high = vP.y / ${(M * STRETCH).toFixed(5)};
     vec2 q = vP.xz;
@@ -46,6 +64,7 @@ const GROUND_F = /* glsl */ `
     float flat_ = (1.0 - smoothstep(0.02, 0.1, steep)) * (1.0 - smoothstep(130.0, 200.0, high));
     float mott = noise(q * 1.7) * 0.6 + noise(q * 7.0) * 0.4;
     vec3 grass = mix(vec3(0.56, 0.60, 0.31), vec3(0.72, 0.66, 0.38), mott);
+    if (uHide.z > 0.0) grass = mix(vec3(0.46, 0.62, 0.30), vec3(0.62, 0.72, 0.38), mott);
     vec3 forest = mix(vec3(0.19, 0.28, 0.17), vec3(0.28, 0.36, 0.21), mott);
     vec3 c = mix(grass, forest, wood * (0.35 + 0.65 * smoothstep(0.03, 0.16, steep)));
     // Grain, in fields, between the oaks and the orchards.
@@ -63,12 +82,20 @@ const GROUND_F = /* glsl */ `
     c = mix(c, floor_, orch);
     float built = g.b > 2004.0 ? 0.0 : since(g.b, 2.0);
     c = mix(c, mix(vec3(0.60, 0.61, 0.47), vec3(0.70, 0.68, 0.57), mott), built * 0.85);
+#ifdef PATCH
+    c = mix(c, c * (0.9 + 0.2 * noise(q * 90.0)) * (0.93 + 0.14 * noise(q * 330.0)), 1.0);
+    vec4 drawn = texture(uPaint, vOwn); c = mix(c, drawn.rgb / max(drawn.a, 0.001) * (0.96 + 0.08 * noise(q * 120.0)), drawn.a);
+#else
     vec4 l = texture(uLines, vUv);
     float ry = texelFetch(uLines, ivec2(vUv * vec2(textureSize(uLines, 0))), 0).g * 255.0 + Y0;
     vec3 way = mix(vec3(0.77, 0.67, 0.50), vec3(0.56, 0.54, 0.49), smoothstep(1912.0, 1935.0, uYear));
     c = mix(c, way, l.r * (ry > Y0 + 1.0 ? since(ry, 1.5) : 0.0));
     c = mix(c, vec3(0.24, 0.42, 0.44), l.b * 0.8);
+#endif
     float light = 0.52 + 0.62 * max(0.0, dot(n, uSun));
+#ifdef PATCH
+    light = min(light, 1.0) * uDark;
+#endif
     c *= light * mix(vec3(0.93, 0.97, 1.08), vec3(1.05, 1.01, 0.93), clamp(light - 0.4, 0.0, 1.0));
     o = vec4(pow(haze(c, vD), vec3(1.0)), 1.0);
   }
@@ -82,8 +109,9 @@ const TREE_V = /* glsl */ `
   void main() {
     float grown = smoothstep(0.0, uBlossom > 0.5 ? 9.0 : 14.0, uYear - aT.x + (aT.x < ${(META.y0 + 1).toFixed(1)} ? 20.0 : 0.0));
     float gone = aT.y > 2004.5 ? 0.0 : smoothstep(0.0, 1.2, uYear - aT.y);
-    float s = grown * (1.0 - gone) * aT.z * uBig;
-    if (uYear < aT.x || s < 0.02) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    // Near the festival the trees stand among people, so they shrink toward their true size.
+    float s = grown * (1.0 - gone) * aT.z * uBig * (uHide.z > 0.0 ? mix(0.5, 1.0, smoothstep(uHide.z, uHide.z * 4.0, distance(aAt.xz, uHide.xy))) : 1.0);
+    if (uYear < aT.x || s < 0.02 || distance(aAt.xz, uHide.xy) < uHide.z) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     float r = hash(aAt.xz);
     vec3 dim = uBlossom > 0.5 ? vec3(0.105, 0.088, 0.105) : aT.w > 1.5 ? vec3(0.07, 0.09, 0.07) : aT.w > 0.5 ? vec3(0.13, 0.27, 0.13) : vec3(0.16, 0.13, 0.16);
     vec3 p = position; p.y = p.y * 0.5 + 0.5;
@@ -101,9 +129,9 @@ const HOUSE_V = /* glsl */ `
   in vec3 aAt; in vec4 aS; in vec2 aY; in float roof;
   out vec3 vC; out float vD; out float vL;
   void main() {
-    float old = aY.y > 2004.5 ? 1.0 : 1.35;
+    float old = uHide.z > 0.0 ? 0.72 : aY.y > 2004.5 ? 1.0 : 1.35;
     float up = smoothstep(0.0, 1.4, uYear - aY.x) * (aY.y > 2004.5 ? 1.0 : 1.0 - smoothstep(0.0, 1.0, uYear - aY.y));
-    if (up < 0.01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    if (up < 0.01 || distance(aAt.xz, uHide.xy) < uHide.z * 0.29) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     float big = step(0.055, aS.x * aS.y), r = hash(aAt.xz);
     vec3 p = position; float ridge = p.y > 1.0 ? 1.0 : 0.0;
     p.y = min(p.y, 1.0) * aS.z * mix(0.72, 1.0, big) + ridge * mix(0.028, 0.0, big);
@@ -130,6 +158,14 @@ export type Scene = {
   fly: (i: number, now?: boolean) => void;
   zoom: (by: number) => void;
   wheel: (on: boolean) => void;
+  /** Stages the festival of a year and goes there, or clears it away. */
+  festival: (year: number | null) => void;
+  /** Glides to a point between two views. */
+  glide: (a: View, b: View, t: number) => void;
+  /** Lets the visitor turn the land, or leaves the pointer to the page. */
+  hold: (on: boolean) => void;
+  /** Sways gently when left alone. */
+  drift: (on: boolean) => void;
   dispose: () => void;
 };
 
@@ -173,6 +209,7 @@ export async function makeScene(
     uSun: { value: new THREE.Vector3(0.62, 0.6, 0.5).normalize() },
     uSky: { value: new THREE.Vector3(sky.r, sky.g, sky.b).set(0.875, 0.902, 0.886) },
     uFog: { value: new THREE.Vector2(55, 175) },
+    uHide: { value: new THREE.Vector3(0, 0, 0) },
   };
   const mat = (vertexShader: string, fragmentShader: string, more: Record<string, THREE.IUniform> = {}) =>
     new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader, fragmentShader, uniforms: { ...shared, ...more } });
@@ -283,6 +320,7 @@ export async function makeScene(
   // On a touch screen an up-and-down swipe still scrolls the page; sideways turns the land, two fingers do the rest.
   if (opts.small) renderer.domElement.style.touchAction = "pan-y";
   const spot = (p: readonly [number, number, number]) => new THREE.Vector3((p[0] - META.west) * KX * M - W / 2, p[2] * M * STRETCH, D / 2 - (p[1] - META.south) * KY * M);
+  let goal: { p: THREE.Vector3; t: THREE.Vector3 } | null = null, sway = false, fest: Festival | null = null, on = false, spotted = "";
   let trip: { a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; d: THREE.Vector3; t: number } | null = null;
   let dirty = 3;
   const pull = () => (cam.aspect < 0.9 ? 1.45 : 1);
@@ -291,13 +329,16 @@ export async function makeScene(
     if (now || opts.still) { cam.position.copy(from); ctl.target.copy(to); ctl.update(); trip = null; dirty = 3; return; }
     trip = { a: cam.position.clone(), b: from, c: ctl.target.clone(), d: to, t: 0 };
   };
-  ctl.addEventListener("start", () => (trip = null));
+  ctl.addEventListener("start", () => { trip = null; goal = null; });
   ctl.addEventListener("change", () => (dirty = 2));
+  /** At the festival the panel covers the foot of the picture, so the middle of the scene is moved up. */
+  const frame = () => { const w = host.clientWidth, h = host.clientHeight; if (on) cam.setViewOffset(w, h, 0, Math.round(h * (cam.aspect < 0.9 ? 0.16 : 0.13)), w, h); else cam.clearViewOffset(); };
   const size = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h);
     cam.aspect = w / h;
+    frame();
     cam.updateProjectionMatrix();
     shared.uFog.value.set(55, 175).multiplyScalar(pull());
     dirty = 3;
@@ -311,6 +352,7 @@ export async function makeScene(
   io.observe(host);
 
   const marks = opts.places.map((p) => { const v = spot([p.lon, p.lat, 0]); v.y = height(v.x, v.z) + 0.55; return v; });
+  const up = new THREE.Vector3(0, 1, 0);
   let raf = 0, last = performance.now(), slow = 0;
   const tmp = new THREE.Vector3();
   const tick = (t: number) => {
@@ -318,6 +360,14 @@ export async function makeScene(
     const dt = Math.min(0.1, (t - last) / 1000);
     last = t;
     if (!seen) return;
+    if (fest && on && fest.update(t / 1000, dt)) dirty = 2;
+    if (goal) {
+      const k = opts.still ? 1 : 1 - Math.exp(-dt * 3.2), to = goal.p.clone();
+      if (sway && !opts.still) to.sub(goal.t).applyAxisAngle(up, Math.sin(t / 9000) * 0.16).add(goal.t);
+      if (cam.position.distanceToSquared(to) + ctl.target.distanceToSquared(goal.t) > 1e-7) dirty = 2;
+      cam.position.lerp(to, k);
+      ctl.target.lerp(goal.t, k);
+    }
     if (trip) {
       trip.t = Math.min(1, trip.t + dt / 2.2);
       const k = trip.t < 0.5 ? 4 * trip.t ** 3 : 1 - (-2 * trip.t + 2) ** 3 / 2;
@@ -330,8 +380,10 @@ export async function makeScene(
     // Stay above the ground, and over the model.
     ctl.target.x = Math.max(-W / 2, Math.min(W / 2, ctl.target.x));
     ctl.target.z = Math.max(-D / 2, Math.min(D / 2, ctl.target.z));
-    const under = height(cam.position.x, cam.position.z) + 0.6;
+    const under = height(cam.position.x, cam.position.z) + (on ? 0.07 : 0.6);
     if (cam.position.y < under) cam.position.y = under;
+    const near = Math.max(0.03, Math.min(0.2, cam.position.distanceTo(ctl.target) * 0.05));
+    if (Math.abs(near - cam.near) > 0.004) { cam.near = near; cam.updateProjectionMatrix(); }
     if (dirty <= 0) return;
     dirty--;
     renderer.render(scene, cam);
@@ -342,7 +394,7 @@ export async function makeScene(
     if (slow > 14) {
       slow = 0;
       if (ratio > 1) renderer.setPixelRatio((ratio = Math.max(1, ratio * 0.75)));
-      else for (const m of meshes.slice(0, 2)) m.g.instanceCount = Math.max(m.n * 0.35, m.g.instanceCount * 0.8) | 0;
+      else if (!on) for (const m of meshes.slice(0, 2)) m.g.instanceCount = Math.max(m.n * 0.35, m.g.instanceCount * 0.8) | 0;
     }
   };
   raf = requestAnimationFrame(tick);
@@ -351,12 +403,43 @@ export async function makeScene(
     setYear: (y) => { shared.uYear.value = y; dirty = 2; },
     fly,
     zoom: (by) => { trip = null; const d = cam.position.clone().sub(ctl.target); d.setLength(Math.max(ctl.minDistance, Math.min(ctl.maxDistance, d.length() * by))); cam.position.copy(ctl.target).add(d); dirty = 3; },
-    wheel: (on) => { ctl.enableZoom = on; },
+    wheel: (v) => { ctl.enableZoom = v; },
+    hold: (v) => { ctl.enabled = v; renderer.domElement.style.touchAction = "pan-y"; },
+    drift: (v) => { sway = v; },
+    glide: (a, b, t) => {
+      const mix = (p: readonly [number, number, number], q: readonly [number, number, number]) => spot(p).lerp(spot(q), t), to = mix(a.at, b.at);
+      goal = { p: mix(a.from, b.from).sub(to).multiplyScalar(pull()).add(to), t: to };
+      trip = null; dirty = 2;
+    },
+    festival: (year) => {
+      if (year === null) {
+        if (on) { on = false; spotted = ""; scene.remove(fest!.group); shared.uHide.value.z = 0; ctl.minDistance = 3; frame(); dirty = 3; }
+        return;
+      }
+      fest ??= makeFestival({ common: COMMON, shared, flat: FLAT_F, ground: GROUND_F, groundVert: GROUND_V, textures: { uGround: { value: ground }, uLines: { value: lines } }, M, stretch: STRETCH, W, D, world: (lon, lat) => { const v = spot([lon, lat, 0]); return [v.x, v.z]; }, height, orchard, trees, y0: META.y0, small: opts.small, still: opts.still });
+      if (!on) scene.add(fest.group);
+      if (!on) { on = true; frame(); }
+      fest.show(year);
+      shared.uYear.value = year;
+      const g = fest.site(), at = placeOf(g), c = spot([at.lon, at.lat, 0]);
+      c.y = height(c.x, c.z);
+      shared.uHide.value.set(c.x, c.z, RADIUS * M);
+      ctl.minDistance = 0.35;
+      if (g !== spotted) {
+        spotted = g;
+        const a = eyeOf(g), far = cam.aspect < 0.9 ? 1.3 : 0.98;
+        c.y += 0.05;
+        goal = { t: c, p: new THREE.Vector3(c.x + Math.cos(a) * far, c.y + 0.235 * (far / 0.98), c.z + Math.sin(a) * far) };
+        trip = null;
+      }
+      dirty = 3;
+    },
     dispose: () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
       ctl.dispose();
+      fest?.dispose();
       scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); } });
       ground.dispose();
       lines.dispose();
