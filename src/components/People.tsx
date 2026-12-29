@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { Zoomable } from "./Lightbox";
 import type { CSSProperties } from "react";
 import { SourceList } from "./SourceList";
 import { PEOPLE, ROLLS } from "@/content/people";
@@ -57,6 +59,20 @@ function Card({ p, i }: { p: Person; i: number }) {
   return (
     <Reveal as="article" className="group flex gap-5" margin="0px 0px -10% 0px">
       <div>
+        {p.portrait && (
+          <Zoomable plates={[p.portrait]} label={`View the photograph of ${p.name}`} className="mb-4 w-28">
+            <span data-reveal="image" className="block aspect-[4/5] overflow-hidden bg-paper-deep">
+              <Image
+                src={p.portrait.src}
+                width={p.portrait.w}
+                height={p.portrait.h}
+                alt={p.portrait.alt}
+                sizes="112px"
+                className="h-full w-full object-cover object-top"
+              />
+            </span>
+          </Zoomable>
+        )}
         <p data-reveal style={{ "--i": (i % 3) + 1 } as CSSProperties} className="label text-blossom-ink">
           {p.role}
         </p>

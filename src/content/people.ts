@@ -81,6 +81,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Senator James D. Phelan",
+    portrait: { src: "/archive/people/phelan.jpg", w: 960, h: 1178, alt: "Studio portrait of James D. Phelan, seated, in a dark suit.", caption: "James D. Phelan, photographed in Washington.", credit: "Harris & Ewing · Library of Congress (LCCN 2016858165) · public domain" },
     role: "Vice-president, 1912",
     years: "1861–1930",
     bio: "Former mayor of San Francisco and future U.S. senator, who built Villa Montalvo above Saratoga in 1912. That year's program lists him as a vice-president of the Improvement Association and names him on the afternoon's platform.",
@@ -95,6 +96,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Gov. Hiram Johnson",
+    portrait: { src: "/archive/people/johnson.jpg", w: 960, h: 1187, alt: "Studio portrait of Hiram Johnson.", caption: "Hiram W. Johnson.", credit: "Harris & Ewing · Library of Congress, via Wikimedia Commons · public domain" },
     role: "Orator, 1914",
     years: "1914",
     bio: "The Governor of California came as honored guest of the fifteenth festival and delivered the oration.",
@@ -109,6 +111,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Alfred Hertz",
+    portrait: { src: "/archive/people/hertz.jpg", w: 960, h: 1261, alt: "Studio portrait of the conductor Alfred Hertz as a younger man, bearded, in 1904.", caption: "Alfred Hertz in 1904, twenty-two years before he conducted at Saratoga.", credit: "Aimé Dupont, 1904 · Digital Commonwealth, via Wikimedia Commons · public domain" },
     role: "Conductor, 1926",
     years: "1926",
     bio: "Brought the San Francisco Symphony Orchestra to play in the natural amphitheater on Saratoga Avenue: “probably the high point” of the festival's history.",
@@ -123,6 +126,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Lillian Fontaine",
+    portrait: { src: "/archive/people/fontaine.jpg", w: 459, h: 562, alt: "Lilian Fontaine seated with her two young daughters, Joan and Olivia.", caption: "Lilian Fontaine with her daughters, Joan and Olivia, about 1922.", credit: "Photographer unknown, about 1922 · Wikimedia Commons · public domain" },
     role: "Director of the festival dances",
     years: "Active 1927",
     bio: "“Mrs. George Fontaine is in charge of the dances,” reported the papers in 1927, when pageants were “an innovation” at the festival. A Foothill Club member, she was the mother of Olivia de Havilland and Joan Fontaine. The National Register form for the clubhouse says her daughters often starred in what she directed; we have not yet found a newspaper that names them on the festival stage.",
@@ -130,6 +134,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Earl Towner",
+    portrait: { src: "/archive/people/towner.jpg", w: 360, h: 545, alt: "Two men standing among orchard trees: Alfred Hertz, bearded, on the left and Earl Towner, in spectacles and a bow tie, on the right.", caption: "Earl Towner (right) with Alfred Hertz at Saratoga, 1926, “a photograph especially taken for Musical America.”", credit: "Musical America, April 10, 1926 · scanned by the Internet Archive · detail" },
     role: "Composer and conductor",
     years: "Active 1925–1926",
     bio: "Wrote the festival its own music: the cantata “The Promise of Spring” in 1925, and “Out of the West,” first performed at the 1926 festival on the same program as the San Francisco Symphony.",

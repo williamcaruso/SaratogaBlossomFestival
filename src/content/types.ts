@@ -46,6 +46,8 @@ export type Person = {
   role: string;
   years: string;
   bio: string;
+  /** A genuine likeness only: a photograph of the person, with its source. */
+  portrait?: { src: string; w: number; h: number; alt: string; caption: string; credit: string };
   featured?: boolean;
   sources?: Source[];
 };
