@@ -9,8 +9,8 @@ export const ELSEWHERE: Record<number, string> = {
 };
 
 export const WANTED = {
-  title: "Help us find the other thirty-nine",
-  lede: "The festival printed a program every spring for forty-two years. We hold three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
+  title: "Help us find the rest",
+  lede: "The festival ran for forty-two springs. We hold the programs of three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
   asks: [
     { title: "Programs", body: "Any year, any condition. A phone photograph of each page is enough to start." },
     { title: "Photographs & film", body: "Snapshots, postcards, home movies. Tell us who is in them if you know." },
