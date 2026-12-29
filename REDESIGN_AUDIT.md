@@ -4,7 +4,7 @@ Branch `redesign-editorial`, taken from `main` at `a803a24`. No design or copy h
 
 ## 1. Baseline
 
-Screenshots at 1440, 1024 and 390 px for all four pages are in `docs/redesign/baseline/` (33 images: every first screen, each homepage gallery, the stat row, and two "instant" captures showing what a reader sees on arrival before the fade finishes).
+Screenshots at 1440, 1024 and 390 px for all four pages are in `docs/redesign/baseline/` (32 images: every first screen, each homepage gallery, the stat row, and two "instant" captures showing what a reader sees on arrival before the fade finishes).
 
 | Page | Height at 1440 | Height at 390 | Sideways overflow |
 |---|---|---|---|
