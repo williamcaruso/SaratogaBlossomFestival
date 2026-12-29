@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ExpressionSpecification, Map as MlMap } from "maplibre-gl";
 import OUTLINES_JSON from "@/content/orchard-outlines.json";
 import { partsOf, type Overlay } from "@/content/overlays";
+import COUNTS from "@/content/lots-counts.json";
 
 /** Boundaries traced from an owners\u2019 map, by orchard name. */
 const OUTLINES = OUTLINES_JSON as Record<string, { ring: number[][]; map: string; label: string }>;
@@ -32,6 +33,25 @@ function ring(lon: number, lat: number, acres: number): GeoJSON.Feature {
 }
 const NOTHING: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
+/** One letter per lot, read off the 1953 survey map; and how many surveys running still show it as orchard. */
+type Land = { years: number[]; ground: string; last: string; owners: { label: string; ring: number[][] }[] };
+const GROUND: Record<string, string> = {
+  o: "The 1953 survey map prints orchard over this lot",
+  e: "The 1953 survey map prints orchard over part of this lot",
+  w: "The 1953 survey map prints woods or brush here",
+  n: "The 1953 survey map prints no orchard here: open ground, buildings or a field",
+  b: "This was already a built-up part of town on the 1953 survey map",
+};
+const inRing = (r: number[][], x: number, y: number) => {
+  let k = false;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [a, b] = r[i];
+    const [c, d] = r[j];
+    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) k = !k;
+  }
+  return k;
+};
+
 const GROUPS = [
   ["owners", "Owners\u2019 maps, with the name on every parcel"],
   ["survey", "Government survey maps"],
@@ -54,10 +74,15 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [which, setWhich] = useState<string | null>("1914");
+  const [which, setWhich] = useState<string | null>(null);
   const [opacity, setOpacity] = useState(0.75);
   const [lots, setLots] = useState(false);
   const [sections, setSections] = useState(false);
+  const [plots, setPlots] = useState(true);
+  const [year, setYear] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [plotsReady, setPlotsReady] = useState(false);
+  const land = useRef<Land | null>(null);
   const [pins, setPins] = useState(true);
   const [base, setBase] = useState<"photo" | "topo">("photo");
   const lotsLoaded = useRef(false);
@@ -115,6 +140,16 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
             layout: { visibility: "none" },
             paint: { "line-color": "#ffd23f", "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.3, 16, 1.4], "line-opacity": 0.9 },
           });
+          m.addSource("plots", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+          m.addLayer(
+            {
+              id: "plots",
+              type: "fill",
+              source: "plots",
+              paint: { "fill-color": "#f0709a", "fill-opacity": 0, "fill-outline-color": "rgba(255,255,255,0.35)" },
+            },
+            "lots",
+          );
           m.addSource("sections", { type: "geojson", data: "/archive/maps/sections.json" });
           m.addLayer({
             id: "sections",
@@ -219,6 +254,50 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
               [o.pin.lon, o.pin.lat],
             );
           };
+          // Any lot can be asked what it was, unless a named orchard's marker was meant.
+          m.on("click", "plots", (e) => {
+            if (!m || !land.current || m.queryRenderedFeatures(e.point, { layers: ["orchards"] }).length) return;
+            const f = e.features?.[0];
+            if (!f) return;
+            const { ground, last } = f.properties as { ground: string; last: number };
+            const ys = land.current.years;
+            const { lng, lat } = e.lngLat;
+            const names = [
+              ...Object.entries(OUTLINES).filter(([, o]) => inRing(o.ring, lng, lat)).map(([name, o]) => ({ name, label: o.label, map: o.map })),
+              ...land.current.owners.filter((o) => inRing(o.ring, lng, lat)).map((o) => ({ name: "", label: o.label, map: "1914" })),
+            ].sort((a, b) => a.map.localeCompare(b.map));
+            const then =
+              last === 0 ? "" : last === ys.length ? `It is still orchard on the ${ys[last - 1]} sheet.` : last > 1 ? `Still orchard on the ${ys[last - 1]} sheet; gone from the ${ys[last]} one.` : `By the ${ys[1]} sheet the orchard is gone.`;
+            popup?.remove();
+            m.setFilter("orchard-on", ["==", ["get", "name"], ""]);
+            extent({ type: "Feature", properties: {}, geometry: f.geometry });
+            m.setPaintProperty("extent", "line-dasharray", [1, 0]);
+            popup = new ml.Popup({ maxWidth: "300px", focusAfterOpen: false })
+              .setLngLat(e.lngLat)
+              .setHTML(
+                `<strong style="font-size:1.05rem">${last ? "This was an orchard" : ground === "w" ? "Woods or brush in 1953" : "No orchard on the 1953 map"}</strong>` +
+                  `<p style="margin:.5em 0 0">${GROUND[ground] ?? "The 1953 survey map does not cover this lot"}. ${then}</p>` +
+                  (names.length
+                    ? `<p style="margin:.6em 0 0"><b>Whose land it was</b></p><ul style="margin:.2em 0 0;padding:0;list-style:none">` +
+                      names
+                        .map((n) => `<li style="margin-top:.25em">${esc(n.map)}: ${n.name ? `<a href="#${orchardSlug(n.name)}" data-orchard="${esc(n.name)}" style="color:#9c2f55;text-decoration:underline">${esc(n.name)}</a>` : `lettered \u201c${esc(n.label)}\u201d`}</li>`)
+                        .join("") +
+                      `</ul>`
+                    : "") +
+                  `<p style="margin:.6em 0 0;font-size:.85em;opacity:.75">Read off the map by computer, so lots at an orchard\u2019s edge may be wrong.${names.length ? " Owners\u2019 outlines are traced by hand and approximate." : ""}</p>`,
+              )
+              .addTo(m);
+            const mine = popup;
+            popup.on("close", () => popup === mine && m?.getSource("extent") && extent(null));
+            popup.getElement()?.querySelectorAll<HTMLElement>("a[data-orchard]").forEach((a) =>
+              a.addEventListener("click", (ev) => {
+                ev.preventDefault();
+                window.dispatchEvent(new CustomEvent("orchard:open", { detail: a.dataset.orchard }));
+              }),
+            );
+          });
+          m.on("mouseenter", "plots", () => m && (m.getCanvas().style.cursor = "pointer"));
+          m.on("mouseleave", "plots", () => m && (m.getCanvas().style.cursor = ""));
           m.on("mouseenter", "orchards", () => m && (m.getCanvas().style.cursor = "pointer"));
           m.on("mouseleave", "orchards", () => m && (m.getCanvas().style.cursor = ""));
           map.current = m;
@@ -272,10 +351,61 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
     }
   }, [ready, which, opacity, lots, sections, pins, base, overlays]);
 
+  // The lots are a large file: fetched once, when the map is near the screen.
+  useEffect(() => {
+    const m = map.current;
+    const el = box.current;
+    if (!ready || !m || !el || !plots || land.current) return;
+    const io = new IntersectionObserver(
+      async ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        try {
+          const [a, b] = await Promise.all(["lots-today", "lots-land"].map((f) => fetch(`/archive/maps/${f}.json`).then((r) => r.json())));
+          if (map.current !== m) return;
+          const rings = (a as GeoJSON.FeatureCollection<GeoJSON.MultiLineString>).features.flatMap((f) => f.geometry.coordinates);
+          land.current = b as Land;
+          (m.getSource("plots") as unknown as { setData: (d: GeoJSON.FeatureCollection) => void }).setData({
+            type: "FeatureCollection",
+            features: rings.map((ring, i) => ({
+              type: "Feature",
+              properties: { ground: land.current!.ground[i], last: Number(land.current!.last[i]) },
+              geometry: { type: "Polygon", coordinates: [ring] },
+            })),
+          });
+          setPlotsReady(true);
+        } catch {
+          setPlots(false);
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready, plots]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    m.setLayoutProperty("plots", "visibility", plots ? "visible" : "none");
+    const standing: ExpressionSpecification = [">", ["get", "last"], year];
+    m.setPaintProperty("plots", "fill-color", ["case", standing, "#f0709a", "#efe3cf"]);
+    m.setPaintProperty("plots", "fill-opacity", ["case", standing, which ? 0.4 : 0.62, [">", ["get", "last"], 0], which ? 0.15 : 0.4, 0]);
+  }, [ready, plots, year, which]);
+
+  // Play the four surveys through, one after another, and stop on the last.
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => (year < COUNTS.years.length - 1 ? setYear(year + 1) : setPlaying(false)), 1500);
+    return () => clearTimeout(t);
+  }, [playing, year]);
+
   const current = overlays.find((o) => o.id === which);
   /** Choose a sheet and, when it lies off screen, move the map to it. */
   const pick = (o: (typeof overlays)[number]) => {
     setWhich(o.id);
+    // The buttons sit under the map: bring it back into view to show the change.
+    box.current?.scrollIntoView({ block: "center", behavior: document.documentElement.classList.contains("still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     const m = map.current;
     if (!m) return;
     const all = partsOf(o).flatMap((p) => p.corners);
@@ -300,7 +430,98 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
 
   return (
     <div>
-      <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="border-t border-rule py-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div aria-live="polite">
+            <p className="label text-ink-faint">Today&rsquo;s lots that were orchard in {COUNTS.years[year]}</p>
+            <p className="display mt-1 text-[clamp(2.6rem,6vw,4.4rem)] leading-none tabular-nums text-blossom-ink">
+              {COUNTS.orchard[year].toLocaleString("en-US")}{" "}
+              <span className="ml-1 text-[0.32em] text-ink-faint">of {COUNTS.total.toLocaleString("en-US")}</span>
+            </p>
+          </div>
+          <div role="group" aria-label="Year of the survey map" className="flex flex-wrap items-center gap-2">
+            {COUNTS.years.map((y, i) => (
+              <button
+                key={y}
+                type="button"
+                aria-pressed={plots && year === i}
+                onClick={() => {
+                  setPlaying(false);
+                  setPlots(true);
+                  setYear(i);
+                }}
+                className={`display rounded-full border px-4 py-2 text-[1.1rem] leading-none tabular-nums transition-colors duration-300 ${plots && year === i ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink hover:text-ink"}`}
+              >
+                {y}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                if (playing) return setPlaying(false);
+                setPlots(true);
+                setYear(0);
+                setPlaying(true);
+              }}
+              className="label rounded-full border border-blossom-deep/60 px-4 py-2.5 text-blossom-ink transition-colors duration-300 hover:bg-blossom/15"
+            >
+              {playing ? "Stop" : "Watch them go"}
+            </button>
+          </div>
+        </div>
+        <div aria-hidden className="mt-5 h-2 overflow-hidden rounded-full bg-rule/60">
+          <div className="h-full rounded-full bg-[#f0709a] transition-[width] duration-1000 ease-[var(--ease-bloom)] motion-reduce:transition-none" style={{ width: `${(COUNTS.orchard[year] / COUNTS.total) * 100}%` }} />
+        </div>
+        <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
+          Pink lots were still orchard; cream ones had been. Tap any lot to ask what it was. Not every plot was orchard: in 1953 about{" "}
+          {COUNTS.woods.toLocaleString("en-US")} were woods or brush, and others were already village, houses or open fields. Some of those had been orchard before.
+        </p>
+      </div>
+      <div className="bleed relative mt-4 h-[72svh] min-h-[420px] border-y border-rule bg-[#ddd6c8] sm:border">
+        <div ref={box} role="application" aria-label="Interactive map of Saratoga with historic maps laid over the present day" className="h-full w-full" />
+        {failed && (
+          <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-ink-soft">
+            The interactive map could not start in this browser. The same maps are in the viewer below.
+          </p>
+        )}
+      </div>
+
+      <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
+        {current ? (
+          <>
+            <strong className="font-medium text-ink">{current.year}:</strong> {current.label}. {current.fit}{" "}
+            {pins && `Pink markers are orchards on record around ${current.year}; white ones have no record for that year.`}
+          </>
+        ) : (
+          "Today from the air. Choose a year to lay an old map over it."
+        )}{" "}
+        On a phone, use two fingers to move the map.
+      </p>
+
+      <div className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+        <label className={check}>
+          <input type="checkbox" checked={plots} onChange={(e) => setPlots(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Every lot that was orchard{plots && ready && !plotsReady ? " (loading…)" : ""}
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Orchards we can place
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={lots} onChange={(e) => setLots(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Lot lines today
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={sections} onChange={(e) => setSections(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Survey sections (one mile square)
+        </label>
+        <label className={check}>
+          <input type="checkbox" checked={base === "topo"} onChange={(e) => setBase(e.target.checked ? "topo" : "photo")} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Street map instead of aerial photo
+        </label>
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <fieldset>
           <legend className="label text-ink-faint">Lay an old map over today</legend>
           {GROUPS.map(([g, name]) => {
@@ -338,46 +559,6 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
           />
         </label>
       </div>
-
-      <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
-        <label className={check}>
-          <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Orchards we can place
-        </label>
-        <label className={check}>
-          <input type="checkbox" checked={lots} onChange={(e) => setLots(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Lot lines today
-        </label>
-        <label className={check}>
-          <input type="checkbox" checked={sections} onChange={(e) => setSections(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Survey sections (one mile square)
-        </label>
-        <label className={check}>
-          <input type="checkbox" checked={base === "topo"} onChange={(e) => setBase(e.target.checked ? "topo" : "photo")} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Street map instead of aerial photo
-        </label>
-      </div>
-
-      <div className="bleed relative mt-4 h-[72svh] min-h-[420px] border-y border-rule bg-[#ddd6c8] sm:border">
-        <div ref={box} role="application" aria-label="Interactive map of Saratoga with historic maps laid over the present day" className="h-full w-full" />
-        {failed && (
-          <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-ink-soft">
-            The interactive map could not start in this browser. The same maps are in the viewer below.
-          </p>
-        )}
-      </div>
-
-      <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
-        {current ? (
-          <>
-            <strong className="font-medium text-ink">{current.year}:</strong> {current.label}. {current.fit}{" "}
-            {pins && `Pink markers are orchards on record around ${current.year}; white ones have no record for that year.`}
-          </>
-        ) : (
-          "Today from the air. Choose a year to lay an old map over it."
-        )}{" "}
-        On a phone, use two fingers to move the map.
-      </p>
     </div>
   );
 }

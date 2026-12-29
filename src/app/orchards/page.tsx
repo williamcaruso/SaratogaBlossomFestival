@@ -59,14 +59,12 @@ export default function OrchardsPage() {
             Then, over now
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
-            {OVERLAYS.length} old maps, from {OVERLAYS[0].year} to {OVERLAYS[OVERLAYS.length - 1].year}, have been lined up
-            with the ground as it is today, from Skyline down to Los Gatos, Campbell and the
-            edge of San Jos&eacute;. Fade one in over the present-day aerial photograph, switch on
-            today&rsquo;s lot lines, and see whose orchard a street now runs through. The
-            owners&rsquo; maps print each name and boundary; the government survey maps show
-            the orchards themselves, in green from 1940, giving way to streets sheet by
-            sheet. Tap a pink marker for what an orchard grew, and follow it down to the
-            registry for the sources.
+            Start with the ground itself. The government surveyors printed orchards as
+            rows of green dots, so each of today&rsquo;s lots can be checked against their
+            maps: which stood in an orchard in 1953, and which still did in 1961, 1968 and
+            1973. Then lay any of {OVERLAYS.length} old maps, from {OVERLAYS[0].year} to {OVERLAYS[OVERLAYS.length - 1].year}, over
+            the present day to see whose land it was. Tap a pink marker for what a named
+            orchard grew, and follow it down to the registry for the sources.
           </p>
           <div className="mt-8">
             <InteractiveMap overlays={OVERLAYS} orchards={entries} />
