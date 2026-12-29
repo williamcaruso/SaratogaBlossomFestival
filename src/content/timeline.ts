@@ -89,7 +89,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "The Improvement Association “voted unanimously to invite our friends about the Bay to another Blossom Festival. The memory of our first experiment last year is very pleasant.” Williams was plain about the purpose: “The leading motive in this Blossom Festival is religious.”",
       "The day was sunny. “Our county papers claimed an attendance of thousands,” more than 150 came down from the cities, athletes from Stanford and Santa Clara competed, and the books balanced.",
       "The printed program survives. Guests were welcomed at the school house at 11:30 and dined at Kane's Hall at noon, with lunches at Cloud's Hall. Music and speaking followed at one o'clock, athletics at two, and the “farewell to the guests” at 2:30. The village kept the evening for itself, with an entertainment at Kane's Hall by the school children and the Congregational Sunday School Orchestra.",
-      "Someone who went wrote the date in pencil on their copy: “Mar. 14 – 1901.” The Pacific's reports put the festival on Friday, March 15. We have not yet settled which is right.",
+      "Someone who went wrote the date in pencil on their copy: “Mar. 14 – 1901.” The newspapers settle it as the 15th. “Saratoga's second annual blossom fete to-day was a grand success,” the San Francisco Call's report from San Jose said on Friday, March 15. “Two thousand persons, including a large delegation from San Francisco and Oakland, visited the little village.”",
     ],
     people: [
       { role: "President", names: "“Our President Pendleton,” of the Improvement Association" },
@@ -98,7 +98,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Address", names: "C. W. Wooster, of San Jose" },
     ],
     program: "1901",
-    sources: [
+    sources: [{ label: "San Francisco Call, Mar. 16, 1901, p. 3", url: "https://www.loc.gov/resource/sn85066387/1901-03-16/ed-1/?sp=3" }, 
       { label: "San José Public Library, California Room: program sheet, catalogued as March 1918", url: "https://digitalcollections.sjlibrary.org/digital/collection/sjplephemer/id/25/rec/1" },
       { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9", scan: "the-pacific-1901-02-28-50-9" },
       { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12", scan: "the-pacific-1901-03-21-50-12" },
@@ -138,7 +138,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     facts: [
       { label: "Fare", value: "$2.00 round trip on the 8:15 narrow-gauge train" },
     ],
-    sources: [
+    photo: "hill-1903",
+    sources: [{ label: "San Francisco Call, Apr. 4, 1903, p. 2", url: "https://www.loc.gov/resource/sn85066387/1903-04-04/ed-1/?sp=2" }, 
       { label: "Oakland Tribune, Apr. 4, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-04", scan: "oakland-tribune-1903-04-04" },
       { label: "Oakland Tribune, Apr. 1, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-01", scan: "oakland-tribune-1903-04-01" },
     ],
@@ -153,12 +154,13 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       "E. K. Johnston of the San Jose Mercury presided over the speaking, a quartet from the Antioch Baptist church sang, and three saloon-keepers were arrested.",
     ],
     facts: [
-      { label: "Attendance", value: "Four to six thousand, by three papers" },
+      { label: "Attendance", value: "Four to six thousand, by three papers; “nearly 10,000,” by the San Francisco Call" },
     ],
     people: [
       { role: "Presiding", names: "E. K. Johnston, San Jose Mercury" },
     ],
-    sources: [
+    photo: "johnston-1904",
+    sources: [{ label: "San Francisco Call, Apr. 6, 1904, p. 3", url: "https://www.loc.gov/resource/sn85066387/1904-04-06/ed-1/?sp=3" }, 
       ia("The Pacific, Mar. 3, 1904", "pacific-san-francisco_1904-03-03_54_9", "pacific-1904-03-03"),
       { label: "The Pacific, Apr. 14, 1904", url: "https://archive.org/details/pacific-san-francisco_1904-04-14_54_15", scan: "pacific-san-francisco-1904-04-14-54-15" },
       ia("Campbell Visitor, Apr. 6, 1904", "cacblm_000027", "cacblm-000027"),
@@ -318,10 +320,10 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     ordinal: "Fifteenth Annual",
     date: "Saturday, March 21",
     title: "The governor comes",
-    body: ["Governor Hiram Johnson was the honored guest and gave the oration. Newspapers reported a 32-piece band greeting excursionists at the Saratoga station at nine in the morning.", "Games and music “preceded the parade of the ships of nations through the Panama canal. The ships were represented by automobiles bedecked in blossoms and driven along a deep ditch representing the canal.”"],
+    body: ["Governor Hiram Johnson was the honored guest and gave the oration. Newspapers reported a 32-piece band greeting excursionists at the Saratoga station at nine in the morning.", "Games and music “preceded the parade of the ships of nations through the Panama canal. The ships were represented by automobiles bedecked in blossoms and driven along a deep ditch representing the canal.”", "A newsreel camera was there. Golden Gate Weekly No. 66 listed “Thousands Attend Blossom Fete at Saratoga, Cal.” among its scenes. We have not found a surviving copy."],
     people: [{ role: "Orator", names: "Gov. Hiram Johnson" }],
     photo: "float-1914",
-    sources: [NRHP, ia("Oakland Tribune, Mar. 22, 1914", "oakland-tribune-1914-03-22", "tribune-1914-03-22")],
+    sources: [{ label: "Motion Picture News, 1914, p. 52", url: "https://archive.org/details/motionp09moti/page/n139" }, NRHP, ia("Oakland Tribune, Mar. 22, 1914", "oakland-tribune-1914-03-22", "tribune-1914-03-22")],
   },
   1915: {
     status: "held",
@@ -362,14 +364,14 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "Saturday, March 24",
     title: "Blossom Day, two weeks before the war",
     body: [
-      "First announced for March 17, the festival was put back a week in the hope “that the valley will be a mass of bloom by that time.” The Stanford band of forty pieces and exercises by schoolchildren opened the afternoon.",
+      "First announced for March 17, the festival was put back a week in the hope “that the valley will be a mass of bloom by that time.” The Stanford band of forty pieces and exercises by schoolchildren were to open the afternoon. Whether the band came is disputed: the Stanford Daily said on March 21 that its trip had “been called off,” while a story sent from Saratoga on the day had it playing patriotic airs.",
       "Ray Lyman Wilbur, president of Stanford, gave the address, on “The International Questions Confronting America.” He “took a strong stand for the entente allies and for war if necessary.” The United States declared war thirteen days later.",
       "The new Prune and Apricot Association drove to the festival in procession: “there being 750 autos in the procession when it arrived.”",
     ],
     people: [{ role: "Speaker", names: "Ray Lyman Wilbur, president of Stanford University" }],
     photo: "candy-kids-1917",
     photos: ["auto-party-1917", "crossroads-1917", "tonneau-1917", "rowell-1917"],
-    sources: [
+    sources: [{ label: "Stanford Daily, Mar. 21, 1917", url: "https://archives.stanforddaily.com/1917/03/21?page=1&section=MODSMD_ARTICLE20" }, { label: "Santa Ana Register, Mar. 24, 1917", url: "https://archive.org/details/santa-ana-daily-evening-register-1917-03-24" }, 
       ia("Oakland Tribune, Mar. 24 & 25, 1917", "oakland-tribune-1917-03-25", "oakland-tribune-1917-03-25"),
       ia("Campbell Interurban Press, Mar. 16 & 30, 1917", "cacblm_000519", "cacblm-000519"),
       ia("Richmond Terminal, Mar. 9, 1917", "cric_007393", "cric-007393"),
@@ -380,31 +382,35 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "Sunday, April 7",
     title: "A wartime Sunday",
     body: [
-      "With the country at war the festival became a single Sunday. A service flag was dedicated at 10:30, a sermon followed, and at 2:30 a patriotic meeting heard a blinded veteran of Gallipoli, with a military band from Camp Fremont.",
+      "With the country at war the festival became a single Sunday. A service flag was dedicated at 10:30, a sermon followed, and a patriotic meeting was called for 2:30, with a military band from Camp Fremont. Tom Skeyhill, a blinded veteran of Gallipoli, was billed to speak but was “forced to cancel.” Stanford's president, Ray Lyman Wilbur, “spoke in his place.”",
       "That evening the village gathered at the clubhouse to meet Dr. E. S. Williams, “Father of Blossom Day.” It was his last festival. He died on November 11, the day of the Armistice.",
     ],
     facts: [
       { label: "Organized by", value: "Saratoga Improvement Club" },
     ],
-    sources: [
+    people: [{ role: "Speaker", names: "Ray Lyman Wilbur, president of Stanford University" }],
+    sources: [{ label: "Stanford Daily, Apr. 10, 1918", url: "https://archives.stanforddaily.com/1918/04/10?page=1&section=MODSMD_ARTICLE20" }, 
       { label: "Oakland Tribune, Apr. 6, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-06", scan: "oakland-tribune-1918-04-06" },
       { label: "Oakland Tribune, Apr. 7, 1918", url: "https://archive.org/details/oakland-tribune-1918-04-07", scan: "oakland-tribune-1918-04-07" },
     ],
   },
   1919: {
     status: "held",
-    date: "Saturday, April 5",
+    ordinal: "Twentieth Annual",
+    date: "April 5–6",
     title: "The Festival Chorus",
     body: [
       "“Thousands of spectators crowded the hillsides and the flat below.” A massed Festival Chorus in white, directed by Captain Festyn Davies, “noted Welsh tenor,” filled the grandstand while the San José Municipal Band played before the stage.",
+      "Cold weather had held back the bloom, and the festival was put off a week from March 29. Senator James D. Phelan was the orator. The Christian Register objected that his address “did all he could to widen the breach between this country and Japan.”",
     ],
     people: [
       { role: "Chorus director", names: "Captain Festyn Davies" },
+      { role: "Orator", names: "Senator James D. Phelan" },
       { role: "Photographer", names: "E. R. Freeman" },
     ],
     photo: "chorus-1919",
     photos: ["crowd-1919", "panorama-1919"],
-    sources: [{ label: "Photograph captions, reproduced from a published history" }],
+    sources: [{ label: "Oakland Tribune, Mar. 27, 1919", url: "https://archive.org/details/oakland-tribune-1919-03-27/page/n14" }, { label: "Oakland Tribune, Apr. 6, 1919", url: "https://archive.org/details/oakland-tribune-1919-04-06/page/n30" }, { label: "Christian Science Monitor, Apr. 22, 1919", url: "https://archive.org/details/per_christian-science-monitor_1919-04-22_11_128" }, { label: "Christian Register, Apr. 24, 1919", url: "https://archive.org/details/unitarian-register-and-the-universalist-leader_1919-04-24_98_17" }, { label: "Photograph captions, reproduced from a published history" }],
   },
   1920: {
     status: "held",
@@ -417,7 +423,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Chorus director", names: "Alexander Stewart" },
     ],
     photo: "chorus-1920",
-    sources: [
+    photos: ["beauties-1920", "album-1920"],
+    sources: [{ label: "History San José: Berryessa family album", url: "https://archive.org/details/hsj1998-261-1" }, 
       { label: "Oakland Tribune, Mar. 28, 1920", url: "https://archive.org/details/oakland-tribune-1920-03-28", scan: "oakland-tribune-1920-03-28" },
       { label: "Musical America, Apr. 24, 1920", url: "https://archive.org/details/sim_musical-america_1920-04-24_31_26", scan: "sim-musical-america-1920-04-24-31-26" },
       { label: "Oakland Museum of California", url: "https://portal.museumca.org/catalog/4b53f307-a40d-4144-b3c9-3192e3bc6a0e" },
@@ -444,18 +451,22 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1922: {
     status: "held",
-    ordinal: "Twenty-second Annual",
+    ordinal: "“Twenty-second” or “twenty-third” annual, by different papers",
     date: "April 1–2",
     title: "Radio through a sixteen-foot horn",
     body: [
-      "On Saturday the College of the Pacific chorus and orchestra performed; on Sunday the Peninsular Choral Society of San Mateo, seventy voices under Captain Festyn Davies. The Tribune counted 15,000 at the outdoor amphitheater that day; Musical America said 5,000.",
-      "Between numbers the crowd heard radio concerts played through a sixteen-foot horn. The blossoms were not yet at their height, and a traffic squad got everyone home without an accident.",
+      "On Saturday Governor William Stephens spoke and the College of the Pacific chorus and orchestra performed; on Sunday the Peninsular Choral Society of San Mateo, seventy voices under Captain Festyn Davies. The Tribune counted 15,000 at the outdoor amphitheater that day; Musical America said 5,000.",
+      "Between numbers the crowd heard radio concerts played through a sixteen-foot horn. The printed radio program, by Charles Herrold of San Jose, listed concerts from the Fairmont Hotel, Rock Ridge and the Presidio, a “Carnival Dance” in the streets and a “Farewell Concert” from the mountain top. The blossoms were not yet at their height, and a traffic squad got everyone home without an accident.",
     ],
     people: [
+      { role: "Speaker", names: "Gov. William Stephens" },
+      { role: "Radio", names: "Dr. Charles D. Herrold and Ray G. Herrold" },
       { role: "Program", names: "Sheldon P. Patterson, for the Saratoga Improvement Club" },
       { role: "Chorus director", names: "Captain Festyn Davies" },
     ],
-    sources: [
+    photo: "radio-crew-1922",
+    photos: ["radio-program-1922"],
+    sources: [{ label: "Los Angeles Times, Apr. 3, 1922", url: "https://archive.org/details/sim_los-angeles-times_the-los-angeles-times_1922-04-03_41" }, { label: "History San José: Herrold album", url: "https://archive.org/details/2021-23-6" }, 
       { label: "Oakland Tribune, Apr. 3, 1922", url: "https://archive.org/details/oakland-tribune-1922-04-03", scan: "oakland-tribune-1922-04-03" },
       { label: "Musical America, Apr. 15, 1922", url: "https://archive.org/details/sim_musical-america_1922-04-15_35_25", scan: "sim-musical-america-1922-04-15-35-25" },
       ia("Willys Peck, Saratoga Stereopticon", "saratogastereopt0000peck"),
@@ -473,7 +484,8 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Guest of honor", names: "Carrie Jacobs-Bond" },
       { role: "Music", names: "Alexander Stewart" },
     ],
-    sources: [
+    photo: "valley-1923",
+    sources: [{ label: "California Southland, July 1923, p. 8", url: "https://archive.org/details/calsouthl05unse/page/n179" }, 
       { label: "Oakland Tribune, Mar. 24, 1923", url: "https://archive.org/details/oakland-tribune-1923-03-24", scan: "oakland-tribune-1923-03-24" },
       { label: "The Billboard, May 19, 1923", url: "https://archive.org/details/sim_billboard_1923-05-19_35_20", scan: "sim-billboard-1923-05-19-35-20" },
       ia("Campbell Interurban Press, Mar. 30, 1923", "cacblm_000701", "cacblm-000701"),
@@ -485,16 +497,17 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "March 22–23",
     title: "The crowning of twenty-five years",
     body: [
-      "The jubilee opened on Thursday, March 20, with a valley-wide celebration at the San Jose State Teachers College, where a queen was crowned before 2,500 students. Sunday began with a sunrise service at Three Oaks, Williams's old home.",
+      "The jubilee opened on Thursday, March 20, with a valley-wide celebration at the San Jose State Teachers College, where Eveleen Allen was crowned queen before 2,500 students. Sunday began with a sunrise service at Three Oaks, Williams's old home.",
       "The San Jose Chamber of Commerce had offered money if the celebration were moved from “Festival Glen, in the village of Saratoga,” to a golf course two miles south. We have not yet learned which ground was used.",
     ],
     people: [
+      { role: "Queen", names: "Eveleen Allen" },
       { role: "President, Improvement Association", names: "Dr. Robert L. Hogg" },
       { role: "Program chairman", names: "Col. R. N. Hayden" },
     ],
     photo: "college-1924",
-    photos: ["queen-1924"],
-    sources: [
+    photos: ["queen-1924", "crowned-1924"],
+    sources: [{ label: "Oakland Tribune, Mar. 21, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-21" }, 
       { label: "Oakland Tribune, Feb. 17, 1924", url: "https://archive.org/details/oakland-tribune-1924-02-17", scan: "oakland-tribune-1924-02-17" },
       { label: "Oakland Tribune, Mar. 22, 1924", url: "https://archive.org/details/oakland-tribune-1924-03-22", scan: "oakland-tribune-1924-03-22" },
       ia("Campbell Interurban Press, Mar. 7, 1924", "cacblm_000750", "cacblm-000750"),
@@ -562,10 +575,10 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1928: {
     status: "held",
-    date: "Saturday, March 24",
+    date: "Announced for Saturday, March 24",
     title: "A new ground near Fruitvale Avenue",
     body: [
-      "The festival moved to a new site “approximately one mile southeast of Saratoga toward Los Gatos … near Fruitvale avenue, just north of the Odd Fellows Home,” with the platform on one knoll and the audience on the one opposite. A fifty-piece band played, the Scouts paraded, and the county put up $1,000.",
+      "The festival moved to a new site “approximately one mile southeast of Saratoga toward Los Gatos … near Fruitvale avenue, just north of the Odd Fellows Home,” with the platform on one knoll and the audience on the one opposite. A fifty-piece band and a parade of Scouts were promised, and the county put up $1,000. These details come from papers printed before the day; we have not yet seen a report from after it.",
     ],
     facts: [
       { label: "Organized by", value: "Saratoga Civic Center Council" },
@@ -583,27 +596,28 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1929: {
     status: "held",
     ordinal: "30th Annual",
-    date: "March 23–24",
+    date: "Announced for March 23–24",
     title: "A pageant and a play",
-    body: ["Announced on March 9 by the committee of arrangements: two days, with “a pageant and play” as the features of the program."],
-    sources: [{ label: "The Billboard, Mar. 16, 1929, p. 69", url: "https://archive.org/details/sim_billboard_1929-03-16_41_11", scan: "billboard-1929-03-16" }],
+    body: ["Announced on March 9 by the committee of arrangements: two days, with “a pageant and play” as the features of the program.", "The weather interfered. A Daly City paper said the festival was “postponed for one week,” yet the same issue, and the Campbell Press, told of people going to it that Sunday. We have not yet settled how much was held, or when."],
+    sources: [{ label: "Daly City Record, Mar. 29, 1929", url: "https://archive.org/details/cdc_002632" }, { label: "Campbell Press, Mar. 29, 1929", url: "https://archive.org/details/cacblm_000997" }, { label: "The Billboard, Mar. 16, 1929, p. 69", url: "https://archive.org/details/sim_billboard_1929-03-16_41_11", scan: "billboard-1929-03-16" }],
   },
   1930: {
     status: "held",
-    date: "A Sunday, set by the bloom",
+    date: "Sunday, March 23",
     title: "One day instead of two",
     body: [
       "“Breaking a custom of decades the 1930 Blossom Festival will be a one-day affair,” by decision of the Saratoga Blossom Festival Association. A single Sunday, it was believed, would draw a larger crowd. “The date will depend upon the progress of the blossoms. A program of music and speaking will be arranged.”",
+      "It fell on March 23. The next Tuesday a Richmond paper noted that Mr. and Mrs. William Quinn “attended the blossom festival held at Saratoga Sunday.”",
     ],
     facts: [{ label: "Organized by", value: "Saratoga Blossom Festival Association" }],
-    sources: [{ label: "The Billboard, Feb. 15, 1930, p. 68", url: "https://archive.org/details/sim_billboard_1930-02-15_42_7", scan: "billboard-1930-02-15" }],
+    sources: [{ label: "Richmond Record-Herald, Mar. 25, 1930", url: "https://archive.org/details/caricmh_000066" }, { label: "The Billboard, Feb. 15, 1930, p. 68", url: "https://archive.org/details/sim_billboard_1930-02-15_42_7", scan: "billboard-1930-02-15" }],
   },
   1931: {
     status: "held",
     date: "March",
     title: "Caught on film",
     body: [
-      "The only moving pictures we know of: dancers in white on a stage of garlanded columns, a hillside of spectators, and a field of parked automobiles where the interurban crowds once walked.",
+      "The film shows dancers in white on a stage of garlanded columns, a hillside of spectators, and a field of parked automobiles where the interurban crowds once walked.",
     ],
     film: true,
     photo: "film-stage-1931",
@@ -687,9 +701,11 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "March 21–22",
     title: "Another Examiner spring",
     body: [
-      "Announced for the weekend with a wildflower exhibit, a conservation forum and a tennis tournament. The San Francisco Examiner sent its photographer again; the library dates those negatives March 22.",
+      "Announced for the weekend with a wildflower exhibit, a conservation forum and a tennis tournament. The San Francisco Examiner sent its photographer again; the library dates those negatives March 22, with a question mark. One takes in the crowd on the hillside, and others show Alice Taylor, a Los Gatos High School student from Saratoga, among the flowers.",
     ],
-    sources: [
+    photo: "crowd-1936",
+    photos: ["alice-taylor-1936"],
+    sources: [{ label: "Bancroft Library: Examiner negatives, Mar. 22, 1936", url: "https://digicoll.lib.berkeley.edu/record/128038" }, 
       { label: "Campbell Press, Mar. 12, 1936", url: "https://archive.org/details/cacblm_001357", scan: "cacblm-001357" },
       { label: "Calisphere: Examiner photograph", url: "https://calisphere.org/item/f3372ec9f04bf19abf966a5dd708fa47/" },
     ],
@@ -742,7 +758,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1941: {
     status: "held",
     ordinal: "The last",
-    date: "March 29–30",
+    date: "Announced for March 29–30",
     title: "The white and gold gate",
     body: [
       "Announced as “California's outstanding orchard festival event,” with music by the Los Gatos High School orchestra, glee clubs and singers of the San Jose Light Opera Association.",

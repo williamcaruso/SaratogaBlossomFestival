@@ -105,6 +105,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Captain Festyn Davies",
+    portrait: { src: "/archive/people/davies.jpg", w: 420, h: 560, alt: "A man in army uniform stands singing on an outdoor platform.", caption: "Festyn Davies singing at Stanford, June 9, 1918.", credit: "Courtesy San José Mercury Herald, in Musical America, June 22, 1918 · scanned by the Internet Archive · detail" },
     role: "Director of the Festival Chorus",
     years: "1919",
     bio: "“Noted Welsh tenor,” who conducted the massed chorus that filled the grandstand on April 5, 1919, opposite the San José Municipal Band.",
@@ -120,6 +121,7 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "LeRoy V. Brant",
+    portrait: { src: "/archive/people/brant.jpg", w: 407, h: 555, alt: "Head and shoulders portrait of a man in rimless spectacles.", caption: "LeRoy V. Brant, printed in 1928.", credit: "The American Organist, June 1928, p. 209 · scanned by the Internet Archive · detail" },
     role: "Program director, 1927",
     years: "1927",
     bio: "San Jose organist who directed the whole program in 1927, with a chorus of 475 voices drawn from San Francisco and the bay communities. Rain forced it indoors, the first time that had happened. (The Billboard spelled him “Brandt.”)",
