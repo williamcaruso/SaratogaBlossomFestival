@@ -4,6 +4,7 @@ import Image from "next/image";
 import { DURACCIA, FRUIT, LABELS, SPORT, type MediaPlate } from "@/content/orchard-media";
 import GROWERS from "@/content/growers.json";
 import { Zoomable } from "./Lightbox";
+import { orchardSlug } from "./OrchardRegistry";
 
 const Credit = ({ p }: { p: MediaPlate }) => (
   <>
@@ -32,13 +33,9 @@ export function FruitWall({ counts }: { counts: Record<string, number> }) {
           </Zoomable>
           <h3 className="display mt-4 text-[1.6rem] leading-none">{f.name}</h3>
           <p className="mt-2 text-[0.98rem] leading-snug text-ink-soft">{f.line}</p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("orchard:fruit", { detail: f.cat }))}
-            className="label link mt-3 pb-0.5 text-left text-blossom-ink"
-          >
+          <a href={`/orchards?fruit=${f.cat}#registry`} className="label link mt-3 inline-block pb-0.5 text-blossom-ink">
             {counts[f.cat]} orchards grew them
-          </button>
+          </a>
         </li>
       ))}
     </ul>
@@ -63,13 +60,9 @@ export function LocalFruit() {
           olive farm near Saratoga Avenue. Goodrich grew this Italian cherry from cuttings
           sent from Lucca, and in July 1894 it sat for its portrait.
         </p>
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("orchard:open", { detail: "Quito Olive and Vine Farm (Quito Olive Farm)" }))}
-          className="label link mt-4 pb-0.5 text-blossom-ink"
-        >
+        <a href={`/orchards#${orchardSlug("Quito Olive and Vine Farm (Quito Olive Farm)")}`} className="label link mt-4 inline-block pb-0.5 text-blossom-ink">
           Read about the Quito farm
-        </button>
+        </a>
         <p className="mt-4 max-w-xl text-[0.88rem] leading-snug text-ink-soft">
           <Credit p={DURACCIA} />
         </p>
@@ -93,11 +86,7 @@ export function GrowerWall() {
     <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 lg:grid-cols-6">
       {GROWERS.map((g) => (
         <li key={g.src} className={g.w > g.h ? "col-span-2" : undefined}>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("orchard:open", { detail: g.ranch }))}
-            className="group block w-full text-left"
-          >
+          <a href={`/orchards#${orchardSlug(g.ranch)}`} className="group block w-full">
             <span className={`block overflow-hidden bg-paper-deep ${g.w > g.h ? "aspect-[4/3]" : "aspect-[3/5]"}`}>
               <Image
                 src={g.src}
@@ -110,7 +99,7 @@ export function GrowerWall() {
             </span>
             <span className="display mt-3 block text-[1.12rem] leading-tight group-hover:text-blossom-ink">{g.name}</span>
             <span className="mt-1 block text-[0.88rem] leading-snug text-ink-soft">{g.line}</span>
-          </button>
+          </a>
         </li>
       ))}
     </ul>
@@ -120,23 +109,22 @@ export function GrowerWall() {
 /** Pictures at their own shapes, in columns. */
 export function PlateWall({ plates, title: Title = "h3" }: { plates: MediaPlate[]; title?: "h3" | "h4" }) {
   return (
-    <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
+    <ul className="mt-6 columns-2 gap-4 sm:gap-6 lg:columns-3">
       {plates.map((p, i) => (
-        <li key={p.src} className="mb-9 break-inside-avoid">
+        <li key={p.src} className="mb-7 break-inside-avoid">
           <Zoomable plates={plates} start={i} label={`View larger: ${p.title}`} className="w-full">
             <Image
               src={p.src}
               width={p.w}
               height={p.h}
               alt={p.alt}
-              sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw"
+              sizes="(min-width: 1024px) 400px, 46vw"
               className="h-auto w-full shadow-[0_18px_44px_-28px_rgba(43,34,29,0.6)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:-translate-y-1 motion-reduce:transition-none"
             />
           </Zoomable>
-          <Title className="display mt-3 text-[1.25rem] leading-tight">{p.title}</Title>
-          <p className="mt-1.5 text-[0.88rem] leading-snug text-ink-soft">
-            <Credit p={p} />
-          </p>
+          <Title className="display mt-3 text-[1.05rem] leading-tight sm:text-[1.25rem]">{p.title}</Title>
+          <p className="mt-1.5 line-clamp-2 hidden text-[0.88rem] leading-snug text-ink-soft sm:[display:-webkit-box]">{p.caption}</p>
+          <p className="mt-1 text-[0.78rem] leading-snug text-ink-faint">{p.credit}</p>
         </li>
       ))}
     </ul>

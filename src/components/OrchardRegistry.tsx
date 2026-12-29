@@ -26,6 +26,9 @@ export type OrchardEntry = {
 export const orchardSlug = (name: string) =>
   "orchard-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** How many rows to show before "Show all". */
+const FIRST = 16;
+
 const PLACED = {
   mapped: "Found on a period map",
   approximate: "Location approximate",
@@ -36,52 +39,61 @@ const PLACED = {
 export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; fruits: string[] }) {
   const [fruit, setFruit] = useState<string | null>(null);
   const [q, setQ] = useState("");
-  const [lit, setLit] = useState<string | null>(null);
+  const [lit, setLit] = useState<{ name: string } | null>(null);
+  const [all, setAll] = useState(false);
   const [mapped, setMapped] = useState(false);
   const [pictured, setPictured] = useState(false);
   const [land, setLand] = useState(true);
 
-  // The map asks for an entry by name: clear the filters so it is listed, then go to it.
+  // The map, or a link from another page, asks for an entry by name: clear the filters so it is listed.
   useEffect(() => {
-    const open = (e: Event) => {
-      const name = (e as CustomEvent<string>).detail;
-      setFruit(null);
+    const clear = () => {
       setQ("");
       setMapped(false);
       setPictured(false);
       setLand(true);
-      setLit(name);
-      requestAnimationFrame(() => {
-        const el = document.getElementById(orchardSlug(name));
-        if (!el) return;
-        el.querySelector("details")?.setAttribute("open", "");
-        el.scrollIntoView({ block: "start", behavior: "auto" });
-        el.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-      });
+    };
+    const open = (e: Event) => {
+      clear();
+      setFruit(null);
+      setAll(true);
+      setLit({ name: (e as CustomEvent<string>).detail });
     };
     window.addEventListener("orchard:open", open);
-    // A fruit's portrait asks for the orchards that grew it.
-    const only = (e: Event) => {
-      setFruit((e as CustomEvent<string>).detail);
-      setQ("");
-      setMapped(false);
-      setPictured(false);
-      document.getElementById("registry")?.scrollIntoView({ block: "start", behavior: "auto" });
+    // Arriving with an entry's anchor in the address opens it; with ?fruit= shows who grew it.
+    const arrive = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const wanted = hash.startsWith("orchard-") ? entries.find((x) => orchardSlug(x.name) === hash) : undefined;
+      if (wanted) return window.dispatchEvent(new CustomEvent("orchard:open", { detail: wanted.name }));
+      const only = new URLSearchParams(window.location.search).get("fruit");
+      if (only && fruits.includes(only)) setFruit(only);
     };
-    window.addEventListener("orchard:fruit", only);
-    // Arriving from the Library with an entry's anchor in the address: open that entry.
-    const hash = decodeURIComponent(window.location.hash.slice(1));
-    const wanted = hash.startsWith("orchard-") ? entries.find((x) => orchardSlug(x.name) === hash) : undefined;
-    if (wanted) window.dispatchEvent(new CustomEvent("orchard:open", { detail: wanted.name }));
+    arrive();
+    window.addEventListener("hashchange", arrive);
     return () => {
       window.removeEventListener("orchard:open", open);
-      window.removeEventListener("orchard:fruit", only);
+      window.removeEventListener("hashchange", arrive);
     };
+  }, [entries, fruits]);
+
+  // Once it is listed, open it and go to it.
+  useEffect(() => {
+    const el = lit && document.getElementById(orchardSlug(lit.name));
+    if (!el) return;
+    el.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+    el.scrollIntoView({ block: "start", behavior: "instant" });
+    el.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
+  }, [lit]);
+
+  // Entries with pictures first, then the rest, then the landowners.
+  const ordered = useMemo(() => {
+    const rank = (e: OrchardEntry) => (e.kind === "landowner" ? 2 : e.pictures?.length ? 0 : 1);
+    return [...entries].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   }, [entries]);
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return entries.filter(
+    return ordered.filter(
       (e) =>
         (!fruit || e.cats.includes(fruit)) &&
         (!mapped || !!e.pin) &&
@@ -89,17 +101,17 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         (land || e.kind !== "landowner") &&
         (!needle || `${e.name} ${e.owners.join(" ")} ${e.where}`.toLowerCase().includes(needle)),
     );
-  }, [entries, fruit, q, mapped, pictured, land]);
+  }, [ordered, fruit, q, mapped, pictured, land]);
 
   const chip = (on: boolean) =>
-    `label rounded-full border px-3.5 py-2 transition-colors duration-300 ${
+    `label shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 transition-colors duration-300 ${
       on ? "border-ink bg-ink text-paper" : "border-rule text-ink-soft hover:border-ink hover:text-ink"
     }`;
 
   return (
     <div>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div role="group" aria-label="Filter by fruit" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by fruit" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <button type="button" aria-pressed={!fruit} onClick={() => setFruit(null)} className={chip(!fruit)}>
             All fruit
           </button>
@@ -127,11 +139,11 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         </p>
         <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
           <input type="checkbox" checked={mapped} onChange={(e) => setMapped(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Only those marked on the map
+          On the map
         </label>
         <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
           <input type="checkbox" checked={pictured} onChange={(e) => setPictured(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
-          Only those with a picture
+          With a picture
         </label>
         <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
           <input type="checkbox" checked={land} onChange={(e) => setLand(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
@@ -139,17 +151,29 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         </label>
       </div>
 
-      <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
-        {shown.map((e) => (
+      <ul className="mt-4 grid items-start gap-x-10 md:grid-cols-2">
+        {shown.map((e, i) => (
           <li
             key={e.name}
             id={orchardSlug(e.name)}
-            className={`scroll-mt-6 border-t py-7 transition-colors duration-700 ${lit === e.name ? "border-blossom-deep bg-blossom/10" : "border-rule"}`}
+            className={`scroll-mt-6 border-t transition-colors duration-700 ${!all && i >= FIRST ? "hidden" : ""} ${lit?.name === e.name ? "border-blossom-deep bg-blossom/10" : "border-rule"}`}
           >
-            <h3 tabIndex={-1} className="display text-[1.45rem] leading-tight outline-none">{e.name}</h3>
-            <p className="label mt-2 text-blossom-ink">
-              {[e.kind === "landowner" ? "Landowner" : null, e.acres ? `${e.acres} acres` : null, e.years].filter(Boolean).join(" · ")}
-            </p>
+            <details className="group/row">
+              <summary className="flex min-h-[5.5rem] cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                {e.pictures?.[0] && (
+                  <Image src={e.pictures[0].src} width={e.pictures[0].w} height={e.pictures[0].h} alt="" sizes="64px" className="h-16 w-16 shrink-0 object-cover object-top" />
+                )}
+                <span className="min-w-0 flex-1">
+                  <h3 className="display text-[1.2rem] leading-tight">{e.name}</h3>
+                  <span className="mt-1 block text-[0.92rem] leading-snug text-ink-soft">
+                    {[e.kind === "landowner" ? "Landowner" : null, e.acres ? `${e.acres} acres` : null, e.years, e.cats.slice(0, 3).join(", ")].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                <svg viewBox="0 0 12 12" aria-hidden className="h-3 w-3 shrink-0 text-blossom-ink transition-transform duration-300 group-open/row:rotate-45 motion-reduce:transition-none">
+                  <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </summary>
+              <div className="pb-7">
             <dl className="mt-3 space-y-2 text-[1rem] leading-snug text-ink-soft">
               <div>
                 <dt className="label inline text-ink-faint">Owners </dt>
@@ -221,9 +245,16 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
                 ))}
               </ul>
             </details>
+              </div>
+            </details>
           </li>
         ))}
       </ul>
+      {!all && shown.length > FIRST && (
+        <button type="button" onClick={() => setAll(true)} className="label mt-6 w-full rounded-full border border-blossom-deep/60 px-5 py-4 text-blossom-ink transition-colors duration-300 hover:bg-blossom/15 sm:w-auto">
+          Show all {shown.length}
+        </button>
+      )}
       {shown.length === 0 && <p className="mt-6 text-ink-soft">Nothing matches. Try another fruit or a shorter search.</p>}
     </div>
   );

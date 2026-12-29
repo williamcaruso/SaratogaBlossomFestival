@@ -494,15 +494,14 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
           <div className="h-full rounded-full bg-[#f0709a] transition-[width] duration-1000 ease-[var(--ease-bloom)] motion-reduce:transition-none" style={{ width: `${(COUNTS.orchard[year] / COUNTS.total) * 100}%` }} />
         </div>
         <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">
-          Pink lots were still orchard; cream ones had been. Tap any lot to ask what it was. Not every plot was orchard: in 1953 about{" "}
-          {COUNTS.woods.toLocaleString("en-US")} were woods or brush, and others were already village, houses or open fields. Some of those had been orchard before.
+          Pink lots were still orchard; cream ones had been.
         </p>
       </div>
       <div className="bleed relative mt-4 h-[72svh] min-h-[420px] border-y border-rule bg-[#ddd6c8] sm:border">
         <div ref={box} role="application" aria-label="Interactive map of Saratoga with historic maps laid over the present day" className="h-full w-full" />
         {failed && (
           <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-ink-soft">
-            The interactive map could not start in this browser. The same maps are in the viewer below.
+            The interactive map could not start in this browser. The same maps are under Old maps, above.
           </p>
         )}
       </div>
