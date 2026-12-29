@@ -36,9 +36,9 @@ export const STATS: {
   label: string;
 }[] = [
   { value: 1900, format: false, label: "The first festival: Tuesday, March 20" },
-  { value: 41, from: 0, label: "Springs from the first festival to the last, in 1941" },
+  { value: 42, from: 0, label: "Springs from the first festival to the last, in 1941" },
   { value: 8000, from: 0, suffix: "+", label: "Interurban fares into Saratoga on festival day, 1908, a record" },
-  { value: 20000, from: 0, label: "Visitors in the busiest year, by the Historical Foundation's account" },
+  { value: 50000, from: 0, label: "Visitors in 1921, by a newspaper headline that counted the whole valley" },
 ];
 
 /** The running order of the third festival, from its printed program. */

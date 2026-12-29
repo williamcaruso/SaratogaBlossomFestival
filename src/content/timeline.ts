@@ -4,7 +4,7 @@ import type { Era, Festival, Source } from "./types";
  * One entry per spring, 1900–1941.
  *
  * Add what you learn to KNOWN below. Any year without an entry is shown as
- * "Records wanted". Keep a source on every claim: this is a museum.
+ * "No record". Keep a source on every claim: this is a museum.
  */
 
 const SHF: Source = {
@@ -186,7 +186,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     sources: [ia("The Pacific, Mar. 15, 1906", "pacific-san-francisco_1906-03-15_56_11", "pacific-1906-03-15")],
   },
   1907: {
-    status: "held",
+    status: "not-held",
     ordinal: "Eighth Annual",
     date: "Late March",
     title: "Washed to shreds",

@@ -39,9 +39,8 @@ export function Timeline() {
       >
         <p>
           One entry for every spring. Where the record is rich, we tell the
-          story; where it is thin, we say so. Years marked{" "}
-          <em>records wanted</em> are open invitations: if you hold a program,
-          a clipping or a family photograph, it belongs here.
+          story; where it is thin, we say so. If you hold a program, a
+          clipping or a family photograph, it belongs here.
         </p>
       </GalleryHeading>
 
@@ -58,7 +57,7 @@ export function Timeline() {
             </li>
           ))}
           <li className="label ml-auto self-center text-ink-faint">
-            {held} documented festivals
+            {FESTIVALS.length} springs · {held} festivals held
           </li>
         </ul>
       </Reveal>
@@ -127,7 +126,8 @@ export function Timeline() {
 }
 
 function Entry({ f }: { f: Festival }) {
-  const isHeld = f.status === "held";
+  const isHeld = f.status !== "undocumented";
+  const took = f.status === "held";
   const ph = f.photo ? photo(f.photo) : null;
   const more = (f.photos ?? []).map(photo);
   const set = ph ? [ph, ...more] : more;
@@ -159,7 +159,7 @@ function Entry({ f }: { f: Festival }) {
 
       {/* Marker on the rail */}
       <div className="col-start-1 row-start-1 flex justify-center md:col-start-2">
-        {isHeld ? (
+        {took ? (
           <svg
             viewBox="-16 -16 32 32"
             className="relative z-10 mt-2 h-7 w-7 md:mt-3 md:h-9 md:w-9"
@@ -196,7 +196,7 @@ function Entry({ f }: { f: Festival }) {
               style={{ "--i": 1 } as CSSProperties}
               className="label pt-1 text-blossom-ink md:pt-4"
             >
-              {[f.ordinal, f.date].filter(Boolean).join(" · ") ||
+              {[!took && "Not held", f.ordinal, f.date].filter(Boolean).join(" · ") ||
                 "Festival held"}
             </p>
             {f.title && (
@@ -342,7 +342,7 @@ function Entry({ f }: { f: Festival }) {
           >
             <p className="text-[1rem] text-ink-faint">
               <span className="label mr-3 text-ink-faint">
-                {f.status === "not-held" ? "No festival" : "Records wanted"}
+                No record
               </span>
               {f.title}
             </p>

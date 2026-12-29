@@ -142,7 +142,7 @@ export function MiniTimeline({ marks }: { marks: Mark[] }) {
                 key={m.year}
                 href={`#y${m.year}`}
                 tabIndex={-1}
-                title={m.held ? String(m.year) : `${m.year} · records wanted`}
+                title={m.held ? String(m.year) : `${m.year} · not held`}
                 className={`group flex min-h-0 flex-1 items-center justify-end gap-2 ${m.eraStart && m.year !== marks[0].year ? "mt-2" : ""}`}
               >
                 <span
