@@ -161,6 +161,8 @@ export type Scene = {
   /** `soft` lets the years run on to the one asked for. */
   setYear: (y: number, soft?: boolean) => void;
   fly: (i: number, now?: boolean) => void;
+  /** Goes to a named place and frames it. */
+  visit: (i: number) => void;
   zoom: (by: number) => void;
   wheel: (on: boolean) => void;
   /** Stages the festival of a year and goes there, or clears it away. */
@@ -181,7 +183,7 @@ type View = { readonly at: readonly [number, number, number]; readonly from: rea
 
 export async function makeScene(
   host: HTMLElement,
-  opts: { views: readonly View[]; places: { lon: number; lat: number }[]; onPlace: (i: number, x: number, y: number, shown: boolean) => void; small: boolean; still: boolean; progress: (n: number) => void },
+  opts: { views: readonly View[]; places: { lon: number; lat: number; near?: number }[]; onPlace: (i: number, x: number, y: number, shown: boolean) => void; small: boolean; still: boolean; progress: (n: number) => void },
 ): Promise<Scene> {
   let got = 0;
   const step = <T,>(p: Promise<T>) => p.then((v) => (opts.progress(++got / 6), v));
@@ -355,6 +357,23 @@ export async function makeScene(
     if (now || opts.still) { cam.position.copy(from); ctl.target.copy(to); ctl.update(); trip = null; dirty = 3; return; }
     trip = { a: cam.position.clone(), b: from, c: ctl.target.clone(), d: to, t: 0 };
   };
+  const visit = (i: number) => {
+    const p = opts.places[i], to = spot([p.lon, p.lat, 0]), far = (p.near ?? 800) * M * pull(), g = 250 * M;
+    to.y = height(to.x, to.z);
+    // Look up the slope at places in the hills. On level ground keep the direction the visitor has.
+    const sx = height(to.x + g, to.z) - height(to.x - g, to.z), sz = height(to.x, to.z + g) - height(to.x, to.z - g);
+    const way = Math.hypot(sx, sz) / (2 * g) > 0.08 ? Math.atan2(-sz, -sx) : Math.atan2(cam.position.z - ctl.target.z, cam.position.x - ctl.target.x);
+    const from = new THREE.Vector3();
+    // Rise until no hill stands in between.
+    for (let up = 0.6; up < 1.35; up += 0.08) {
+      from.set(to.x + Math.cos(way) * Math.cos(up) * far, to.y + Math.sin(up) * far, to.z + Math.sin(way) * Math.cos(up) * far);
+      let clear = true;
+      for (let k = 0.12; k <= 1; k += 0.04) if (height(to.x + (from.x - to.x) * k, to.z + (from.z - to.z) * k) + 0.1 > to.y + (from.y - to.y) * k) clear = false;
+      if (clear) break;
+    }
+    if (opts.still) { cam.position.copy(from); ctl.target.copy(to); ctl.update(); trip = null; dirty = 3; return; }
+    trip = { a: cam.position.clone(), b: from, c: ctl.target.clone(), d: to, t: 0 }; dirty = 3;
+  };
   ctl.addEventListener("start", () => { trip = null; goal = null; });
   ctl.addEventListener("change", () => (dirty = 2));
   /** At the festival the panel covers the foot of the picture, so the middle of the scene is moved up. */
@@ -452,6 +471,7 @@ export async function makeScene(
   return {
     setYear: (y, soft) => { yearGoal = y; if (!soft || jump || opts.still) shared.uYear.value = y; dirty = 2; },
     fly,
+    visit,
     zoom: (by) => { trip = null; const d = cam.position.clone().sub(ctl.target); d.setLength(Math.max(ctl.minDistance, Math.min(ctl.maxDistance, d.length() * by))); cam.position.copy(ctl.target).add(d); dirty = 3; },
     wheel: (v) => { ctl.enableZoom = v; },
     hold: (v) => { ctl.enabled = v; renderer.domElement.style.touchAction = "pan-y"; },

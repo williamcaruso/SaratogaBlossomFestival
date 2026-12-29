@@ -15,7 +15,7 @@ export default function ValleyPage() {
     <>
       <h1 className="display text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.04]">The valley through time</h1>
       <p className="mb-8 mt-4 max-w-xl text-[1.08rem] leading-relaxed text-ink-soft">
-        Drag sideways to turn the land, or pinch to move closer. Press play, or slide through the years, to watch the orchards come and go.
+        Drag sideways to turn the land, or pinch to move closer. Choose a name to go there. Press play, or slide through the years, to watch the orchards come and go.
       </p>
       <Valley3D />
       <details className="mt-12 max-w-2xl text-[0.95rem] leading-snug text-ink-soft">

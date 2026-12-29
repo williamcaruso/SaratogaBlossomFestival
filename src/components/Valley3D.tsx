@@ -17,6 +17,8 @@ export function Valley3D() {
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
   const plate = useRef<HTMLParagraphElement>(null);
   const now = useRef(0);
+  const picked = useRef(-1);
+  const boxes = useRef<number[][]>([]);
   const scene = useRef<Scene | null>(null);
   const [t, setT] = useState(START);
   const [playing, setPlaying] = useState(false);
@@ -44,9 +46,12 @@ export function Valley3D() {
             el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
             const title = plate.current;
             if (i === 0) taken = title ? [[title.offsetLeft, title.offsetTop, title.offsetLeft + title.offsetWidth, title.offsetTop + title.offsetHeight]] : [];
+            // The chosen name goes first.
+            if (i === 0 && boxes.current[picked.current]) taken.push(boxes.current[picked.current]);
             const half = el.offsetWidth / 2, box = [x - half - 3, y - el.offsetHeight, x + half + 3, y - 18], p = PLACES[i];
             const live = shown && now.current >= p.from && now.current < p.to;
-            const free = live && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+            boxes.current[i] = live ? box : [0, 0, 0, 0];
+            const free = live && (i === picked.current || !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]));
             if (free) taken.push(box);
             // Out of its years a name only fades, so leave it be.
             el.style.visibility = shown && (free || !live) ? "visible" : "hidden";
@@ -119,7 +124,7 @@ export function Valley3D() {
           onPointerDown={() => scene.current?.wheel(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && scene.current?.wheel(false)}
         />
-        <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${names && load === 1 ? "" : "opacity-0"}`}>
+        <div inert={!names || load !== 1} className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${names && load === 1 ? "" : "opacity-0"}`}>
           {PLACES.map((p, i) => (
             <span
               key={p.name}
@@ -129,7 +134,18 @@ export function Valley3D() {
               className="absolute left-0 top-0"
             >
               <span className={`flex flex-col items-center transition-opacity duration-500 ${year >= p.from && year < p.to ? "" : "opacity-0"}`}>
-                <span className="whitespace-nowrap rounded-sm bg-paper/90 px-2 py-1 text-[0.78rem] leading-none text-ink">{p.name}</span>
+                <button
+                  type="button"
+                  aria-label={`Go to ${p.name}`}
+                  disabled={!(year >= p.from && year < p.to)}
+                  onClick={() => {
+                    picked.current = i;
+                    scene.current?.visit(i);
+                  }}
+                  className="pointer-events-auto relative cursor-pointer whitespace-nowrap rounded-sm bg-paper/90 px-2 py-1 text-[0.78rem] leading-none text-ink transition-colors duration-200 before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper disabled:pointer-events-none"
+                >
+                  {p.name}
+                </button>
                 <span className="h-5 w-px bg-ink/60" />
               </span>
             </span>

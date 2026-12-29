@@ -16,24 +16,26 @@ export const ERAS: Era[] = [
   { year: 2026, name: "Today", title: "What is left", text: "The city\u2019s Heritage Orchard and the Novakovich orchard still flower among the houses. A smaller old orchard stands off Pike Road, on private land, and vineyards climb the hills.", known: "Known. Houses come from the county\u2019s own outlines, the orchards from an aerial photograph and the state\u2019s crop map, and the vineyards from the same crop map (2023). The vine rows are drawn by guess." },
 ];
 
-export const PLACES: { name: string; lon: number; lat: number; from: number; to: number }[] = [
-  { name: "Saratoga village", lon: -122.0345, lat: 37.2567, from: 1851, to: 9999 },
-  { name: "Quito olive farm", lon: -121.99112, lat: 37.28537, from: 1865, to: 1945 },
-  { name: "Glen Una", lon: -122.02582, lat: 37.23359, from: 1883, to: 1945 },
-  { name: "Paul Masson\u2019s La Cresta", lon: -122.06377, lat: 37.25477, from: 1896, to: 2010 },
-  { name: "Villa Montalvo", lon: -122.02892, lat: 37.2389, from: 1912, to: 9999 },
-  { name: "Heritage Orchard", lon: -122.016485, lat: 37.26887, from: 1974, to: 9999 },
-  { name: "Novakovich orchard", lon: -122.016992, lat: 37.261671, from: 1925, to: 9999 },
+/** `near` is how far off the camera stands, in metres, when a name is chosen. */
+export const PLACES: { name: string; lon: number; lat: number; from: number; to: number; near: number }[] = [
+  { name: "Saratoga village", lon: -122.0345, lat: 37.2567, from: 1851, to: 9999, near: 900 },
+  { name: "Quito olive farm", lon: -121.99112, lat: 37.28537, from: 1865, to: 1945, near: 1100 },
+  { name: "Glen Una", lon: -122.02582, lat: 37.23359, from: 1883, to: 1945, near: 900 },
+  { name: "Paul Masson\u2019s La Cresta", lon: -122.06377, lat: 37.25477, from: 1896, to: 2010, near: 800 },
+  { name: "Villa Montalvo", lon: -122.0311, lat: 37.24379, from: 1912, to: 9999, near: 600 },
+  { name: "Heritage Orchard", lon: -122.016485, lat: 37.26887, from: 1974, to: 9999, near: 680 },
+  { name: "Novakovich orchard", lon: -122.016992, lat: 37.261671, from: 1925, to: 9999, near: 700 },
   // Private land: no names or addresses.
-  { name: "Old orchard (private)", lon: -122.0458, lat: 37.2623, from: 2010, to: 9999 },
-  { name: "Old walnut trees (private)", lon: -122.0436, lat: 37.2812, from: 2010, to: 9999 },
+  { name: "Old orchard (private)", lon: -122.0458, lat: 37.2623, from: 2010, to: 9999, near: 480 },
+  { name: "Old walnut trees (private)", lon: -122.0436, lat: 37.2812, from: 2010, to: 9999, near: 420 },
   // The vineyards of today.
-  { name: "The Mountain Winery", lon: -122.0609, lat: 37.2553, from: 2010, to: 9999 },
-  { name: "Mount Eden Vineyards", lon: -122.0787, lat: 37.2657, from: 2010, to: 9999 },
-  { name: "Domaine Eden", lon: -122.0614, lat: 37.2458, from: 2010, to: 9999 },
-  { name: "Savannah-Chanelle", lon: -122.0779, lat: 37.2472, from: 2010, to: 9999 },
-  { name: "Cooper-Garrod", lon: -122.0614, lat: 37.2764, from: 2010, to: 9999 },
-  { name: "Kathryn Kennedy", lon: -122.0377, lat: 37.2765, from: 2010, to: 9999 },
+  { name: "The Mountain Winery", lon: -122.0609, lat: 37.2553, from: 2010, to: 9999, near: 700 },
+  { name: "Mount Eden Vineyards", lon: -122.0787, lat: 37.2657, from: 2010, to: 9999, near: 800 },
+  { name: "Domaine Eden", lon: -122.0614, lat: 37.2458, from: 2010, to: 9999, near: 1150 },
+  { name: "Savannah-Chanelle", lon: -122.0779, lat: 37.2472, from: 2010, to: 9999, near: 700 },
+  { name: "Cooper-Garrod", lon: -122.0614, lat: 37.2764, from: 2010, to: 9999, near: 650 },
+  { name: "House Family Vineyards", lon: -122.0565, lat: 37.2786, from: 2010, to: 9999, near: 850 },
+  { name: "Kathryn Kennedy", lon: -122.0378, lat: 37.2767, from: 2010, to: 9999, near: 380 },
 ];
 
 /** Where the camera can be sent: the point looked at, and where it looks from, in degrees and metres. */

@@ -150,9 +150,12 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
   const vines = [];
   for (const r of VINES) {
     const P = r.map(([a, b]) => [(a - W0) * KX, (b - S0) * KY]), mx = P.reduce((s, p) => s + p[0], 0) / P.length, my = P.reduce((s, p) => s + p[1], 0) / P.length, el = (x, y) => elev(W0 + x / KX, S0 + y / KY);
-    const step = Math.round(((((Math.atan2(el(mx, my + 40) - el(mx, my - 40), el(mx + 40, my) - el(mx - 40, my)) + Math.PI / 2) % Math.PI) + Math.PI) % Math.PI) / Math.PI * 32) % 32, a = (step / 32) * Math.PI, c = Math.cos(a), s = Math.sin(a);
+    const acres = Math.abs(P.reduce((t, p, i) => { const q = P[(i + 1) % P.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2 / 4046.86, tight = acres < 2, row = tight ? 5 : 9, gap = tight ? 7 : 11;
+    // At Kathryn Kennedy the photograph shows the rows running east and west.
+    const level = Math.abs(mx - (-122.0377 - W0) * KX) < 60 && Math.abs(my - (37.2767 - S0) * KY) < 60;
+    const step = level ? 0 : Math.round(((((Math.atan2(el(mx, my + 40) - el(mx, my - 40), el(mx + 40, my) - el(mx - 40, my)) + Math.PI / 2) % Math.PI) + Math.PI) % Math.PI) / Math.PI * 32) % 32, a = (step / 32) * Math.PI, c = Math.cos(a), s = Math.sin(a);
     const far = Math.max(...P.map(([x, y]) => Math.hypot(x - mx, y - my)));
-    for (let v = -Math.ceil(far / 9) * 9; v <= far; v += 9) for (let u = -Math.ceil(far / 11) * 11; u <= far; u += 11) { const x = mx + u * c - v * s, y = my + u * s + v * c; if (inside(P, x, y) && !barn(x, y)) vines.push({ x, y, from: 2005, to: 2200, s: 0.9 + 0.2 * rnd(x, y, 6), kind: 10 + step }); }
+    for (let v = -Math.ceil(far / row) * row; v <= far; v += row) for (let u = -Math.ceil(far / gap) * gap; u <= far; u += gap) { const x = mx + u * c - v * s, y = my + u * s + v * c; if (inside(P, x, y) && !barn(x, y)) vines.push({ x, y, from: 2005, to: 2200, s: (tight ? 0.6 : 0.9) + 0.15 * rnd(x, y, 6), kind: 10 + step }); }
   }
   for (const t of wild) if (t.to > 1980 && vine(W0 + t.x / KX, S0 + t.y / KY)) t.to = 2005;
   console.log("vine rows", vines.length);
