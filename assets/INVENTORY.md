@@ -109,3 +109,7 @@ Added 2026-12-28. Captions and credits are in `src/content/orchard-media.ts`. US
 ## Growers and ranches, second round (public/archive/orchards)
 
 Added 2026-12-28: 37 records, 35 files. Portraits from Sawyer's History of Santa Clara County (1922) and Foote's Pen Pictures (1888), and views from the Pacific Congress Springs booklet (about 1900), all published in the United States before 1931, via the Internet Archive. Each person was matched by name and by the biography beside the plate. Left out: Marcellus Ross (the book places Ross on Meridian Road, not McCoy Avenue).
+
+## Orchard work (public/archive/orchards/media/work-*, public/archive/film)
+
+Added 2026-12-29: 15 pictures and two film clips, all public domain. San José Public Library items used here are only those marked "Material in the public domain. No restrictions on use." Others from that library, including Alice Hare's photographs of orchard workers, ask for its permission and are held back. Films: Ford, 1921 (archive.org/details/fc-fc-2437, from 9:26) and Gifts of the Sun, about 1946 (archive.org/details/Giftsoft1946, from 6:44, sound removed).

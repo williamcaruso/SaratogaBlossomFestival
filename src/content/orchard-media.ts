@@ -235,3 +235,133 @@ export const LABELS: MediaPlate[] = [
     credit: SJPL,
   },
 ];
+
+const SJPL_PHOTO = "Clyde Arbuckle Photograph Collection, San José Public Library, California Room";
+const SUNSWEET = "California Prune and Apricot Growers, 1918. Library of Congress, via the Internet Archive";
+const HABS = "Historic American Buildings Survey, Library of Congress";
+
+/** The work, in the order it was done. */
+export const WORK: MediaPlate[] = [
+  {
+    ...at("work-saratoga-bloom-1900"),
+    title: "Saratoga in bloom, 1900",
+    alt: "Black and white photograph of blossoming orchard rows running toward the hills.",
+    caption: "Orchards near the foothills of Saratoga. Lettered on the print: “Foothills Saratoga.”",
+    credit: `John O. Tucker. ${SJPL_PHOTO}`,
+  },
+  {
+    ...at("work-irrigation-1900"),
+    title: "Letting the water in, 1900",
+    alt: "A wide ribbon of water running between rows of orchard trees.",
+    caption: "Irrigating an orchard in Santa Clara County.",
+    credit: SJPL_PHOTO,
+  },
+  {
+    ...at("work-apricot-harvest-1915"),
+    title: "Apricot harvest, 1915",
+    alt: "A picking crew with tall ladders and pails under rows of apricot trees.",
+    caption: "A crew at Berryessa, across the valley. Printed caption: “This golden apricot harvest at Berryessa brought $400 per acre.”",
+    credit: "Santa Clara County Board of Supervisors, 1915. UC Davis Library, via California Revealed",
+  },
+  {
+    ...at("work-plums-boxed-1900"),
+    title: "Plums for the dry yard, 1900",
+    alt: "A box heaped with plums beneath heavily laden branches.",
+    caption: "Plums picked in Santa Clara County, to be dried into prunes.",
+    credit: SJPL_PHOTO,
+  },
+  {
+    ...at("work-cherry-packers-1904"),
+    title: "The cherry packers, 1904",
+    alt: "Nine cherry packers, seven women and two men, posed at the door of a wooden shed.",
+    caption: "Nine packers at DiFiore’s cherry orchard in San Jose.",
+    credit: SJPL_PHOTO,
+  },
+  {
+    ...at("work-dipping-1918"),
+    title: "Dipping the prunes, 1918",
+    alt: "Booklet page with photographs of a prune dipping machine and a yard covered in drying trays.",
+    caption: "Prunes were dipped to help the skins dry, then spread in the sun. The booklet does not say where in California.",
+    credit: SUNSWEET,
+  },
+  {
+    ...at("work-cutting-shed"),
+    title: "The cutting shed",
+    alt: "A wooden shed at the end of tram tracks, with stacked trays beside it.",
+    caption: "Cutting and tray scraping shed at the Stevens Ranch, Coyote, south of San Jose. Rails carried the loaded trays. Date not recorded.",
+    credit: HABS,
+  },
+  {
+    ...at("work-dutard-drying-1910"),
+    title: "Setting out the trays, 1910",
+    alt: "Men working among stacks of trays on a wide drying yard, with rails running through it.",
+    caption: "Drying fruit at the Dutard Ranch, San Jose.",
+    credit: SJPL_PHOTO,
+  },
+  {
+    ...at("work-apricot-trays-1918"),
+    title: "A field of apricots, 1918",
+    alt: "Booklet page with photographs of apricot trays covering the ground to the tree line.",
+    caption: "Apricots drying, from the growers’ own picture story of the trade. The place in California is not given.",
+    credit: SUNSWEET,
+  },
+  {
+    ...at("work-tray-room"),
+    title: "Where the trays waited",
+    alt: "Interior of a timbered shed with tram tracks in the floor and fruit trays stacked along the wall.",
+    caption: "Fruit tray storage room at the Stevens Ranch, Coyote. Date not recorded.",
+    credit: HABS,
+  },
+  {
+    ...at("work-wagons-1918"),
+    title: "Off to the packing house, 1918",
+    alt: "Booklet page with photographs of wagons piled with sacks and a man examining fruit.",
+    caption: "Dried fruit arriving by the wagonload and being inspected. The place in California is not given.",
+    credit: SUNSWEET,
+  },
+  {
+    ...at("work-packers-1918"),
+    title: "Women packing, 1918",
+    alt: "Booklet page with photographs of grading machinery and rows of women in white caps packing fruit.",
+    caption: "Grading by size, then packing by hand. The place in California is not given.",
+    credit: SUNSWEET,
+  },
+  {
+    ...at("work-soldiers-1918"),
+    title: "Soldiers save the prunes, 1918",
+    alt: "Soldiers and farm workers around a wagon loaded with trays of prunes.",
+    caption: "Soldiers from Camp Fremont helped with the prune harvest when heavy storms threatened to spoil it. Dated October 1918. The county is not recorded.",
+    credit: "Underwood & Underwood. National Archives, 31482134",
+  },
+  {
+    ...at("work-children-pits-1918"),
+    title: "Children gathering pits, 1918",
+    alt: "Children in sun hats crouched on the ground in front of tall stacks of drying trays.",
+    caption: "“School children gathering waste fruit pits for gas masks, at Berryessa, Santa Clara County, California.” October 1918.",
+    credit: "R. H. Beck. National Archives, 26424000",
+  },
+  {
+    ...at("work-boys-pits-1918"),
+    title: "Pits for gas masks, about 1918",
+    alt: "Four boys in caps and overalls sitting around a box of fruit pits.",
+    caption: "“Japanese School Boys at Berryessa, Santa Clara County, Cal., gathering pits for gas masks.”",
+    credit: "R. H. Beck. National Archives, 20808870",
+  },
+];
+
+export const WORK_FILMS = [
+  {
+    src: "/archive/film/fruit-harvest-1921.mp4",
+    poster: at("film-harvest-1921").src,
+    title: "Ladders, trays and cannery, 1921",
+    note: "Silent, two minutes. Apricot pickers on tall ladders, a sea of prune trays, and women at work in a cannery. The film is about Santa Clara County; it does not name the orchards.",
+    credit: "Ford Motion Picture Laboratories, 1921. National Archives",
+  },
+  {
+    src: "/archive/film/drying-yard-1946.mp4",
+    poster: at("film-drying-1946").src,
+    title: "Cutting and drying, about 1946",
+    note: "In color, shown without its sound. Women cut fruit onto trays, the trays go through the sulphur houses, then out to the sun. The film does not say where this was.",
+    credit: "Del Monte Food Products, about 1946. Prelinger Archives, via the Internet Archive",
+  },
+];

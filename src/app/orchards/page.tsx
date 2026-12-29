@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { MapViewer } from "@/components/MapViewer";
 import { MotionPrefs } from "@/components/MotionPrefs";
-import { FruitWall, GrowerWall, LabelWall, LocalFruit } from "@/components/OrchardGallery";
+import { FruitWall, GrowerWall, LabelWall, LocalFruit, PlateWall } from "@/components/OrchardGallery";
 import { OrchardRegistry, type OrchardEntry } from "@/components/OrchardRegistry";
+import { WORK, WORK_FILMS } from "@/content/orchard-media";
 import { MAPS } from "@/content/maps";
 import { OVERLAYS } from "@/content/overlays";
 import ORCHARDS from "@/content/orchards.json";
@@ -89,6 +91,33 @@ export default function OrchardsPage() {
           </p>
           <FruitWall counts={counts} />
           <LocalFruit />
+        </section>
+
+        <section aria-labelledby="work" className="mt-28">
+          <h2 id="work" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            From tree to tray
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            After the blossom came the work: watering, picking, dipping, cutting, drying and
+            packing. Most of these pictures come from elsewhere in the valley, or from California
+            growers at large, and each caption says what is known about the place. The pickers and
+            cutters were seldom named. If your family did this work in Saratoga,{" "}
+            <a href={mail} className="text-blossom-ink underline underline-offset-2">
+              we would love to hear from you
+            </a>
+            .
+          </p>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            {WORK_FILMS.map((f) => (
+              <figure key={f.src}>
+                <FilmPlayer src={f.src} poster={f.poster} title={f.title} />
+                <figcaption className="mt-3 text-[0.92rem] leading-snug text-ink-soft">
+                  {f.note} <span className="block pt-1 text-[0.82rem]">{f.credit}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <PlateWall plates={WORK} />
         </section>
 
         <section aria-labelledby="labels" className="mt-28">
