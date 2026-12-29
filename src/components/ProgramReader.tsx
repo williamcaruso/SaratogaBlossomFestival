@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Piece, Program } from "@/content/archive";
-import { Arrow, Lightbox } from "./Lightbox";
+import { Arrow, Lightbox, dim, swiped } from "./Lightbox";
 
 /** How many strips a turning page is made of. More strips, smoother bend. */
 const STRIPS = 16;
@@ -153,8 +153,10 @@ function Reader({ program, scan, origin, onClose }: { program: Program; scan: nu
   const book = useRef<HTMLDivElement>(null);
   /** How far each leaf of the current piece has been turned. */
   const turns = useRef<{ k: number; p: number[]; run: ({ stop: () => void } | null)[] }>({ k: -1, p: [], run: [] });
-  const drag = useRef<{ x: number; y: number; px: number; py: number; leaf: number; dir: 1 | -1 | 0; moved: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; px: number; py: number; leaf: number; dir: 1 | -1 | 0; moved: number; lift: boolean; dy: number; v: number; at: number } | null>(null);
   const closing = useRef(false);
+  /** How far a swipe had pulled the program when it was let go. */
+  const pulled = useRef(0);
 
   const piece = program.pieces[at.k];
   const pages = piece.leaves.length;
@@ -260,8 +262,10 @@ function Reader({ program, scan, origin, onClose }: { program: Program; scan: nu
       if (scan === 0) setAt({ k: 0, i: 0 });
       setZoom(false);
       const x = to.left + to.width / 2 - window.innerWidth / 2;
-      const y = to.top + to.height / 2 - el.getBoundingClientRect().top - el.offsetHeight / 2;
+      const y = to.top + to.height / 2 - (el.getBoundingClientRect().top - pulled.current) - el.offsetHeight / 2;
       animate(el, { x, y, scale: to.height / size.h, opacity: scan === 0 ? 1 : 0 }, { duration: 0.6, ease: EASE }).then(onClose);
+    } else if (pulled.current) {
+      animate(el, { y: Math.sign(pulled.current) * window.innerHeight, opacity: 0 }, { duration: 0.28, ease: "easeOut" }).then(onClose);
     } else {
       animate(el, { opacity: 0, scale: 0.95 }, { duration: 0.25 }).then(onClose);
     }
@@ -321,7 +325,7 @@ function Reader({ program, scan, origin, onClose }: { program: Program; scan: nu
   /* Drag a page across, or tap a side to turn it. */
   const down = (e: RPointerEvent) => {
     if (e.button || (e.target as HTMLElement).closest("button")) return;
-    drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, leaf: -1, dir: 0, moved: 0 };
+    drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, leaf: -1, dir: 0, moved: 0, lift: false, dy: 0, v: 0, at: e.timeStamp };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const move = (e: RPointerEvent) => {
@@ -330,6 +334,20 @@ function Reader({ program, scan, origin, onClose }: { program: Program; scan: nu
     const dx = e.clientX - d.x;
     d.moved = Math.max(d.moved, Math.abs(dx), Math.abs(e.clientY - d.y));
     if (zoom) return setPan(limit({ x: d.px + dx, y: d.py + e.clientY - d.y }));
+    // A finger moving up or down puts the program away; across, it turns the page.
+    const dy = e.clientY - d.y;
+    if (!d.lift && !d.dir && e.pointerType === "touch") {
+      if (d.moved < 9) return;
+      d.lift = Math.abs(dy) > Math.abs(dx);
+    }
+    if (d.lift) {
+      d.v = (dy - d.dy) / Math.max(1, e.timeStamp - d.at);
+      d.at = e.timeStamp;
+      d.dy = dy;
+      if (flight.current) animate(flight.current, { y: dy }, { duration: 0 });
+      if (dialog.current) animate(dialog.current.querySelectorAll<HTMLElement>("[data-chrome]"), { opacity: dim(dy) }, { duration: 0 });
+      return;
+    }
     if (!d.dir && Math.abs(dx) > 6) {
       d.dir = dx < 0 ? 1 : -1;
       const l = d.dir === 1 ? t : t - 1;
@@ -350,6 +368,15 @@ function Reader({ program, scan, origin, onClose }: { program: Program; scan: nu
     const d = drag.current;
     drag.current = null;
     if (!d || zoom) return;
+    if (d.lift) {
+      if (e.type === "pointerup" && swiped(d.dy, e.timeStamp - d.at > 90 ? 0 : d.v)) {
+        pulled.current = d.dy;
+        return shut();
+      }
+      if (flight.current) animate(flight.current, { y: 0 }, { duration: 0.3, ease: EASE });
+      if (dialog.current) animate(dialog.current.querySelectorAll<HTMLElement>("[data-chrome]"), { opacity: 1 }, { duration: 0.3 });
+      return;
+    }
     const dx = e.clientX - d.x;
     if (d.moved < 6 && e.type === "pointerup") {
       // A tap: on the paper it turns the page, off the paper it closes.

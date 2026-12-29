@@ -21,6 +21,12 @@ const still = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("still");
 
+/** Whether a finger lifted after `dy` pixels, at `v` pixels a millisecond, meant to put the picture away. */
+export const swiped = (dy: number, v: number) => Math.abs(dy) > 110 || (Math.abs(dy) > 28 && Math.abs(v) > 0.45 && v > 0 === dy > 0);
+
+/** How much of the viewer's dark ground is left when the picture has been pulled `dy` pixels. */
+export const dim = (dy: number) => 1 - Math.min(0.75, Math.abs(dy) / (window.innerHeight * 0.55));
+
 /**
  * Fill the screen as far as the picture's shape allows. Small scans are
  * enlarged. Set in CSS so the size is right from the very first frame.
@@ -60,7 +66,7 @@ function over(thumb: HTMLElement, img: HTMLElement) {
 
 /**
  * A full-screen viewer for photographs and program pages.
- * Arrow keys page through, Escape closes. When `originFor` gives the thumbnail
+ * Arrow keys page through, Escape closes, and so does a swipe up or down. When `originFor` gives the thumbnail
  * a plate was opened from, the picture grows out of it and shrinks back into it.
  */
 export function Lightbox({
@@ -81,6 +87,8 @@ export function Lightbox({
   const dialog = useRef<HTMLDivElement>(null);
   const hidden = useRef<HTMLElement | null>(null);
   const closing = useRef(false);
+  /** How far a swipe had pulled the picture when it was let go. */
+  const pulled = useRef(0);
   const [bare, setBare] = useState(false);
 
   const parts = () => {
@@ -96,6 +104,7 @@ export function Lightbox({
   useLayoutEffect(() => {
     if (!open || index === null) return;
     closing.current = false;
+    pulled.current = 0;
     const { root, img, chrome } = parts();
     if (!root || still()) return;
     animate(chrome, { opacity: [0, 1] }, { duration: 0.35 });
@@ -134,9 +143,15 @@ export function Lightbox({
     if (!root || index === null || still()) return done();
     animate(chrome, { opacity: 0 }, { duration: 0.3 });
     const thumb = originFor?.(index) ?? null;
+    // Measure from where the picture belongs, not from where a swipe has left it.
+    const now = img?.style.transform ?? "";
+    if (img) img.style.transform = "none";
     const to = thumb && img ? over(thumb, img) : null;
+    if (img) img.style.transform = now;
     if (img && to) {
       animate(img, to, { duration: 0.42, ease: EASE }).then(done);
+    } else if (img && pulled.current) {
+      animate(img, { y: Math.sign(pulled.current) * window.innerHeight, opacity: 0 }, { duration: 0.28, ease: "easeOut" }).then(done);
     } else if (img) {
       animate(img, { opacity: 0, scale: 0.97 }, { duration: 0.25 }).then(done);
     } else {
@@ -191,6 +206,71 @@ export function Lightbox({
       document.body.style.overflow = prev;
     };
   }, [open, shut, step]);
+
+  // On a touch screen, pull the picture up or down to put it away.
+  useEffect(() => {
+    const root = dialog.current;
+    if (!open || !root) return;
+    let from: { x: number; y: number } | null = null;
+    let on = false;
+    let dy = 0;
+    let v = 0;
+    let last = 0;
+    let began = 0;
+    const settle = () => {
+      const { img, chrome } = parts();
+      if (on && img) animate(img, { y: 0, scale: 1 }, { duration: 0.3, ease: EASE });
+      if (on) animate(chrome, { opacity: 1 }, { duration: 0.3 });
+      from = null;
+      on = false;
+    };
+    const start = (e: TouchEvent) => {
+      // A second finger, or a picture already pinched larger, belongs to the browser's own zoom.
+      if (e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.02 || closing.current) return settle();
+      from = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      on = false;
+      dy = v = 0;
+      last = began = e.timeStamp;
+    };
+    const move = (e: TouchEvent) => {
+      if (!from) return;
+      const x = e.touches[0].clientX - from.x;
+      const y = e.touches[0].clientY - from.y;
+      if (!on) {
+        if (Math.max(Math.abs(x), Math.abs(y)) < 9) return;
+        if (Math.abs(x) > Math.abs(y)) return void (from = null);
+        on = true;
+      }
+      if (e.cancelable) e.preventDefault();
+      v = (y - dy) / Math.max(1, e.timeStamp - last);
+      last = e.timeStamp;
+      dy = y;
+      const { img, chrome } = parts();
+      if (img) animate(img, { y, scale: 1 - Math.min(0.12, Math.abs(y) / 2400) }, { duration: 0 });
+      animate(chrome, { opacity: dim(y) }, { duration: 0 });
+    };
+    const end = (e: TouchEvent) => {
+      // A flick is quick at the end, or quick throughout.
+      const mean = dy / Math.max(1, e.timeStamp - began);
+      if (on && (swiped(dy, e.timeStamp - last > 90 ? 0 : v) || swiped(dy, mean * 1.5))) {
+        from = null;
+        on = false;
+        pulled.current = dy;
+        return shut();
+      }
+      settle();
+    };
+    root.addEventListener("touchstart", start, { passive: true });
+    root.addEventListener("touchmove", move, { passive: false });
+    root.addEventListener("touchend", end);
+    root.addEventListener("touchcancel", settle);
+    return () => {
+      root.removeEventListener("touchstart", start);
+      root.removeEventListener("touchmove", move);
+      root.removeEventListener("touchend", end);
+      root.removeEventListener("touchcancel", settle);
+    };
+  }, [open, shut]);
 
   if (typeof document === "undefined") return null;
   const plate = index !== null ? plates[index] : null;
