@@ -56,11 +56,23 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       });
     };
     window.addEventListener("orchard:open", open);
+    // A fruit's portrait asks for the orchards that grew it.
+    const only = (e: Event) => {
+      setFruit((e as CustomEvent<string>).detail);
+      setQ("");
+      setMapped(false);
+      setPictured(false);
+      document.getElementById("registry")?.scrollIntoView({ block: "start", behavior: "auto" });
+    };
+    window.addEventListener("orchard:fruit", only);
     // Arriving from the Library with an entry's anchor in the address: open that entry.
     const hash = decodeURIComponent(window.location.hash.slice(1));
     const wanted = hash.startsWith("orchard-") ? entries.find((x) => orchardSlug(x.name) === hash) : undefined;
     if (wanted) window.dispatchEvent(new CustomEvent("orchard:open", { detail: wanted.name }));
-    return () => window.removeEventListener("orchard:open", open);
+    return () => {
+      window.removeEventListener("orchard:open", open);
+      window.removeEventListener("orchard:fruit", only);
+    };
   }, [entries]);
 
   const shown = useMemo(() => {

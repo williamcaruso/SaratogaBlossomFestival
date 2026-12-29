@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { MapViewer } from "@/components/MapViewer";
 import { MotionPrefs } from "@/components/MotionPrefs";
+import { FruitWall, LabelWall, LocalFruit } from "@/components/OrchardGallery";
 import { OrchardRegistry, type OrchardEntry } from "@/components/OrchardRegistry";
 import { MAPS } from "@/content/maps";
 import { OVERLAYS } from "@/content/overlays";
@@ -21,6 +22,7 @@ const FRUITS = ["prunes", "apricots", "cherries", "peaches", "pears", "apples", 
 export default function OrchardsPage() {
   const entries = ORCHARDS as OrchardEntry[];
   const fruits = FRUITS.filter((f) => entries.some((e) => e.cats.includes(f)));
+  const counts = Object.fromEntries(FRUITS.map((f) => [f, entries.filter((e) => e.cats.includes(f)).length]));
   const mail = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("For the orchard registry")}`;
   return (
     <MotionPrefs>
@@ -74,6 +76,35 @@ export default function OrchardsPage() {
             Bureau of Land Management. Present-day imagery and the survey maps of 1895 to 1991: U.S. Geological Survey. Aerial photographs of 1939, 1948 and 1956: UC Santa Barbara Library, Special Research Collections. Sanborn map of 1918: Library of Congress. Lot lines
             are shown for comparison only and carry no owner information.
           </p>
+        </section>
+
+        <section aria-labelledby="fruit" className="mt-28">
+          <h2 id="fruit" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            What the blossom became
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            The flowers were only the start. These are the fruits our orchards
+            grew, most of them painted for the U.S. Department of Agriculture. Few of the
+            specimens came from this valley, so each caption says where its fruit was grown.
+          </p>
+          <FruitWall counts={counts} />
+          <LocalFruit />
+        </section>
+
+        <section aria-labelledby="labels" className="mt-28">
+          <h2 id="labels" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            On the box, on the can
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            The valley&rsquo;s fruit went out into the world under paper labels bright enough to
+            stop a shopper. These are from San Jose and Cupertino. We have not yet found one
+            we can show from a Saratoga packer.{" "}
+            <a href={mail} className="text-blossom-ink underline underline-offset-2">
+              If you have one, please tell us
+            </a>
+            .
+          </p>
+          <LabelWall />
         </section>
 
         <section aria-labelledby="maps" className="mt-24">
