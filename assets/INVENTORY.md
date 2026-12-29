@@ -73,6 +73,8 @@ The original source files for the museum, kept as received. Nothing here is serv
 
 | File | Received as | What it is | Date | Creator / source | Used on the site as |
 |---|---|---|---|---|---|
+| `1901_blossom-festival-program_side-1_sjpl-arbuckle-csj-008.jpg` | `sjplephemer_25_full.jpg` | Front of the program sheet “The Blossoms Bloom For You!”; catalogued by the library as 1918-03, inscribed in pencil “Mar. 14 – 1901” | 1901 | Clyde Arbuckle Ephemera Collection, San José Public Library California Room (Arbuckle Research Files, Box 59, Folder 16); public domain; https://digitalcollections.sjlibrary.org/digital/collection/sjplephemer/id/25 | public/archive/programs/p17.jpg |
+| `1901_blossom-festival-program_side-2_sjpl-arbuckle-csj-008.jpg` | `sjplephemer_26_full.jpg` | Back of the same sheet: “Blossom Fete Song” | 1901 | as above; https://digitalcollections.sjlibrary.org/digital/collection/sjplephemer/id/26 | public/archive/programs/p18.jpg |
 | `1902-1913_blossom-festival-programs_three-originals_scan.pdf` | `SaratogaBlossomFestival.pdf` | Scan of three original printed programs: 1902 (pp. 1–2), 1912 (pp. 3–12), 1913 (pp. 13–16) | 1902, 1912, 1913 | Saratoga Improvement Society / Association; organizers' collection | public/archive/programs/p1–p16.jpg |
 
 ## Not in the public repository

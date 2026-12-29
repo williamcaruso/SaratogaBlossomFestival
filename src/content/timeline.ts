@@ -88,11 +88,18 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     body: [
       "The Improvement Association “voted unanimously to invite our friends about the Bay to another Blossom Festival. The memory of our first experiment last year is very pleasant.” Williams was plain about the purpose: “The leading motive in this Blossom Festival is religious.”",
       "The day was sunny. “Our county papers claimed an attendance of thousands,” more than 150 came down from the cities, athletes from Stanford and Santa Clara competed, and the books balanced.",
+      "The printed program survives. Guests were welcomed at the school house at 11:30 and dined at Kane's Hall at noon, with lunches at Cloud's Hall. Music and speaking followed at one o'clock, athletics at two, and the “farewell to the guests” at 2:30. The village kept the evening for itself, with an entertainment at Kane's Hall by the school children and the Congregational Sunday School Orchestra.",
+      "Someone who went wrote the date in pencil on their copy: “Mar. 14 – 1901.” The Pacific's reports put the festival on Friday, March 15. We have not yet settled which is right.",
     ],
     people: [
       { role: "President", names: "“Our President Pendleton,” of the Improvement Association" },
+      { role: "Athletics", names: "Edwin McCarthy" },
+      { role: "Soloist", names: "Milton Lawrence, with Miss Emily Baker, accompanist" },
+      { role: "Address", names: "C. W. Wooster, of San Jose" },
     ],
+    program: "1901",
     sources: [
+      { label: "San José Public Library, California Room: program sheet, catalogued as March 1918", url: "https://digitalcollections.sjlibrary.org/digital/collection/sjplephemer/id/25/rec/1" },
       { label: "The Pacific, Feb. 28, 1901", url: "https://archive.org/details/the-pacific_1901-02-28_50_9", scan: "the-pacific-1901-02-28-50-9" },
       { label: "The Pacific, Mar. 21, 1901", url: "https://archive.org/details/the-pacific_1901-03-21_50_12", scan: "the-pacific-1901-03-21-50-12" },
       { label: "Calisphere: 1901 program", url: "https://calisphere.org/item/ark:/13030/kt6n39q9xc/" },
@@ -104,7 +111,7 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "Tuesday, April 8",
     title: "Through prune orchards to Saratoga",
     body: [
-      "The earliest program in our collection. Guests were met at the Los Gatos train and driven “through prune orchards to Saratoga,” dined at Kane's Hall for fifty cents, and gathered on the school grounds for literary exercises under the Hon. M. H. Myrick of San Francisco.",
+      "Guests were met at the Los Gatos train and driven “through prune orchards to Saratoga,” dined at Kane's Hall for fifty cents, and gathered on the school grounds for literary exercises under the Hon. M. H. Myrick of San Francisco.",
       "Excursion tickets were good for a week of valley festivals: Los Gatos on April 9, Campbell on the 10th, San Jose on the 11th and 12th.",
     ],
     facts: [

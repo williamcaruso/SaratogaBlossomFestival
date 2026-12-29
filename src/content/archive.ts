@@ -554,6 +554,38 @@ const page = (n: number, w: number, h: number, alt: string, caption?: string): P
 
 export const PROGRAMS: Program[] = [
   {
+    id: "1901",
+    year: 1901,
+    ordinal: "Second",
+    date: "March 1901",
+    publisher: "Printed at the Saratoga Star office",
+    summary:
+      "A single sheet, printed on both sides, headed “The Blossoms Bloom For You!” The library that holds it catalogues it as March 1918, but a pencilled note in the margin reads “Mar. 14 – 1901,” and the day it sets out, with dinner at Kane's Hall and athletics on the school grounds, is the festival of the first years.",
+    highlights: [
+      "The order of the day, from the 11:30 welcome at the school house to the 7:30 evening program at Kane's Hall",
+      "The “Blossom Fete Song,” to the tune of “Beulah Land,” credited to the Saratoga Star",
+      "“Li Hung Chang's Lullaby to the Powers,” Anonymous",
+    ],
+    pages: [
+      {
+        src: "/archive/programs/p17.jpg",
+        w: 1500,
+        h: 2549,
+        alt: "1901 program, front: “The Blossoms Bloom For You!” with the times of the day, the afternoon and evening programs, merchants' advertisements, and a pencilled note in the margins.",
+        caption: "Front: the order of the day and the afternoon and evening programs. The pencilled note in the right margin reads “Mar. 14 – 1901.”",
+        credit: "Clyde Arbuckle Ephemera Collection, San José Public Library California Room · public domain",
+      },
+      {
+        src: "/archive/programs/p18.jpg",
+        w: 1500,
+        h: 2562,
+        alt: "1901 program, back: the words of the “Blossom Fete Song,” to the tune of Beulah Land, signed Saratoga Star.",
+        caption: "Back: the “Blossom Fete Song,” sung by the audience in the afternoon and again to close the evening.",
+        credit: "Clyde Arbuckle Ephemera Collection, San José Public Library California Room · public domain",
+      },
+    ],
+  },
+  {
     id: "1902",
     year: 1902,
     ordinal: "Third Annual",

@@ -6,6 +6,26 @@ import type { Roll } from "./types";
  */
 export const ROLLS: Roll[] = [
   {
+    id: "roll-1901",
+    year: 1901,
+    title: "Second Blossom Festival",
+    note: "“The Blossoms Bloom For You!” · March 1901",
+    program: "1901",
+    groups: [
+      { name: "Athletics", members: ["Edwin McCarthy, manager"] },
+      {
+        name: "Afternoon and evening programs",
+        members: [
+          "Milton Lawrence, Soloist",
+          "Miss Emily Baker, Accompanist",
+          "Mrs. S. A. Nesbit, Recitation",
+          "C. W. Wooster, of San Jose, Address",
+        ],
+      },
+      { name: "Advertisers", members: ["Tomlinson & Gardner", "Cloud", "T. V. Brown", "Star Office"] },
+    ],
+  },
+  {
     id: "roll-1902",
     year: 1902,
     title: "Third Annual Blossom Festival",

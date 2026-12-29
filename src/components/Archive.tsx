@@ -20,7 +20,7 @@ export function Archive() {
         }
       >
         <p>
-          Three original programs, the photographs and three films. Open
+          Four original programs, the photographs and three films. Open
           anything to look closely. The programs can be read page by page.
         </p>
       </GalleryHeading>

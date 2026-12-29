@@ -2,15 +2,14 @@
  * The call for records. `HELD` are programs we have scanned in full;
  * `ELSEWHERE` are programs known to survive in a library but not yet here.
  */
-export const HELD = [1902, 1912, 1913];
+export const HELD = [1901, 1902, 1912, 1913];
 export const ELSEWHERE: Record<number, string> = {
-  1901: "A copy is catalogued on Calisphere",
   1918: "A copy is catalogued on Calisphere",
 };
 
 export const WANTED = {
   title: "Help us find the rest",
-  lede: "The festival ran for forty-two springs. We hold the programs of three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
+  lede: "The festival ran for forty-two springs. We hold the programs of four. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
   asks: [
     { title: "Programs", body: "Any year, any condition. A phone photograph of each page is enough to start." },
     { title: "Photographs & film", body: "Snapshots, postcards, home movies. Tell us who is in them if you know." },
