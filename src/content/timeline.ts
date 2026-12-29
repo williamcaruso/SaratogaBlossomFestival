@@ -198,12 +198,15 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1907: {
     status: "not-held",
     ordinal: "Eighth Annual",
-    date: "Late March",
+    date: "Set for Saturday, March 23",
     title: "Washed to shreds",
     body: [
+      "On March 20 the San Jose Mercury reported that the rain had “failed to throw its gloom over the enthusiasm of the workers.” Hundreds of letters were coming in daily, and the church ladies were to serve the lunches. Then came Saturday.",
       "“The tremendous rain storm which washed Saratoga's Eighth Annual Blossom Festival to shreds was the culmination of eighteen stormy Saturdays.” More than a score of guests came anyway.",
     ],
-    sources: [ia("The Pacific, Apr. 18, 1907", "pacific-san-francisco_1907-04-18_57_16", "pacific-1907-04-18")],
+    photo: "foothills-1907",
+    photos: ["cartoon-1907"],
+    sources: [{ label: "San Jose Mercury, Mar. 13, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070313.2.92" }, { label: "San Jose Mercury, Mar. 20, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070320.2.106" }, { label: "Los Gatos Mail, Mar. 21, 1907, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGMN19070321.1.1" }, ia("The Pacific, Apr. 18, 1907", "pacific-san-francisco_1907-04-18_57_16", "pacific-1907-04-18")],
   },
   1908: {
     status: "held",
@@ -479,13 +482,15 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     title: "A Perfect Day",
     body: [
       "The songwriter Carrie Jacobs-Bond was guest of honor, and sat at the piano to accompany her own “A Perfect Day.” Alexander Stewart directed the music, with the College of the Pacific chorus and orchestra, the San Jose High School Orchestra and an American Legion quartet. Saratoga, said the Campbell paper, was “host to thousands.”",
+      "The Saratoga Star printed the program for both days on its front page: a baseball game to open, Senator James D. Phelan to speak on Saturday, a sunrise service at Three Oaks, and at the close “A Perfect Day,” “sung by audience and chorus.” The paper's joke forecast warned of “a rather energetic formation of gas vapor proceeding from the rear end of Fords, mostly, and centering toward Saratoga.”",
     ],
     people: [
       { role: "Guest of honor", names: "Carrie Jacobs-Bond" },
       { role: "Music", names: "Alexander Stewart" },
     ],
-    photo: "valley-1923",
-    sources: [{ label: "California Southland, July 1923, p. 8", url: "https://archive.org/details/calsouthl05unse/page/n179" }, 
+    photo: "star-panorama-1923",
+    photos: ["star-program-1923", "valley-1923"],
+    sources: [{ label: "Saratoga Star, Mar. 22, 1923, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=STS19230322.1.1" },{ label: "California Southland, July 1923, p. 8", url: "https://archive.org/details/calsouthl05unse/page/n179" }, 
       { label: "Oakland Tribune, Mar. 24, 1923", url: "https://archive.org/details/oakland-tribune-1923-03-24", scan: "oakland-tribune-1923-03-24" },
       { label: "The Billboard, May 19, 1923", url: "https://archive.org/details/sim_billboard_1923-05-19_35_20", scan: "sim-billboard-1923-05-19-35-20" },
       ia("Campbell Interurban Press, Mar. 30, 1923", "cacblm_000701", "cacblm-000701"),

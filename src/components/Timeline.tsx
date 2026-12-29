@@ -299,7 +299,7 @@ function Entry({ f }: { f: Festival }) {
                             height={m.h}
                             alt={m.alt}
                             sizes={m.w / m.h > 2.5 ? "(min-width: 768px) 576px, 90vw" : "150px"}
-                            className="photo h-full w-full object-cover"
+                            className={`photo h-full w-full object-cover ${m.h / m.w > 1.8 ? "object-top" : ""}`}
                           />
                         </span>
                       </Zoomable>
