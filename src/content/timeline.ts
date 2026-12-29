@@ -202,11 +202,13 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     title: "Washed to shreds",
     body: [
       "On March 20 the San Jose Mercury reported that the rain had “failed to throw its gloom over the enthusiasm of the workers.” Hundreds of letters were coming in daily, and the church ladies were to serve the lunches. Then came Saturday.",
-      "“The tremendous rain storm which washed Saratoga's Eighth Annual Blossom Festival to shreds was the culmination of eighteen stormy Saturdays.” More than a score of guests came anyway.",
+      "“Even the perennial sunshine of Rev. Edwin Sydney Williams and the people of Saratoga could not withstand the terrific downpour.” The roads were washed out, and the committees stayed on hand all day for visitors who hardly came. They decided to try again later, or on May Day: “The people of Saratoga are determined not to be entirely cheated out of their spring day of rejoicing.”",
+      "That day the committee wrote to the festival's friends: “We would remind ourselves, and them, that California's wet seasons are her fruitful seasons.” We have not yet learned whether the later festival was held.",
+      "The Pacific's column “Acorns from Three Oaks,” sent from Williams's home and signed “Aloha,” told it in April: “The tremendous rain storm which washed Saratoga's Eighth Annual Blossom Festival to shreds was the culmination of eighteen stormy Saturdays.” More than a score of guests came anyway, and the writer saw a ranchman and his family “taking home unused chicken pies, a cook stove, and provisions, in the rain, but they were cheerful because of a duty attempted.”",
     ],
     photo: "foothills-1907",
     photos: ["cartoon-1907"],
-    sources: [{ label: "San Jose Mercury, Mar. 13, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070313.2.92" }, { label: "San Jose Mercury, Mar. 20, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070320.2.106" }, { label: "Los Gatos Mail, Mar. 21, 1907, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGMN19070321.1.1" }, ia("The Pacific, Apr. 18, 1907", "pacific-san-francisco_1907-04-18_57_16", "pacific-1907-04-18")],
+    sources: [{ label: "San Jose Mercury and Herald, Mar. 24, 1907, p. 11", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070324.2.100" }, { label: "San Jose Mercury, Mar. 13, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070313.2.92" }, { label: "San Jose Mercury, Mar. 20, 1907, p. 10", url: "https://cdnc.ucr.edu/?a=d&d=SJMN19070320.2.106" }, { label: "Los Gatos Mail, Mar. 21, 1907, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGMN19070321.1.1" }, ia("The Pacific, Apr. 18, 1907", "pacific-san-francisco_1907-04-18_57_16", "pacific-1907-04-18")],
   },
   1908: {
     status: "held",
