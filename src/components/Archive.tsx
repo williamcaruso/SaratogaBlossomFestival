@@ -1,12 +1,23 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import { FILMS, PHOTOS, PROGRAMS } from "@/content/archive";
+import type { CSSProperties, ReactNode } from "react";
+import { FILMS, FOUND_PROGRAMS, PHOTOS, PROGRAMS } from "@/content/archive";
 import { SITE } from "@/content/site";
-import { ELSEWHERE, HELD, WANTED } from "@/content/wanted";
+import { ELSEWHERE, HELD, IN_PAPERS, WANTED } from "@/content/wanted";
 import { FilmPlayer } from "./FilmPlayer";
 import { GalleryHeading } from "./GalleryHeading";
 import { Zoomable } from "./Lightbox";
+import { Pamphlet, ProgramOpener } from "./ProgramReader";
 import { Reveal } from "./Reveal";
+
+/** The mark on anything we show but do not own. */
+function NotOurs({ children }: { children?: ReactNode }) {
+  return (
+    <span className="label inline-block border border-dashed border-blossom-ink px-2.5 py-1.5 leading-snug text-blossom-ink">
+      Not in our collection
+      {children && <span className="mt-1 block normal-case tracking-normal">{children}</span>}
+    </span>
+  );
+}
 
 export function Archive() {
   return (
@@ -20,8 +31,8 @@ export function Archive() {
         }
       >
         <p>
-          Four original programs, the photographs and three films. Open
-          anything to look closely. The programs can be read page by page.
+          Four printed programs to open and leaf through, the photographs and
+          three films. Open anything to look closely.
         </p>
       </GalleryHeading>
 
@@ -35,24 +46,14 @@ export function Archive() {
             className="grid scroll-mt-24 items-center gap-10 md:grid-cols-12 md:gap-14"
           >
             <div className={`md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
-              <Zoomable plates={p.pages} label={`Open the ${p.year} program`} className="relative mx-auto w-full max-w-md">
-                <span
-                  data-reveal="image"
-                  className="relative block overflow-hidden bg-paper-soft shadow-[0_18px_40px_-18px_rgba(43,34,29,0.45)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:-translate-y-1"
-                >
-                  <Image
-                    src={p.pages[0].src}
-                    width={p.pages[0].w}
-                    height={p.pages[0].h}
-                    alt={p.pages[0].alt}
-                    sizes="(min-width: 768px) 420px, 90vw"
-                    className="h-auto w-full"
-                  />
-                </span>
-                <span className="label absolute bottom-4 right-4 flex items-center gap-2 bg-ink px-3 py-2 text-paper opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  Read all {p.pages.length} pages
-                </span>
-              </Zoomable>
+              <div data-reveal>
+                <ProgramOpener program={p} label={`Open the ${p.year} program and turn its pages`} className={`relative mx-auto w-full ${p.id === "1901" ? "max-w-[17rem]" : "max-w-sm"}`}>
+                  <Pamphlet program={p} sizes="(min-width: 768px) 384px, 90vw" />
+                  <span className="label mt-12 block text-center text-ink-soft transition-colors group-hover:text-blossom-ink">
+                    {p.pages.length === 2 && p.pieces[0].leaves.length === 2 ? "Pick it up and turn it over" : "Open it and turn the pages"}
+                  </span>
+                </ProgramOpener>
+              </div>
             </div>
 
             <div className={`md:col-span-6 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
@@ -65,6 +66,11 @@ export function Archive() {
               <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-1 italic text-ink-faint">
                 {p.date}
               </p>
+              {p.holder && (
+                <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-4">
+                  <NotOurs>Original at the {p.holder}</NotOurs>
+                </p>
+              )}
               <p data-reveal style={{ "--i": 3 } as CSSProperties} className="mt-5 text-ink-soft">
                 {p.summary}
               </p>
@@ -82,20 +88,90 @@ export function Archive() {
               </ul>
               <div data-reveal style={{ "--i": 8 } as CSSProperties} className="mt-6 flex flex-wrap gap-2">
                 {p.pages.map((pg, j) => (
-                  <Zoomable
+                  <ProgramOpener
                     key={pg.src}
-                    plates={p.pages}
-                    start={j}
+                    program={p}
+                    scan={j}
                     label={`Open page ${j + 1} of the ${p.year} program`}
                     className="h-16 w-12 overflow-hidden border border-rule bg-paper-soft transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-blossom-deep"
                   >
                     <Image src={pg.src} width={pg.w} height={pg.h} alt="" sizes="48px" className="h-full w-full object-cover" />
-                  </Zoomable>
+                  </ProgramOpener>
                 ))}
               </div>
             </div>
           </Reveal>
         ))}
+      </div>
+
+      {/* Programs known from newspapers and libraries */}
+      <div id="found-programs" data-stop className="mx-auto mt-28 max-w-7xl scroll-mt-20 px-5 sm:px-8">
+        <Reveal>
+          <h3 data-reveal className="display text-[clamp(2.1rem,4vw,3.3rem)]">Found, but not in our collection</h3>
+          <p data-reveal style={{ "--i": 1 } as CSSProperties} className="mt-4 max-w-2xl text-ink-soft">
+            We do not have these programs. Most are known only because a newspaper printed them; one sheet belongs to
+            another museum. If you have an original, we would love to see it.
+          </p>
+          <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+            {FOUND_PROGRAMS.filter((f) => f.plates).map((f, i) => (
+              <li key={f.year} id={`found-${f.year}`} data-reveal style={{ "--i": 2 + i } as CSSProperties} className="scroll-mt-28">
+                <Zoomable plates={f.plates!} label={`View the ${f.year} program, which is not in our collection`} className="w-full">
+                  <span className="block aspect-[3/4] overflow-hidden border border-dashed border-ink-faint/70 bg-paper p-2">
+                    <Image
+                      src={f.plates![0].src}
+                      width={f.plates![0].w}
+                      height={f.plates![0].h}
+                      alt={f.plates![0].alt}
+                      sizes="(min-width: 1024px) 290px, 45vw"
+                      style={f.show === "middle" ? { objectPosition: "50% 56%" } : undefined}
+                      className={`h-full w-full ${f.show === "whole" ? "object-contain" : "object-cover"} ${f.show === "bottom" ? "object-bottom" : f.show === "top" ? "object-top" : ""}`}
+                    />
+                  </span>
+                </Zoomable>
+                <p className="mt-3">
+                  <NotOurs />
+                </p>
+                <p className="mt-3 font-display text-[1.25rem] leading-snug">
+                  {f.year}: {f.title}
+                </p>
+                <p className="mt-1 text-[0.95rem] italic leading-snug text-ink-faint">{f.where}</p>
+                <p className="mt-2 text-[0.98rem] leading-snug text-ink-soft">{f.note}</p>
+                <a href={f.url} target="_blank" rel="noreferrer" data-ext className="mt-2 inline-block text-[0.92rem] underline decoration-blossom-deep underline-offset-4">
+                  {f.linkLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p data-reveal className="mt-14 max-w-2xl text-ink-soft">
+            Four more were printed in local papers. We know these from transcriptions and have not yet checked the pages
+            ourselves, so there is no picture here.
+          </p>
+          <ul className="mt-5 border-t border-dashed border-ink-faint/70">
+            {FOUND_PROGRAMS.filter((f) => !f.plates).map((f) => (
+              <li
+                key={f.year}
+                id={`found-${f.year}`}
+                data-reveal
+                className="grid scroll-mt-28 items-baseline gap-x-6 gap-y-1 border-b border-dashed border-ink-faint/70 py-4 md:grid-cols-[4rem_1fr_1fr_auto]"
+              >
+                <span className="font-display text-[1.4rem] tabular-nums">{f.year}</span>
+                <span>
+                  <span className="font-display text-[1.12rem]">{f.title}</span>
+                  <span className="block text-[0.95rem] text-ink-soft">{f.note}</span>
+                </span>
+                <span className="text-[0.95rem]">
+                  <span className="italic text-ink-faint">{f.where}</span>
+                  <a href={f.url} target="_blank" rel="noreferrer" data-ext className="block underline decoration-blossom-deep underline-offset-4">
+                    {f.linkLabel}
+                  </a>
+                </span>
+                <span className="mt-1 md:mt-0">
+                  <NotOurs />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
 
       {/* The call for records */}
@@ -143,13 +219,14 @@ export function Archive() {
               {Array.from({ length: 42 }, (_, k) => 1900 + k).map((y) => {
                 const held = HELD.includes(y);
                 const known = ELSEWHERE[y];
+                const paper = IN_PAPERS.includes(y);
                 return (
                   <li
                     key={y}
                     className={`flex h-11 items-center justify-center text-[0.86rem] tabular-nums ${
                       held
                         ? "bg-ink text-paper"
-                        : known
+                        : known || paper
                           ? "border border-ink bg-paper text-ink"
                           : "border border-dashed border-ink-faint/60 text-ink-faint"
                     }`}
@@ -158,6 +235,11 @@ export function Archive() {
                       <a href={`#program-${y}`} className="flex h-full w-full items-center justify-center">
                         {y}
                         <span className="sr-only">: in the archive</span>
+                      </a>
+                    ) : paper ? (
+                      <a href={`#found-${y}`} className="flex h-full w-full items-center justify-center">
+                        {y}
+                        <span className="sr-only">: printed in a newspaper, original wanted</span>
                       </a>
                     ) : (
                       <>
@@ -171,6 +253,7 @@ export function Archive() {
             </ul>
             <p data-reveal style={{ "--i": 2 } as CSSProperties} aria-hidden className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.86rem] text-ink-soft">
               <span className="flex items-center gap-2"><span className="h-3 w-3 bg-ink" /> In the archive</span>
+              <span className="flex items-center gap-2"><span className="h-3 w-3 border border-ink bg-paper" /> Printed in a newspaper, original wanted</span>
               {Object.keys(ELSEWHERE).length > 0 && (
                 <span className="flex items-center gap-2"><span className="h-3 w-3 border border-ink bg-paper" /> Known in a library</span>
               )}

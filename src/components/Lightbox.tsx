@@ -2,7 +2,7 @@
 
 import { AnimatePresence, animate, motion } from "motion/react";
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 export type Plate = {
@@ -22,23 +22,16 @@ const still = () =>
   document.documentElement.classList.contains("still");
 
 /**
- * Size the picture to fill its frame as far as its shape allows. Small scans
- * are enlarged, so the viewer is never smaller than the picture on the page.
+ * Fill the screen as far as the picture's shape allows. Small scans are
+ * enlarged. Set in CSS so the size is right from the very first frame.
  */
-function settle(img: HTMLElement) {
-  const box = img.parentElement;
-  const w = Number(img.getAttribute("width"));
-  const h = Number(img.getAttribute("height"));
-  if (!box || !w || !h) return;
-  const cs = getComputedStyle(box);
-  const bw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const bh = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const k = Math.min(bw / w, bh / h);
-  img.style.width = `${w * k}px`;
-  img.style.height = `${h * k}px`;
-  img.style.maxWidth = "none";
-  img.style.maxHeight = "none";
-}
+const fill = (p: Plate): CSSProperties => ({
+  width: `min(100vw, calc(100dvh * ${p.w / p.h}))`,
+  height: "auto",
+  aspectRatio: `${p.w} / ${p.h}`,
+  maxWidth: "none",
+  maxHeight: "none",
+});
 
 /**
  * Where the large image has to sit, and how it has to be clipped, to lie
@@ -99,16 +92,6 @@ export function Lightbox({
     };
   };
 
-  // Fit every plate to the frame, and again whenever the window changes.
-  const src = index !== null ? plates[index]?.src : null;
-  useLayoutEffect(() => {
-    if (!src) return;
-    const fit = () => dialog.current?.querySelectorAll<HTMLElement>("img[data-shot]").forEach(settle);
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, [src]);
-
   // Opening: the picture grows out of the thumbnail that was clicked.
   useLayoutEffect(() => {
     if (!open || index === null) return;
@@ -117,7 +100,6 @@ export function Lightbox({
     if (!root || still()) return;
     animate(chrome, { opacity: [0, 1] }, { duration: 0.35 });
     const thumb = originFor?.(index) ?? null;
-    if (img) settle(img);
     const from = thumb && img ? over(thumb, img) : null;
     if (thumb && img && from) {
       // Until the large file arrives, show the small one already on screen.
@@ -263,7 +245,8 @@ export function Lightbox({
                     e.stopPropagation();
                     setBare((v) => !v);
                   }}
-                  className="max-h-full w-auto max-w-full object-contain shadow-2xl"
+                  style={fill(plate)}
+                  className="shrink-0 shadow-2xl"
                 />
               </motion.div>
             </AnimatePresence>
@@ -295,7 +278,7 @@ export function Lightbox({
   );
 }
 
-function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
+export function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
     <button
       data-chrome

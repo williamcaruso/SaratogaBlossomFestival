@@ -7,6 +7,7 @@ import type { Festival } from "@/content/types";
 import { Blossom, LOOKS, type Species } from "./Blossom";
 import { GalleryHeading } from "./GalleryHeading";
 import { Zoomable } from "./Lightbox";
+import { ProgramOpener } from "./ProgramReader";
 import { Reveal } from "./Reveal";
 import { MiniTimeline } from "./MiniTimeline";
 import { TimelineRail } from "./TimelineRail";
@@ -316,10 +317,10 @@ function Entry({ f }: { f: Festival }) {
                 </figcaption>
                 <div className={`mt-3 grid gap-2 ${pr.pages.length > 2 ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-2"}`}>
                   {pr.pages.map((pg, k) => (
-                    <Zoomable
+                    <ProgramOpener
                       key={pg.src}
-                      plates={pr.pages}
-                      start={k}
+                      program={pr}
+                      scan={k}
                       label={`Open page ${k + 1} of the ${pr.year} program`}
                       className="w-full self-start"
                     >
@@ -333,7 +334,7 @@ function Entry({ f }: { f: Festival }) {
                           className="h-auto w-full"
                         />
                       </span>
-                    </Zoomable>
+                    </ProgramOpener>
                   ))}
                 </div>
               </figure>

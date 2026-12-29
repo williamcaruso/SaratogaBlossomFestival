@@ -749,8 +749,24 @@ export type Program = {
   publisher: string;
   summary: string;
   highlights: string[];
+  /** Set when the original is not ours: who has it. */
+  holder?: string;
+  /** The scans, exactly as they were made. */
   pages: Plate[];
+  /** The same pages cut out along the paper's edge, for the 3D reader. */
+  pieces: Piece[];
 };
+
+/** One thing you could pick up: a folded program, a booklet or a loose sheet. */
+export type Piece = {
+  /** Size of one page. */
+  w: number;
+  h: number;
+  /** In reading order: front, back of the first leaf, and so on. */
+  leaves: { src: string; alt: string; scan: number }[];
+};
+
+const leaf = (name: string, scan: number, alt: string) => ({ src: `/archive/programs/leaves/${name}.webp`, scan, alt });
 
 const page = (n: number, w: number, h: number, alt: string, caption?: string): Plate => ({
   src: `/archive/programs/p${n}.jpg`,
@@ -768,6 +784,7 @@ export const PROGRAMS: Program[] = [
     ordinal: "Second",
     date: "Friday, March 15, 1901",
     publisher: "Printed at the Saratoga Star office",
+    holder: "San José Public Library",
     summary:
       "A single sheet, printed on both sides, headed “The Blossoms Bloom For You!” The library that holds it catalogues it as March 1918, but a pencilled note in the margin reads “Mar. 14 – 1901” (the newspapers give the 15th), and the day it sets out, with dinner at Kane's Hall and athletics on the school grounds, is the festival of the first years.",
     highlights: [
@@ -793,6 +810,16 @@ export const PROGRAMS: Program[] = [
         credit: "Clyde Arbuckle Ephemera Collection, San José Public Library California Room · public domain",
       },
     ],
+    pieces: [
+      {
+        w: 1300,
+        h: 2214,
+        leaves: [
+          leaf("1901-1", 0, "1901 program, front: the order of the day and the afternoon and evening programs."),
+          leaf("1901-2", 1, "1901 program, back: the words of the “Blossom Fete Song.”"),
+        ],
+      },
+    ],
   },
   {
     id: "1902",
@@ -811,6 +838,18 @@ export const PROGRAMS: Program[] = [
       page(1, 1236, 955, "1902 program, outside: California Hymn, The Foot-Path to Peace, and the welcome with officers and committees.", "Outside of the 1902 program: the welcome, the officers of the Saratoga Improvement Society and the Committee of Arrangements."),
       page(2, 1600, 1236, "1902 program, inside: the day's programme surrounded by advertisements from Saratoga merchants.", "Inside: the day's programme, from the 9 a.m. committee meeting to the 5 p.m. special train."),
     ],
+    pieces: [
+      {
+        w: 799,
+        h: 1059,
+        leaves: [
+          leaf("1902-1", 0, "1902 program, front: the welcome, the officers and the committees."),
+          leaf("1902-2", 1, "1902 program, inside left: the programme from 9 a.m. to 5 p.m., beside advertisements."),
+          leaf("1902-3", 1, "1902 program, inside right: the programme continued, beside advertisements."),
+          leaf("1902-4", 0, "1902 program, back: the California Hymn and The Foot-Path to Peace."),
+        ],
+      },
+    ],
   },
   {
     id: "1912",
@@ -819,7 +858,7 @@ export const PROGRAMS: Program[] = [
     date: "Saturday, March 23, 1912",
     publisher: "Saratoga Improvement Association",
     summary:
-      "A ten-page booklet for a two-day event: Blossom Day on Saturday with a Pageant of Early California Life, and a Blossom Sunday service.",
+      "An eight-page stapled booklet and a separate printed sheet, for a two-day event: Blossom Day on Saturday with a Pageant of Early California Life, and a Blossom Sunday service.",
     highlights: [
       "Edwin Sidney Williams named “Father” of Blossom Festival",
       "Pageant: Indians, padres, caballeros, miners and an overland emigrant train",
@@ -835,7 +874,31 @@ export const PROGRAMS: Program[] = [
       page(9, 1236, 1600, "1912 program: a welcome from the merchants of San Jose."),
       page(10, 1236, 1600, "1912 program: “Consider what these wonderful blossoms have done.”", "“Consider what these wonderful blossoms have done.”"),
       page(11, 1600, 1236, "1912 program: the full list of committees.", "Every committee of the 1912 festival."),
-      page(12, 1600, 1236, "1912 program back cover: The New Saratoga Inn will open about May 1, 1912."),
+      page(12, 1600, 1236, "1912 program, back of the separate sheet: The New Saratoga Inn will open about May 1, 1912."),
+    ],
+    pieces: [
+      {
+        w: 1100,
+        h: 1563,
+        leaves: [
+          leaf("1912-1", 0, "1912 program: cover: Thirteenth Annual Blossom Festival."),
+          leaf("1912-2", 1, "1912 program: advertisements and a history of the first commercial prune orchard."),
+          leaf("1912-3", 2, "1912 program: Blossom Day schedule and the Pageant of Early California Life."),
+          leaf("1912-4", 3, "1912 program: afternoon speakers and Blossom Sunday."),
+          leaf("1912-5", 4, "1912 program: Blossom Sunday continued, and facts about the Santa Clara Valley."),
+          leaf("1912-6", 5, "1912 program: Saratoga advertisements."),
+          leaf("1912-7", 6, "1912 program: a welcome from the merchants of San Jose."),
+          leaf("1912-8", 7, "1912 program: “Consider what these wonderful blossoms have done”."),
+        ],
+      },
+      {
+        w: 1562,
+        h: 1016,
+        leaves: [
+          leaf("1912-sheet-1", 8, "1912 program, separate sheet: the full list of committees."),
+          leaf("1912-sheet-2", 9, "1912 program, back of the separate sheet: The New Saratoga Inn will open about May 1, 1912."),
+        ],
+      },
     ],
   },
   {
@@ -857,6 +920,121 @@ export const PROGRAMS: Program[] = [
       page(15, 1236, 1600, "1913 program: the Blossom Fête continued, afternoon speakers and Blossom Sunday."),
       page(16, 1236, 1600, "1913 program: hymns and the Oriental Fête at Nippon Mura."),
     ],
+    pieces: [
+      {
+        w: 1100,
+        h: 1563,
+        leaves: [
+          leaf("1913-1", 0, "1913 program: cover: Fourteenth Annual Blossom Festival."),
+          leaf("1913-2", 1, "1913 program: Blossom Day schedule and the Blossom Fête."),
+          leaf("1913-3", 2, "1913 program: the Blossom Fête continued, afternoon speakers and Blossom Sunday."),
+          leaf("1913-4", 3, "1913 program: hymns and the Oriental Fête at Nippon Mura."),
+        ],
+      },
+    ],
+  },
+];
+
+/* ---------- Programs we have found but do not hold ---------- */
+
+export type FoundProgram = {
+  year: number;
+  title: string;
+  /** Who printed it, or who has it. */
+  where: string;
+  note: string;
+  url: string;
+  linkLabel: string;
+  plates?: Plate[];
+  /** How the preview is framed: which end of a tall clipping, or the whole sheet. */
+  show?: "top" | "middle" | "bottom" | "whole";
+};
+
+const cdnc = (id: string) => `https://cdnc.ucr.edu/?a=d&d=${id}`;
+const clip = (src: string, w: number, h: number, alt: string, caption: string, credit: string): Plate => ({ src, w, h, alt, caption, credit });
+
+export const FOUND_PROGRAMS: FoundProgram[] = [
+  {
+    year: 1920,
+    title: "The Sunday chorus",
+    where: "Printed in the Oakland Tribune, March 28, 1920",
+    note: "Under the heading “Today's Program”: Mozart, Rossini and Haydn, with old songs between.",
+    url: "https://archive.org/details/oakland-tribune-1920-03-28",
+    linkLabel: "Internet Archive",
+    show: "bottom",
+    plates: [
+      clip("/archive/sources/oakland-tribune-1920-03-28.jpg", 485, 1707, "Newspaper column on the 1920 festival, ending with the program of the chorus.", "The program begins under “Today's Program,” near the foot of the column.", "Not in our collection · Oakland Tribune, March 28, 1920 · scanned by the Internet Archive"),
+      clip("/archive/sources/oakland-tribune-1920-03-28-page.jpg", 1529, 2000, "Full page of the Oakland Tribune, March 28, 1920.", "The full page.", "Not in our collection · Oakland Tribune, March 28, 1920 · scanned by the Internet Archive"),
+    ],
+  },
+  {
+    year: 1922,
+    title: "The Radio Concert Program",
+    where: "Original sheet at History San José",
+    note: "A separate printed sheet for the radio concerts, hour by hour. It is not the main festival program.",
+    url: "https://archive.org/details/2021-23-6",
+    linkLabel: "The Herrold album",
+    show: "whole",
+    plates: [
+      clip("/archive/photos/1922-radio-program.jpg", 1823, 2400, "A worn printed sheet on an album page, headed Saratoga Blossom Festival Radio Concert Program.", "“Something new every minute.” The printed program of the radio concerts, “at the Radio Field.”", "Not in our collection · History San José, Herrold album, 2021-23-6 · CC BY-NC-ND 4.0"),
+    ],
+  },
+  {
+    year: 1923,
+    title: "Both days, on the front page",
+    where: "Printed in the Saratoga Star, March 22, 1923",
+    note: "The music for Saturday and Sunday, two days before the festival.",
+    url: cdnc("STS19230322.1.1"),
+    linkLabel: "California Digital Newspaper Collection",
+    show: "top",
+    plates: [
+      clip("/archive/photos/1923-saratoga-star-program.jpg", 650, 1990, "A tall newspaper box headed Blossom Festival Program, listing the music for Saturday and Sunday.", "The program for both days, as the Saratoga Star printed it.", "Not in our collection · Saratoga Star, March 22, 1923 · California Digital Newspaper Collection"),
+    ],
+  },
+  {
+    year: 1926,
+    title: "The symphony year, complete",
+    where: "Printed in the Menlo Park Recorder, March 26, 1926",
+    note: "Every number for both days, from the overture to “The Merry Wives of Windsor” to Earl Towner's new cantata, “Out of the West.”",
+    url: "https://archive.org/details/cmen_000075",
+    linkLabel: "Internet Archive",
+    show: "middle",
+    plates: [
+      clip("/archive/sources/cmen-000075.jpg", 365, 2000, "Newspaper column headed Program For Blossom Festival Is Completed, listing the music for Saturday and Sunday.", "“The complete programs for Saturday and Sunday are as follows.”", "Not in our collection · Menlo Park Recorder, March 26, 1926 · scanned by the Internet Archive"),
+      clip("/archive/sources/cmen-000075-page.jpg", 1514, 2000, "Full page of the Menlo Park Recorder, March 26, 1926.", "The full page.", "Not in our collection · Menlo Park Recorder, March 26, 1926 · scanned by the Internet Archive"),
+    ],
+  },
+  {
+    year: 1918,
+    title: "“Blossom Day Programme”",
+    where: "Saratoga Star, April 5, 1918, page 1",
+    note: "The wartime Sunday, April 7.",
+    url: cdnc("STS19180405.1.1"),
+    linkLabel: "Read it at the newspaper collection",
+  },
+  {
+    year: 1927,
+    title: "“The official program”",
+    where: "Los Gatos Star, April 7, 1927, page 1",
+    note: "For the festival that rain drove indoors.",
+    url: cdnc("LGS19270407.1.1"),
+    linkLabel: "Read it at the newspaper collection",
+  },
+  {
+    year: 1929,
+    title: "“Festival Program”",
+    where: "Los Gatos Star, March 21, 1929, page 1",
+    note: "As planned for Saturday, March 23. It was given on the Sunday.",
+    url: cdnc("LGS19290321.1.1"),
+    linkLabel: "Read it at the newspaper collection",
+  },
+  {
+    year: 1937,
+    title: "“Blossom Festival Program”",
+    where: "Los Gatos Times, April 2, 1937, page 1",
+    note: "For Sunday, April 4, with Mayor Rossi still billed to speak.",
+    url: cdnc("LGT19370402.1.1"),
+    linkLabel: "Read it at the newspaper collection",
   },
 ];
 
