@@ -133,13 +133,14 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     date: "Saturday, April 4",
     title: "“The weather is perfect”",
     body: [
+      "Two days before, Rev. Edwin Sidney Williams invited his neighbors through the Los Gatos Mail: “Come one! Come all!” The day was a Saturday so that teachers and children could share in it. “Tell the children there will be a genuine balloon ascension but no boy can go up in the balloon.” We have not yet learned whether the balloon rose.",
       "“Saratoga Blossom Fête … Thousands of people … weather is perfect,” the Oakland Tribune reported the same afternoon. The forenoon went to athletic sports, the afternoon to a banquet and speechmaking.",
     ],
     facts: [
       { label: "Fare", value: "$2.00 round trip on the 8:15 narrow-gauge train" },
     ],
     photo: "hill-1903",
-    sources: [{ label: "San Francisco Call, Apr. 4, 1903, p. 2", url: "https://www.loc.gov/resource/sn85066387/1903-04-04/ed-1/?sp=2" }, 
+    sources: [{ label: "Los Gatos Mail, Apr. 2, 1903, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGMN19030402.1.1" },{ label: "San Francisco Call, Apr. 4, 1903, p. 2", url: "https://www.loc.gov/resource/sn85066387/1903-04-04/ed-1/?sp=2" }, 
       { label: "Oakland Tribune, Apr. 4, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-04", scan: "oakland-tribune-1903-04-04" },
       { label: "Oakland Tribune, Apr. 1, 1903", url: "https://archive.org/details/oakland-tribune-1903-04-01", scan: "oakland-tribune-1903-04-01" },
     ],
