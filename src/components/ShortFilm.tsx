@@ -54,7 +54,7 @@ export function ShortFilm() {
         scene.current = s;
         s.shot(FILM[0], PLAN[0].end);
         setReady(true);
-        // For checking the pictures: /concept/film?review holds any shot at any moment.
+        // For checking the pictures: /film?review holds any shot at any moment.
         if (location.search === "?review") Object.assign(window, { __film: { shots: FILM, hold: (n: number, u: number, shape?: string) => { setMode("pause"); if (clock.current.i !== n || clock.current.line < 0) { s.shot(FILM[n], 1); setI(n); } const k = u < 0.5 ? 0 : FILM[n].lines.length - 1; setLine(k); clock.current = { i: n, t: u * PLAN[n].end, line: k, spoke: false }; s.along(u, FILM[n].lines[k].who, MOUTHS[shape ?? (u < 0.5 ? "a" : "e")]); } } });
       } catch {
         if (!dead) setFailed(true);
@@ -153,7 +153,7 @@ export function ShortFilm() {
       <div aria-hidden className={`pointer-events-none absolute inset-0 bg-night transition-opacity duration-1000 ${mode === "end" ? "opacity-80" : mode === "start" ? "opacity-45" : "opacity-0"}`} />
 
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <Link href="/concept" className={btn}>Back</Link>
+        <Link href="/" className={btn}>Back</Link>
         {running && <span className="text-[0.82rem] text-paper/80">Drawn scenes, not photographs</span>}
       </div>
 
@@ -218,8 +218,8 @@ export function ShortFilm() {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <button type="button" onClick={() => begin()} className="label h-12 rounded-full bg-blossom px-6 text-night transition-colors hover:bg-paper">Play again</button>
-              <Link href="/#people" className={`${btn} h-12`}>Meet the people</Link>
-              <Link href="/concept#festival" className={`${btn} h-12`}>See every year</Link>
+              <Link href="/museum#people" className={`${btn} h-12`}>Meet the people</Link>
+              <Link href="/#festival" className={`${btn} h-12`}>See every year</Link>
             </div>
           </div>
         </div>

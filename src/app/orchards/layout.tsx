@@ -14,7 +14,7 @@ export default function OrchardsLayout({ children }: { children: React.ReactNode
             Saratoga Blossom Festival
             <span className="ml-2 hidden text-ink-faint sm:inline">· Virtual Museum</span>
           </Link>
-          <Link href="/" className="label link pb-0.5 text-ink">
+          <Link href="/museum" className="label link pb-0.5 text-ink">
             ← Back to the museum
           </Link>
         </div>

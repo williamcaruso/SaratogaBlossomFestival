@@ -40,15 +40,17 @@ function Step({ id, children, tall = "min-h-[150svh]" }: { id: string; children:
   );
 }
 
-export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (readonly [string, string, string, string])[] }) {
+export function Landing({ years, rooms }: { years: Year[]; rooms: readonly (readonly [string, string, string, string])[] }) {
   const host = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const scene = useRef<Scene | null>(null);
   const inside = useRef(false);
+  const motion = useRef({ still: false });
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [i, setI] = useState(() => years.findIndex((y) => y.year === 1912));
   const [playing, setPlaying] = useState(false);
+  const [still, setStill] = useState(false);
   const chosen = useRef(years[i].year);
   const now = years[i];
   const show = SHOWS[now.year];
@@ -85,11 +87,13 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
       try {
         const { makeScene } = await import("./valley-scene");
         if (dead || !host.current) return;
-        const s = await makeScene(host.current, {
+        const opts = {
           views: [HERO], places: [], onPlace: () => {}, progress: () => {},
           small: window.matchMedia("(pointer: coarse), (max-width: 700px)").matches,
           still: window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("still"),
-        });
+        };
+        motion.current = opts;
+        const s = await makeScene(host.current, opts);
         if (dead) return s.dispose();
         scene.current = s;
         s.wheel(false);
@@ -127,10 +131,52 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
     return () => clearTimeout(t);
   }, [playing, i, years.length]);
 
+  // Pick up a saved "pause motion" choice (the class is set before paint in layout.tsx).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStill(document.documentElement.classList.contains("still"));
+  }, []);
+
+  const toggleStill = () => {
+    const next = !still;
+    setStill(next);
+    if (next) setPlaying(false);
+    motion.current.still = next || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.toggle("still", next);
+    try {
+      localStorage.setItem("museum-still", next ? "1" : "0");
+    } catch {}
+  };
+
+  // The arrow keys, Space, J and K go from stop to stop, as they do in the museum.
+  useEffect(() => {
+    let goal: number | null = null, settle: ReturnType<typeof setTimeout> | undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null, tag = t?.tagName ?? "";
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+      const dir = ["ArrowDown", "PageDown", "j"].includes(e.key) ? 1 : ["ArrowUp", "PageUp", "k"].includes(e.key) ? -1 : e.key === " " && !/^(BUTTON|A)$/.test(tag) ? (e.shiftKey ? -1 : 1) : 0;
+      if (!dir || !wrap.current) return;
+      e.preventDefault();
+      const high = window.innerHeight, max = document.documentElement.scrollHeight - high, from = goal ?? window.scrollY;
+      const stops = [...wrap.current.querySelectorAll<HTMLElement>("[data-step]")].map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - high / 2 + window.scrollY; });
+      for (const el of document.querySelectorAll<HTMLElement>("#rooms, footer")) stops.push(el.getBoundingClientRect().top + window.scrollY);
+      const all = stops.map((y) => Math.max(0, Math.min(max, y)));
+      const to = dir === 1 ? (all.find((y) => y > from + 40) ?? Math.min(max, from + high * 0.82)) : (all.reverse().find((y) => y < from - 40) ?? 0);
+      goal = to;
+      window.scrollTo({ top: to, behavior: motion.current.still ? "auto" : "smooth" });
+      clearTimeout(settle);
+      settle = setTimeout(() => (goal = null), 900);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); clearTimeout(settle); };
+  }, []);
+
   const go = useCallback((n: number) => { setPlaying(false); setI(Math.max(0, Math.min(years.length - 1, n))); }, [years.length]);
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <a href="/museum" className="skip-link label">Skip to the written museum</a>
       <div ref={wrap} className="relative">
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#dfe6e2]">
           <Image src="/archive/valley/view-1920.jpg" alt="" fill priority sizes="100vw" className={`object-cover transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`} />
@@ -140,8 +186,13 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
         <div className="pointer-events-none relative -mt-[100svh]">
           <header className="pointer-events-auto absolute inset-x-0 top-0 z-10">
             <nav aria-label="Museum" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-              <span className="font-display text-[1.05rem] text-ink">Saratoga Blossom Festival</span>
-              <Link href="/concept/film" className={pill}>Watch the film</Link>
+              <span className="hidden font-display text-[1.05rem] text-ink sm:inline">Saratoga Blossom Festival</span>
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                <button type="button" onClick={toggleStill} aria-pressed={still} aria-label={still ? "Play motion" : "Pause motion"} title={still ? "Motion is paused" : "Pause the moving picture"} className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/25 bg-paper/90 text-ink transition-colors duration-300 hover:border-ink">
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden><path d={still ? "M4.5 2.5v11l9-5.5z" : "M4 2.5h3v11H4zM9 2.5h3v11H9z"} fill="currentColor" /></svg>
+                </button>
+                <Link href="/museum" className={pill}><span className="hidden sm:inline">The&nbsp;</span>Museum</Link>
+              </div>
             </nav>
           </header>
 
@@ -153,7 +204,10 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
                 </h1>
                 <div className="pointer-events-auto max-w-sm pb-2">
                   <p className="text-[1.12rem] leading-relaxed text-ink-soft">Each spring from 1900 to 1941, a village asked the Bay cities down to see its orchards in flower.</p>
-                  <a href="#festival" className="label mt-5 inline-block rounded-full bg-ink px-6 py-3.5 text-paper transition-colors duration-300 hover:bg-blossom-ink">Go to the festival</a>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a href="#festival" className="label inline-block rounded-full bg-ink px-6 py-3.5 text-paper transition-colors duration-300 hover:bg-blossom-ink">Go to the festival</a>
+                    <Link href="/film" className="label inline-block py-2 text-blossom-ink underline underline-offset-4">Watch the film</Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -184,18 +238,18 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
                     <p className="mt-2 hidden max-w-2xl text-[1rem] leading-snug text-ink-soft sm:block">{show.real}</p>
                     <p className="mt-1.5 hidden text-[0.84rem] leading-snug text-ink-faint sm:block">
                       {GROUND_NAMES[show.ground]}. Guessed: {show.guess}.{" "}
-                      <Link href={`/#y${now.year}`} className="text-blossom-ink underline underline-offset-2">Read the record</Link>
+                      <Link href={`/museum#y${now.year}`} className="text-blossom-ink underline underline-offset-2">Read the record</Link>
                     </p>
                   </div>
                   {now.photo && (
-                    <Link href={`/#y${now.year}`} className="hidden shrink-0 md:block">
+                    <Link href={`/museum#y${now.year}`} className="hidden shrink-0 md:block">
                       <span className="relative block h-24 w-36 overflow-hidden bg-paper-deep"><Image src={now.photo.src} alt={now.photo.alt} fill sizes="150px" className="object-cover" /></span>
                       <span className="mt-1 block text-[0.78rem] text-ink-faint">From the archive</span>
                     </Link>
                   )}
                 </div>
                 <p className="mt-2 text-[0.92rem] leading-snug text-ink-soft sm:hidden">{show.real}</p>
-                <p className="mt-1 text-[0.78rem] leading-snug text-ink-faint sm:hidden">Guessed: {show.guess}. <Link href={`/#y${now.year}`} className="text-blossom-ink underline underline-offset-2">Read the record</Link></p>
+                <p className="mt-1 text-[0.78rem] leading-snug text-ink-faint sm:hidden">Guessed: {show.guess}. <Link href={`/museum#y${now.year}`} className="text-blossom-ink underline underline-offset-2">Read the record</Link></p>
                 <div className="mt-3 flex items-center gap-2 sm:gap-3">
                   <button type="button" aria-label="The year before" disabled={i === 0} onClick={() => go(i - 1)} className="h-11 w-11 shrink-0 rounded-full border border-ink/25 text-[1.2rem] text-ink transition-colors duration-300 hover:border-ink disabled:opacity-35">←</button>
                   <button type="button" aria-label="The year after" disabled={i === years.length - 1} onClick={() => go(i + 1)} className="h-11 w-11 shrink-0 rounded-full border border-ink/25 text-[1.2rem] text-ink transition-colors duration-300 hover:border-ink disabled:opacity-35">→</button>
@@ -219,7 +273,7 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
         </div>
       </div>
 
-      <section aria-label="Rooms of the museum" className="relative bg-paper py-20 sm:py-28">
+      <section id="rooms" aria-label="Rooms of the museum" className="relative bg-paper py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="display text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.04]">Go in</h2>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-6 lg:grid-cols-4">
@@ -233,6 +287,12 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
               </li>
             ))}
           </ul>
+          <p className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/museum" className="label inline-block rounded-full bg-ink px-6 py-3.5 text-paper transition-colors duration-300 hover:bg-blossom-ink">Enter the museum</Link>
+            <Link href="/orchards/valley" className="label link py-1 text-ink">The 3D valley</Link>
+            <Link href="/film" className="label link py-1 text-ink">The film</Link>
+            <Link href="/library" className="label link py-1 text-ink">The library</Link>
+          </p>
         </div>
       </section>
     </main>

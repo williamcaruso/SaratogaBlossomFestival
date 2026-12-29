@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const ROOMS = [
@@ -85,7 +86,7 @@ export function Nav() {
       </a>
 
       <nav aria-label="Galleries" className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <a href="#top" className="group flex items-center gap-2.5" aria-label="Saratoga Blossom Festival virtual museum, back to the entrance">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="Saratoga Blossom Festival virtual museum, back to the front page">
           <svg viewBox="-12 -12 24 24" aria-hidden className="h-5 w-5 transition-transform duration-700 group-hover:rotate-[72deg]">
             {[0, 72, 144, 216, 288].map((a) => (
               <path
@@ -103,7 +104,7 @@ export function Nav() {
             Saratoga Blossom Festival
             <span className="ml-2 hidden text-ink-faint sm:inline">· Virtual Museum</span>
           </span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-6 xl:flex">
           <ul className="flex items-center gap-6">

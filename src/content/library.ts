@@ -38,9 +38,9 @@ function build(): LibraryItem[] {
     if (!item.cited.some((x) => x.href === c.href && x.text === c.text)) item.cited.push(c);
   };
 
-  for (const s of ORIGIN.sources) add(s, { text: "Origins", href: "/#origins" });
-  for (const f of FESTIVALS) for (const s of f.sources ?? []) add(s, { text: String(f.year), href: `/#y${f.year}` });
-  for (const p of PEOPLE) for (const s of p.sources ?? []) add(s, { text: p.name, href: "/#people" });
+  for (const s of ORIGIN.sources) add(s, { text: "Origins", href: "/museum#origins" });
+  for (const f of FESTIVALS) for (const s of f.sources ?? []) add(s, { text: String(f.year), href: `/museum#y${f.year}` });
+  for (const p of PEOPLE) for (const s of p.sources ?? []) add(s, { text: p.name, href: "/museum#people" });
 
   return [...map.values()].sort((a, b) => a.sort.localeCompare(b.sort) || a.label.localeCompare(b.label));
 }

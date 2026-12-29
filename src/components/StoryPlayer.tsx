@@ -171,7 +171,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
 
       {/* Top bar */}
       <div className="relative z-10 flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <Link href="/" className="label flex items-center gap-2 text-paper/85 transition-colors hover:text-blossom">
+        <Link href="/museum" className="label flex items-center gap-2 text-paper/85 transition-colors hover:text-blossom">
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
             <path d="M14 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
           </svg>
@@ -239,7 +239,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
             </div>
             {done && (
               <p className="mt-6 flex flex-wrap gap-3">
-                <Link href="/#origins" className="label flex h-12 items-center rounded-full bg-blossom px-6 text-night transition-colors hover:bg-paper">
+                <Link href="/museum#origins" className="label flex h-12 items-center rounded-full bg-blossom px-6 text-night transition-colors hover:bg-paper">
                   Walk through the museum
                 </Link>
                 <button type="button" onClick={begin} className={btn}>

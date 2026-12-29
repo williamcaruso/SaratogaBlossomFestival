@@ -77,7 +77,7 @@ export default function LibraryPage() {
             Saratoga Blossom Festival
             <span className="ml-2 hidden text-ink-faint sm:inline">· Virtual Museum</span>
           </Link>
-          <Link href="/" className="label link pb-0.5 text-ink">
+          <Link href="/museum" className="label link pb-0.5 text-ink">
             ← Back to the museum
           </Link>
         </div>
@@ -267,7 +267,7 @@ export default function LibraryPage() {
                 </h3>
                 <p className="mt-1 text-[0.9rem] text-ink-faint">
                   {p.date} · {p.pages.length} pages ·{" "}
-                  <Link href={`/#program-${p.id}`} className="text-blossom-ink underline decoration-blossom/60 underline-offset-2 hover:text-ink">
+                  <Link href={`/museum#program-${p.id}`} className="text-blossom-ink underline decoration-blossom/60 underline-offset-2 hover:text-ink">
                     Read it in the Archive
                   </Link>
                 </p>
