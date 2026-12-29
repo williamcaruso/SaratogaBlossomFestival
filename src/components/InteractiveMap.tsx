@@ -173,6 +173,8 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
                   acres: o.acres ?? "",
                   years: o.years ?? "",
                   basis: o.pin.basis,
+                  pic: o.pictures?.[0]?.src ?? "",
+                  alt: o.pictures?.[0]?.alt ?? "",
                   from: span(o.years)[0],
                   to: span(o.years)[1],
                 },
@@ -214,10 +216,11 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
                   : null,
             );
             m.setPaintProperty("extent", "line-dasharray", traced ? [1, 0] : [2, 1.5]);
-            popup = new ml.Popup({ maxWidth: "300px", offset: 14, focusAfterOpen: false })
+            popup = new ml.Popup({ maxWidth: "300px", offset: 14, anchor: "bottom", focusAfterOpen: false })
               .setLngLat(at)
               .setHTML(
-                `<strong style="font-size:1.05rem">${esc(p.name)}</strong>` +
+                (p.pic ? `<img src="${esc(p.pic)}" alt="${esc(p.alt)}" style="display:block;width:100%;height:150px;object-fit:cover;object-position:50% 20%;margin-bottom:.6em">` : "") +
+                  `<strong style="font-size:1.05rem">${esc(p.name)}</strong>` +
                   `<br><span style="opacity:.75">${esc([p.acres ? `${p.acres} acres` : "", p.years].filter(Boolean).join(" · "))}</span>` +
                   `<p style="margin:.5em 0 0"><b>Owners:</b> ${esc(p.owners)}</p>` +
                   (p.crops ? `<p style="margin:.3em 0 0"><b>Grew:</b> ${esc(p.crops)}</p>` : "") +
@@ -239,18 +242,23 @@ export function InteractiveMap({ overlays, orchards }: { overlays: Overlay[]; or
               window.dispatchEvent(new CustomEvent("orchard:open", { detail: p.name }));
             });
           };
+          // Sit the marker low in the frame, so that its card has room above it.
+          const low = (): [number, number] => [0, (box.current?.clientHeight ?? 600) * 0.4];
           m.on("click", "orchards", (e) => {
             const f = e.features?.[0];
-            if (f) openPopup(f.properties as Record<string, string>, (f.geometry as GeoJSON.Point).coordinates as [number, number]);
+            if (!f || !m) return;
+            const spot = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+            m.easeTo({ center: spot, offset: low(), duration: 700, essential: false });
+            openPopup(f.properties as Record<string, string>, spot);
           });
           show.current = (name: string) => {
             const o = pinned.find((x) => x.name === name);
             if (!o || !m) return;
             setPins(true);
             box.current?.scrollIntoView({ block: "center", behavior: "auto" });
-            m.flyTo({ center: [o.pin.lon, o.pin.lat], zoom: Math.max(m.getZoom(), 14.6), duration: 1200, essential: false });
+            m.flyTo({ center: [o.pin.lon, o.pin.lat], zoom: Math.max(m.getZoom(), 14.6), offset: low(), duration: 1200, essential: false });
             openPopup(
-              { name: o.name, owners: o.owners.join("; "), crops: o.crops.join(", "), acres: String(o.acres ?? ""), years: o.years ?? "", basis: o.pin.basis },
+              { name: o.name, owners: o.owners.join("; "), crops: o.crops.join(", "), acres: String(o.acres ?? ""), years: o.years ?? "", basis: o.pin.basis, pic: o.pictures?.[0]?.src ?? "", alt: o.pictures?.[0]?.alt ?? "" },
               [o.pin.lon, o.pin.lat],
             );
           };

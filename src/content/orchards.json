@@ -92,6 +92,17 @@
     "quote": "Bonnett A, vineyardist",
     "scan": "bub_gb_aqtKAQAAIAAJ-n572-0a080f"
    }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-caroline-and-adrien-bonnet_historyofsantacl00sawy-n1306.jpg",
+    "w": 900,
+    "h": 1474,
+    "alt": "Printed portrait photograph from 1922: studio portrait of a seated bearded man and a standing woman in a dark dress, with the facsimile signature beneath.",
+    "caption": "Caroline and Adrien Bonnet, of the mountain ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1306"
+   }
   ]
  },
  {
@@ -924,7 +935,18 @@
    "lon": -122.03485,
    "lat": 37.26367,
    "basis": "Placed from its label on the 1914 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-daniel-carmichael_historyofsantacl00sawy-n893.jpg",
+    "w": 900,
+    "h": 1322,
+    "alt": "Printed portrait photograph from 1922: man with a long grey beard and a felt hat, with the facsimile signature beneath.",
+    "caption": "Daniel Carmichael, of the Carmichael orchards. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n893"
+   }
+  ]
  },
  {
   "name": "Capt. Charles A. French ranch",
@@ -1255,6 +1277,51 @@
     "caption": "“Congress Springs, Saratoga.” Photograph, published 1901.",
     "credit": "Reminiscences of Santa Clara Valley and San Jose (carnival of roses souvenir; Mysell-Rollins, 1901), p. 59. Public domain.",
     "url": "https://archive.org/details/reminiscencesofs00mars/page/n64"
+   },
+   {
+    "src": "/archive/orchards/1888_grounds-of-lewis-a-sage-congress-springs_penpicturesfromg00foot-n244.jpg",
+    "w": 1700,
+    "h": 1246,
+    "alt": "Four overlapping engraved views of a boulder-strewn wooded creek, with a footbridge, the spring and visitors.",
+    "caption": "“Views from the grounds of Lewis A. Sage”: the bridge, the springs and the picnic grounds, 1888.",
+    "credit": "H. S. Foote, Pen Pictures from the Garden of the World, 1888, via the Internet Archive",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n244"
+   },
+   {
+    "src": "/archive/orchards/1902c_congress-springs-general-view-of-hotel_pacificcongresss00sanf-n6.jpg",
+    "w": 1700,
+    "h": 942,
+    "alt": "The long hotel range and outbuildings in a wooded canyon, with planted rows on the bare hillside behind.",
+    "caption": "“GENERAL VIEW OF HOTEL.” From the resort’s own booklet, about 1900.",
+    "credit": "Pacific Congress Springs, Santa Clara County, about 1900, via the Internet Archive",
+    "url": "https://archive.org/details/pacificcongresss00sanf/page/n6"
+   },
+   {
+    "src": "/archive/orchards/1902c_congress-springs-cottages_pacificcongresss00sanf-n8.jpg",
+    "w": 1700,
+    "h": 956,
+    "alt": "A large gabled cottage on a hillside above a winding road and a line of trees.",
+    "caption": "“COTTAGES AT CONGRESS SPRINGS.” From the resort’s own booklet, about 1900.",
+    "credit": "Pacific Congress Springs, Santa Clara County, about 1900, via the Internet Archive",
+    "url": "https://archive.org/details/pacificcongresss00sanf/page/n8"
+   },
+   {
+    "src": "/archive/orchards/1902c_congress-springs-cottage-and-fountain_pacificcongresss00sanf-n10.jpg",
+    "w": 1700,
+    "h": 940,
+    "alt": "A gabled cottage behind lawns, with a tall fountain jet in a round basin.",
+    "caption": "“COTTAGE AT CONGRESS SPRINGS.” From the resort’s own booklet, about 1900.",
+    "credit": "Pacific Congress Springs, Santa Clara County, about 1900, via the Internet Archive",
+    "url": "https://archive.org/details/pacificcongresss00sanf/page/n10"
+   },
+   {
+    "src": "/archive/orchards/1902c_congress-springs-approach-bridge_pacificcongresss00sanf-n14.jpg",
+    "w": 1700,
+    "h": 956,
+    "alt": "A white timber bridge on a dirt road through thick trees.",
+    "caption": "“APPROACH TO THE SPRINGS.” From the resort’s own booklet, about 1900.",
+    "credit": "Pacific Congress Springs, Santa Clara County, about 1900, via the Internet Archive",
+    "url": "https://archive.org/details/pacificcongresss00sanf/page/n14"
    }
   ]
  },
@@ -1480,7 +1547,36 @@
    "lon": -122.02477,
    "lat": 37.26158,
    "basis": "Placed from its label on the 1890 county map (reading uncertain)"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-luther-cunningham_historyofsantacl00sawy-n622.jpg",
+    "w": 900,
+    "h": 1352,
+    "alt": "Printed portrait photograph from 1922: clean-shaven man in a dark three-piece suit, with the facsimile signature beneath.",
+    "caption": "Luther Cunningham, grower, dryer, and inventor of the Cunningham prune dipper. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n622"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-e-m-cunningham_historyofsantacl00sawy-n681.jpg",
+    "w": 900,
+    "h": 1354,
+    "alt": "Printed portrait photograph from 1922: older man with a grey moustache, arms folded, with the facsimile signature beneath.",
+    "caption": "E. M. Cunningham, of the Saratoga Avenue family. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n681"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-amanda-c-cunningham_historyofsantacl00sawy-n682.jpg",
+    "w": 900,
+    "h": 1345,
+    "alt": "Printed portrait photograph from 1922: woman with spectacles and a lace-edged collar, with the facsimile signature beneath.",
+    "caption": "Amanda C. Cunningham, pictured opposite E. M. Cunningham. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n682"
+   }
+  ]
  },
  {
   "name": "Cyrus Westlake orchard and vineyard",
@@ -1921,7 +2017,18 @@
    "lon": -122.04193,
    "lat": 37.26739,
    "basis": "Placed from its label on the 1914 county map (reading uncertain)"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-frank-abernathy_historyofsantacl00sawy-n1176.jpg",
+    "w": 900,
+    "h": 1416,
+    "alt": "Printed portrait photograph from 1922: clean-shaven man in a light suit, with the facsimile signature beneath.",
+    "caption": "Frank Abernathy, of the Abernathy orchards, and from 1921 the Dover ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1176"
+   }
+  ]
  },
  {
   "name": "E. H. Guppy vineyard",
@@ -2317,6 +2424,15 @@
     "caption": "“FAIR VIEW FARM, RESIDENCE AND EVAPORATING ESTABLISHMENT OF A. N. VAN FLEET. 1. Residence. 2. General View of Dryer. 3. Interior View of Dryer.” Engraving, published 1888.",
     "credit": "Foote (ed.), Pen Pictures from the Garden of the World (1888), plate facing p. 289 (leaf n354). Public domain.",
     "url": "https://archive.org/details/penpicturesfromg00foot/page/n354"
+   },
+   {
+    "src": "/archive/orchards/1888_portrait-a-n-van-fleet_penpicturesfromg00foot-n353.jpg",
+    "w": 900,
+    "h": 1360,
+    "alt": "Engraved portrait of a man, with a facsimile signature.",
+    "caption": "A. N. Van Fleet, of Fairview Farm and its drying yard. Engraved for a county history of 1888.",
+    "credit": "H. S. Foote, Pen Pictures from the Garden of the World, 1888, via the Internet Archive",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n353"
    }
   ]
  },
@@ -2446,6 +2562,15 @@
     "caption": "“ITALIAN GARDEN, AT BELLA VISTA. Residence of Mr. Charles D. Blaney.” Photograph, published 1916. The garden belongs to the Blaney years, after the Farwell orchard.",
     "credit": "Saratoga: the Gateway to Big Basin (brochure, 1916), UC Davis Special Collections via California Revealed / Internet Archive. Public domain.",
     "url": "https://archive.org/details/cua_000429/page/n7"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-franklin-m-farwell_historyofsantacl00sawy-n1315.jpg",
+    "w": 900,
+    "h": 1354,
+    "alt": "Printed portrait photograph from 1922: bearded man in a buttoned coat, looking to the left, with the facsimile signature beneath.",
+    "caption": "F. M. Farwell, of the Farwell ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1315"
    }
   ]
  },
@@ -2517,6 +2642,17 @@
     "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 21060 Saratoga Hills Road (Bonney-Abernathy House) (Archives & Architecture, 2009)",
     "url": "https://www.saratoga.ca.us/DocumentCenter/View/952",
     "quote": "Frank was a prune grower and manager of Sorosis Orchards."
+   }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-frank-abernathy_historyofsantacl00sawy-n1176.jpg",
+    "w": 900,
+    "h": 1416,
+    "alt": "Printed portrait photograph from 1922: clean-shaven man in a light suit, with the facsimile signature beneath.",
+    "caption": "Frank Abernathy, of the Abernathy orchards, and from 1921 the Dover ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1176"
    }
   ]
  },
@@ -2812,7 +2948,18 @@
    "lon": -122.062,
    "lat": 37.283,
    "basis": "Placed from its present-day address (our estimate)"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-r-v-garrod-and-emma-s-garrod_historyofsantacl00sawy-n1319.jpg",
+    "w": 900,
+    "h": 1417,
+    "alt": "Printed portrait photograph from 1922: young man in a dark suit beside a woman with spectacles and a pale blouse, with the facsimile signature beneath.",
+    "caption": "R. V. Garrod and Emma S. Garrod, of the Garrod ranch, still in the family’s name. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1319"
+   }
+  ]
  },
  {
   "name": "Geo. C. Meeker orchard (Quito Road)",
@@ -2991,6 +3138,17 @@
     "quote": "His home place comprises twenty acres on Cox Avenue, set to orchard as early as 1891, and he also owns a fifteen-acre orchard on Saratoga Avenue, all devoted to the culture of prunes.",
     "scan": "historyofsantacl00sawy-n739-b5ec01"
    }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-mr-and-mrs-g-w-cox_historyofsantacl00sawy-n711.jpg",
+    "w": 900,
+    "h": 692,
+    "alt": "Printed portrait photograph from 1922: paired portraits of a man in a suit and a woman in a dark dress with a light yoke, with the facsimile signature beneath.",
+    "caption": "G. W. Cox and Mrs. G. W. Cox, of Cox Avenue. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n711"
+   }
   ]
  },
  {
@@ -3029,6 +3187,17 @@
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1220",
     "quote": "set out an orchard of prunes and apricots",
     "scan": "historyofsantacl00sawy-n1251-7a2351"
+   }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-c-r-rocliffe_historyofsantacl00sawy-n1219.jpg",
+    "w": 900,
+    "h": 1438,
+    "alt": "Printed portrait photograph from 1922: man with a drooping white moustache and a striped jacket, with the facsimile signature beneath.",
+    "caption": "C. R. Rocliffe, of the Giant Oak ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1219"
    }
   ]
  },
@@ -4099,7 +4268,18 @@
    "lon": -122.00096,
    "lat": 37.27093,
    "basis": "Placed from its label on the 1890 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-warner-hutton_historyofsantacl00sawy-n527.jpg",
+    "w": 900,
+    "h": 1344,
+    "alt": "Printed portrait photograph from 1922: man with white hair and a white moustache, in suit and tie, with the facsimile signature beneath.",
+    "caption": "Warner Hutton, of the Hutton ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n527"
+   }
+  ]
  },
  {
   "name": "Hyde walnut ranch",
@@ -4519,7 +4699,18 @@
    "lon": -122.00997,
    "lat": 37.25938,
    "basis": "Placed from its label on the 1914 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-james-m-kenyon_historyofsantacl00sawy-n1541.jpg",
+    "w": 900,
+    "h": 1388,
+    "alt": "Printed portrait photograph from 1922: clean-shaven man in a dark suit, half in shadow, with the facsimile signature beneath.",
+    "caption": "James M. Kenyon, whose orchard is now part of West Valley College. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1541"
+   }
+  ]
  },
  {
   "name": "James McWilliams place",
@@ -4767,7 +4958,27 @@
    "lon": -122.02004,
    "lat": 37.27687,
    "basis": "Placed from its label on the 1914 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-john-cox_historyofsantacl00sawy-n905.jpg",
+    "w": 900,
+    "h": 1488,
+    "alt": "Printed portrait photograph from 1922: man with a large white moustache in a dark suit, with the facsimile signature beneath.",
+    "caption": "John Cox, of the John Cox farm. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n905"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-almeda-cox_historyofsantacl00sawy-n906.jpg",
+    "w": 900,
+    "h": 1331,
+    "alt": "Printed portrait photograph from 1922: woman with light hair and a black lace collar over a pale dress, with the facsimile signature beneath.",
+    "caption": "Almeda Cox, pictured opposite John Cox. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n906"
+   }
+  ]
  },
  {
   "name": "John Hourecan farm",
@@ -5319,7 +5530,18 @@
    "lon": -122.03462,
    "lat": 37.27252,
    "basis": "Placed from its label on the 1914 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-andrew-russell_historyofsantacl00sawy-n1112.jpg",
+    "w": 900,
+    "h": 1627,
+    "alt": "Printed portrait photograph from 1922: man with brushed-up hair, a high collar and a dotted tie, with the facsimile signature beneath.",
+    "caption": "Andrew Russell, a son of Lawrence Russell, who bought the orchard in 1889. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1112"
+   }
+  ]
  },
  {
   "name": "Ljepava ranch",
@@ -5498,7 +5720,18 @@
    "lon": -122.05273,
    "lat": 37.26855,
    "basis": "Placed from its label on the 1914 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-maria-loyst_historyofsantacl00sawy-n635.jpg",
+    "w": 900,
+    "h": 1453,
+    "alt": "Printed portrait photograph from 1922: woman with curled hair, a high lace collar and drop earrings, with the facsimile signature beneath.",
+    "caption": "Maria Loyst, born Maria Cox; owner of the ranch with Andrew Loyst. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n635"
+   }
+  ]
  },
  {
   "name": "Lyman McGuire orchard",
@@ -6437,6 +6670,26 @@
     "quote": "these places are in full-bearing apricot and prune trees.",
     "scan": "historyofsantacl00sawy-n1684-3a893d"
    }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-peter-talia_historyofsantacl00sawy-n1655.jpg",
+    "w": 900,
+    "h": 1393,
+    "alt": "Printed portrait photograph from 1922: man with a dark curled moustache and a white collar, with the facsimile signature beneath.",
+    "caption": "Peter Talia, of the Talia ranches. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1655"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-domenica-talia_historyofsantacl00sawy-n1656.jpg",
+    "w": 900,
+    "h": 1389,
+    "alt": "Printed portrait photograph from 1922: young woman with dark hair and a pleated white blouse, with the facsimile signature beneath.",
+    "caption": "Domenica Talia, pictured opposite Peter Talia. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1656"
+   }
   ]
  },
  {
@@ -6735,6 +6988,15 @@
     "caption": "“THE QUITO OLIVE FARM, OWNED BY E. E. GOODRICH. View of Olive Orchard, Showing Vines Between the Trees. View Toward Los Gatos, Showing Peach Trees and Vines. A Great Cherry Tree. A General View of the Olive Farm, Showing House in the Distance. The Grape Vine Arbor, Vines Just Coming Into Foliage.” Photograph, published 1896.",
     "credit": "Santa Clara County and Its Resources: A Souvenir of the San Jose Mercury ('Sunshine, Fruit and Flowers'), 1896, p. 173 (Google Books scan); same plate in the 1895 edition, p. 65. Public domain.",
     "url": "https://books.google.com/books?id=OLqG3J-V4KYC&pg=PA173"
+   },
+   {
+    "src": "/archive/orchards/1888_quito-olive-and-vine-farm-windmill-view_penpicturesfromg00foot-n202.jpg",
+    "w": 1700,
+    "h": 1241,
+    "alt": "Engraved view from a height down a straight farm drive between olive trees, young orchard and vine rows toward distant hills.",
+    "caption": "“Quito Olive and Vine Farm: view from landing of windmill. The property of E. E. Goodrich.” 1888.",
+    "credit": "H. S. Foote, Pen Pictures from the Garden of the World, 1888, via the Internet Archive",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n202"
    }
   ]
  },
@@ -6792,7 +7054,18 @@
    "lon": -121.98257,
    "lat": 37.28964,
    "basis": "Placed from its label on Brainard's 1886 Quito map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-edmund-l-fellows_historyofsantacl00sawy-n852.jpg",
+    "w": 900,
+    "h": 1615,
+    "alt": "Printed portrait photograph from 1922: man with a grey moustache in a dark suit, with the facsimile signature beneath.",
+    "caption": "Edmund L. Fellows, of the Quito Ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n852"
+   }
+  ]
  },
  {
   "name": "R. Maher place (Pierce Road)",
@@ -6902,7 +7175,18 @@
    "lon": -122.02056,
    "lat": 37.27077,
    "basis": "Placed from its label on the 1914 county map (reading uncertain)"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-john-smith-rawdon-dell_historyofsantacl00sawy-n901.jpg",
+    "w": 900,
+    "h": 1375,
+    "alt": "Printed portrait photograph from 1922: older man with a white beard, in a dark suit, with the facsimile signature beneath.",
+    "caption": "John Smith, of Rawdon Dell, who came in 1888. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n901"
+   }
+  ]
  },
  {
   "name": "Reid fruit ranch",
@@ -7062,7 +7346,18 @@
    "lon": -122.02391,
    "lat": 37.2686,
    "basis": "Placed from its label on the 1914 county map (reading uncertain)"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-robert-l-hogg-md_historyofsantacl00sawy-n703.jpg",
+    "w": 900,
+    "h": 1382,
+    "alt": "Printed portrait photograph from 1922: clean-shaven man in a dark suit and dotted tie, with the facsimile signature beneath.",
+    "caption": "Robert L. Hogg, M.D., a doctor with 30 acres of prunes and apricots. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n703"
+   }
+  ]
  },
  {
   "name": "S. E. Johnson pear orchard",
@@ -7590,6 +7885,15 @@
     "caption": "“Boysen Oak, Sorosis, near SAN JOSE, Cal.” Photograph, published about 1905.",
     "credit": "Newman Post Card Company postcard, San José Public Library California Room, Historic Postcard Collection, CAL-PC-209 (library date 'circa 1900'). Public domain.",
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplpc/id/193"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-joseph-a-teresi_historyofsantacl00sawy-n1638.jpg",
+    "w": 900,
+    "h": 1414,
+    "alt": "Printed portrait photograph from 1922: young clean-shaven man in a dark suit, with the facsimile signature beneath.",
+    "caption": "Joseph A. Teresi, whose family bought the Sorosis Farm in 1921. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1638"
    }
   ]
  },
@@ -7784,6 +8088,26 @@
     "url": "https://archive.org/details/pacruralpres26unse/page/n334",
     "quote": "We lately visited the nursery of S. P. Sanders between Santa Clara and Saratoga.",
     "scan": "pacruralpres26unse-n339-f949f5"
+   }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-stephen-p-sanders_historyofsantacl00sawy-n609.jpg",
+    "w": 900,
+    "h": 1365,
+    "alt": "Printed portrait photograph from 1922: bearded man in profile wearing spectacles, with the facsimile signature beneath.",
+    "caption": "Stephen P. Sanders, who set up a nursery near Saratoga. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n609"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-mrs-n-a-sanders_historyofsantacl00sawy-n610.jpg",
+    "w": 900,
+    "h": 1322,
+    "alt": "Printed portrait photograph from 1922: woman in profile with swept-up hair and a lace-trimmed dress, with the facsimile signature beneath.",
+    "caption": "Mrs. N. A. Sanders, pictured opposite Stephen P. Sanders, the nurseryman. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n610"
    }
   ]
  },
@@ -7980,7 +8304,18 @@
    "lon": -122.01948,
    "lat": 37.2881,
    "basis": "Placed from its label on the 1890 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-frank-di-fiore_historyofsantacl00sawy-n1270.jpg",
+    "w": 900,
+    "h": 1388,
+    "alt": "Printed portrait photograph from 1922: man seated in a carved, tapestry-covered armchair with papers on his knee, with the facsimile signature beneath.",
+    "caption": "Frank Di Fiore, who bought the Titus ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1270"
+   }
+  ]
  },
  {
   "name": "V. Raovenna vineyard and orchard",
@@ -8062,7 +8397,18 @@
    "lon": -122.013807,
    "lat": 37.256126,
    "basis": "Placed at the present-day address in the source (14625 Fruitvale Avenue); the orchard itself was larger than the house lot"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1888_portrait-a-n-van-fleet_penpicturesfromg00foot-n353.jpg",
+    "w": 900,
+    "h": 1360,
+    "alt": "Engraved portrait of a man, with a facsimile signature.",
+    "caption": "A. N. Van Fleet, of Fairview Farm and its drying yard. Engraved for a county history of 1888.",
+    "credit": "H. S. Foote, Pen Pictures from the Garden of the World, 1888, via the Internet Archive",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n353"
+   }
+  ]
  },
  {
   "name": "Villa Montalvo",
@@ -8693,7 +9039,36 @@
    "lon": -122.01609,
    "lat": 37.28174,
    "basis": "Placed from its label on the 1890 county map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/1922_portrait-l-f-cox-and-etta-t-cox_historyofsantacl00sawy-n715.jpg",
+    "w": 900,
+    "h": 705,
+    "alt": "Printed portrait photograph from 1922: paired portraits of a man in a suit and a woman with wavy dark hair, with the facsimile signature beneath.",
+    "caption": "L. F. Cox and Etta T. Cox, who held 43 acres of the old Cox ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n715"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-henry-christian-walter_historyofsantacl00sawy-n873.jpg",
+    "w": 900,
+    "h": 1388,
+    "alt": "Printed portrait photograph from 1922: oval portrait of a man with a full moustache, with the facsimile signature beneath.",
+    "caption": "Henry Christian Walter, who held part of the old Cox ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n873"
+   },
+   {
+    "src": "/archive/orchards/1922_portrait-mary-j-walter_historyofsantacl00sawy-n874.jpg",
+    "w": 900,
+    "h": 1448,
+    "alt": "Printed portrait photograph from 1922: oval portrait of a woman in a dotted dress, looking to the right, with the facsimile signature beneath.",
+    "caption": "Mary J. Walter, born Mary Cox; she held part of the old Cox ranch. From a county history of 1922.",
+    "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n874"
+   }
+  ]
  },
  {
   "name": "William Pfeffer hillside orchard and vineyard",

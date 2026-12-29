@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { DURACCIA, FRUIT, LABELS, SPORT, type MediaPlate } from "@/content/orchard-media";
+import GROWERS from "@/content/growers.json";
 import { Zoomable } from "./Lightbox";
 
 const Credit = ({ p }: { p: MediaPlate }) => (
@@ -83,6 +84,36 @@ export function LocalFruit() {
         </figure>
       </div>
     </div>
+  );
+}
+
+/** The growers' faces. Each opens that family's entry in the registry. */
+export function GrowerWall() {
+  return (
+    <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 lg:grid-cols-6">
+      {GROWERS.map((g) => (
+        <li key={g.src} className={g.w > g.h ? "col-span-2" : undefined}>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("orchard:open", { detail: g.ranch }))}
+            className="group block w-full text-left"
+          >
+            <span className={`block overflow-hidden bg-paper-deep ${g.w > g.h ? "aspect-[4/3]" : "aspect-[3/5]"}`}>
+              <Image
+                src={g.src}
+                width={g.w}
+                height={g.h}
+                alt={`Portrait of ${g.name}`}
+                sizes={g.w > g.h ? "(min-width: 1024px) 400px, 92vw" : "(min-width: 1024px) 195px, (min-width: 640px) 23vw, 45vw"}
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:scale-[1.04] motion-reduce:transition-none"
+              />
+            </span>
+            <span className="display mt-3 block text-[1.12rem] leading-tight group-hover:text-blossom-ink">{g.name}</span>
+            <span className="mt-1 block text-[0.88rem] leading-snug text-ink-soft">{g.line}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 

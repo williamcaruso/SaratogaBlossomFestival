@@ -105,3 +105,7 @@ Made by `node scripts/lots-as-orchards.cjs` from the USGS sheets of 1953, 1961, 
 ## Fruit and labels (public/archive/orchards/media)
 
 Added 2026-12-28. Captions and credits are in `src/content/orchard-media.ts`. USDA watercolours: unrestricted, attribution required; trimmed to the sheet. Burbank 1915, Coates 1919 and Sunsweet 1918: published in the US before 1931. History San José scrapbook pages: CC BY-NC-ND 4.0, so whole pages, resized only, never cropped. Golden Gate label (Huntington): dated 1898-1908 by the library; its rights page could not be opened. Heart's Delight and Richmond (San José Public Library, dated 1920) and Elk Brand (California History Center, about 1925): old enough to be public domain if those dates are right, but both holders ask for permission to publish, not yet asked. A San José Fruit Packing label for Bartlett pears was left out: it prints the words "packed (by white labor)".
+
+## Growers and ranches, second round (public/archive/orchards)
+
+Added 2026-12-28: 37 records, 35 files. Portraits from Sawyer's History of Santa Clara County (1922) and Foote's Pen Pictures (1888), and views from the Pacific Congress Springs booklet (about 1900), all published in the United States before 1931, via the Internet Archive. Each person was matched by name and by the biography beside the plate. Left out: Marcellus Ross (the book places Ross on Meridian Road, not McCoy Avenue).

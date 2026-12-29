@@ -3,7 +3,7 @@ import Link from "next/link";
 import { InteractiveMap } from "@/components/InteractiveMap";
 import { MapViewer } from "@/components/MapViewer";
 import { MotionPrefs } from "@/components/MotionPrefs";
-import { FruitWall, LabelWall, LocalFruit } from "@/components/OrchardGallery";
+import { FruitWall, GrowerWall, LabelWall, LocalFruit } from "@/components/OrchardGallery";
 import { OrchardRegistry, type OrchardEntry } from "@/components/OrchardRegistry";
 import { MAPS } from "@/content/maps";
 import { OVERLAYS } from "@/content/overlays";
@@ -105,6 +105,19 @@ export default function OrchardsPage() {
             .
           </p>
           <LabelWall />
+        </section>
+
+        <section aria-labelledby="growers" className="mt-28">
+          <h2 id="growers" className="display text-[clamp(1.9rem,4vw,3rem)]">
+            The people behind the names
+          </h2>
+          <p className="mt-4 max-w-2xl text-ink-soft">
+            Growers and family members, signatures included, as they appeared in the county
+            histories of 1888 and 1922. Those books printed the families who could pay, so many
+            who picked, cut and dried the fruit are missing here. Choose a face to read about the
+            orchard.
+          </p>
+          <GrowerWall />
         </section>
 
         <section aria-labelledby="maps" className="mt-24">
