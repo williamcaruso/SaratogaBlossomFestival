@@ -2,13 +2,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
 export function GalleryHeading({
-  number,
   kicker,
   title,
   children,
   tone = "light",
 }: {
-  number: string;
   kicker: string;
   title: ReactNode;
   children?: ReactNode;
@@ -20,9 +18,8 @@ export function GalleryHeading({
   return (
     <Reveal className="mx-auto max-w-7xl px-5 sm:px-8">
       <div className={`label flex items-center gap-4 ${sub}`} data-reveal="fade">
-        <span>Gallery {number}</span>
-        <span data-reveal="rule" className={`h-px flex-1 ${rule}`} />
         <span>{kicker}</span>
+        <span data-reveal="rule" className={`h-px flex-1 ${rule}`} />
       </div>
       <h2
         data-reveal

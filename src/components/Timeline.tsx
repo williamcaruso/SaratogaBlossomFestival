@@ -26,20 +26,16 @@ export function Timeline() {
   return (
     <section id="timeline" className="relative py-28 sm:py-36">
       <GalleryHeading
-        number="III"
         kicker="Year by year"
         title={
           <>
-            Every festival,{" "}
-            <em className="text-blossom-ink">
-              {first}–{last}
-            </em>
+            Every festival, {first}–{last}
           </>
         }
       >
         <p>
-          One entry for every spring. Where the record is rich, we tell the
-          story; where it is thin, we say so. If you hold a program, a
+          One entry for each spring. Where the record is rich the entry runs
+          long; where it is thin it says so. If you hold a program, a
           clipping or a family photograph, it belongs here.
         </p>
       </GalleryHeading>
@@ -323,12 +319,12 @@ function Entry({ f }: { f: Festival }) {
                   href={`#program-${pr.id}`}
                   className="label link pb-0.5 text-ink"
                 >
-                  Read the {pr.year} program →
+                  Read the {pr.year} program
                 </a>
               )}
               {f.film && (
                 <a href={`#film-${f.year}`} className="label link pb-0.5 text-ink">
-                  Watch the film →
+                  Watch the film
                 </a>
               )}
             </div>

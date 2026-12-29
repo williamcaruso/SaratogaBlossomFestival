@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="grain min-h-screen">
+      <body className="min-h-screen">
         {children}
         <Analytics />
       </body>

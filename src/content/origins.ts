@@ -12,7 +12,7 @@ export const ORIGIN: {
   story: [
     "He was the Rev. Edwin Sidney Williams, a Congregationalist whose initials had earned him the nickname “Everlasting Sunshine.” From his home, Three Oaks, he planned what he called a “thanksgiving jollification” for the following spring, when the orchards that carpeted the foothills would be in flower. Guests, he later wrote, were invited “to come and rejoice that the droughts passed by and the showers came again.”",
     "The first Blossom Festival was held on Tuesday, March 20, 1900. The Southern Pacific sold a round trip from San Francisco for $1.65; the 8:15 narrow-gauge train carried visitors to Los Gatos, where Saratoga's “clean farm and fruit wagons” were waiting. Four carloads stepped off, and a call went out for more wagons. They were driven through Glen Una Ranch, then called the world's largest prune orchard, to a village wearing “welcome” badges, pinned on that morning at a thanksgiving service in the little Christian church. Then came a home-cooked dinner, speeches, music, games and open house at most homes in town. The drought, Williams said, “was as real as the plague at Oberammergau.”",
-    "Its success revived the village's dormant Improvement Association, which made the festival its yearly work. For the next four decades, with rare interruptions, Saratoga set a date by the bloom and invited the world.",
+    "Its success revived the village's dormant Improvement Association, which made the festival its yearly work. For the next four decades, with rare interruptions, Saratoga set a date by the bloom and sent out its invitation.",
   ],
   quote: {
     text: "Ask the ribboned folk questions. We are among you as those who serve.",

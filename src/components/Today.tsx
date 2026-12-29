@@ -16,7 +16,7 @@ export function Today() {
       <Petals count={10} seed={11} className="opacity-70" />
 
       <div className="relative">
-        <GalleryHeading number="VI" kicker="Today" title={TODAY.title}>
+        <GalleryHeading kicker="Today" title={TODAY.title}>
           <p>{TODAY.lede}</p>
         </GalleryHeading>
 

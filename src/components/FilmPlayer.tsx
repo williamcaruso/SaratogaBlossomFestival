@@ -33,7 +33,6 @@ export function FilmPlayer({ src, poster, title }: { src: string; poster: string
             className="group absolute inset-0 flex items-center justify-center bg-night/30 transition-colors duration-500 hover:bg-night/10"
           >
             <span className="relative flex h-20 w-20 items-center justify-center">
-              <span className="absolute inset-0 animate-ping rounded-full border border-paper/40 [animation-duration:2.8s]" />
               <span className="absolute inset-0 rounded-full border border-paper/70 bg-night/40 backdrop-blur-sm transition-transform duration-500 ease-[var(--ease-bloom)] group-hover:scale-110" />
               <svg viewBox="0 0 16 16" className="relative ml-1 h-6 w-6 text-paper">
                 <path d="M4 2.5v11l9-5.5z" fill="currentColor" />

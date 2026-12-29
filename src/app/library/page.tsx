@@ -86,7 +86,7 @@ export default function LibraryPage() {
       <main id="main" tabIndex={-1} className="mx-auto max-w-7xl px-5 pb-28 pt-16 outline-none sm:px-8 sm:pt-24">
         <p className="label text-blossom-ink">The Library</p>
         <h1 className="display mt-3 max-w-4xl text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
-          Where every fact on these walls <em className="text-blossom-ink">came from</em>
+          Where every fact here came from
         </h1>
         <p className="mt-6 max-w-2xl text-[1.12rem] leading-relaxed text-ink-soft">
           Links do not last forever, so we keep our own copy of the pages we cite. Open any

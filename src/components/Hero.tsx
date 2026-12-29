@@ -71,9 +71,9 @@ export function Hero({ branch, petals }: { branch: ReactNode; petals: ReactNode 
             transition={{ duration: 1, ease: EASE, delay: 0.75 }}
             className="max-w-xl text-[1.2rem] leading-relaxed text-ink-soft"
           >
-            Each spring, beginning in 1900, a foothill village invited the world to walk
-            among its orchards in bloom. This is the story of that festival: who made
-            it, what it looked like, and what remains.
+            Each spring when its orchards bloomed, the village of Saratoga set a day and
+            asked the Bay cities down to see them. This is the record of that festival,
+            from 1900 to 1941: its programs, photographs and films, year by year.
             <a href="/story" className="label mt-5 flex w-fit items-center gap-2.5 text-blossom-ink transition-colors duration-300 hover:text-ink">
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
                 <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
@@ -90,7 +90,6 @@ export function Hero({ branch, petals }: { branch: ReactNode; petals: ReactNode 
             className="group label flex items-center gap-3 self-start text-ink sm:self-auto"
           >
             Enter the museum
-            <span className="hidden text-ink-faint md:inline">· or press ↓</span>
             <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 transition-colors duration-500 group-hover:border-blossom-deep group-hover:bg-blossom-deep group-hover:text-paper">
               <svg viewBox="0 0 16 16" className="bob h-4 w-4" aria-hidden>
                 <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.3" />

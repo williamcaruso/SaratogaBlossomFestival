@@ -15,7 +15,7 @@ export function Origins() {
 
   return (
     <section id="origins" className="relative py-28 sm:py-36">
-      <GalleryHeading number="I" kicker="Inception" title={ORIGIN.title}>
+      <GalleryHeading kicker="Inception" title={ORIGIN.title}>
         <p>{ORIGIN.lede}</p>
       </GalleryHeading>
 
@@ -104,19 +104,19 @@ export function Origins() {
             From the 1902 program
           </p>
           <h3 data-reveal style={{ "--i": 1 } as CSSProperties} className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">
-            A festival day, <em className="text-blossom-ink">hour by hour</em>
+            One festival day, from its program
           </h3>
           <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-5 text-ink-soft">
             {DAY_1902.intro}
           </p>
           <p data-reveal style={{ "--i": 3 } as CSSProperties} className="mt-5">
             <a href="#program-1902" className="label link pb-0.5">
-              Read the original program →
+              Read the original program
             </a>
           </p>
           <Parallax amount={14} className="mt-10 hidden lg:block">
             <Zoomable plates={[poster]} className="w-full max-w-sm">
-              <span data-reveal="image" style={{ "--i": 3 } as CSSProperties} className="block -rotate-2 overflow-hidden shadow-[0_24px_60px_-30px_rgba(43,34,29,0.6)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:rotate-0">
+              <span data-reveal="image" style={{ "--i": 3 } as CSSProperties} className="block overflow-hidden shadow-[0_24px_60px_-30px_rgba(43,34,29,0.6)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:rotate-0">
                 <Image src={poster.src} width={poster.w} height={poster.h} alt={poster.alt} sizes="384px" className="h-auto w-full" />
               </span>
             </Zoomable>

@@ -68,7 +68,7 @@ export function RollCall({ rolls }: { rolls: Roll[] }) {
                   </div>
                   <p className="pb-8 sm:pl-[7.25rem]">
                     <a href={`#program-${r.program}`} className="label link pb-0.5">
-                      See the original pages →
+                      See the original pages
                     </a>
                   </p>
                 </motion.div>

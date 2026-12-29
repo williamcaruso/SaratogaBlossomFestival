@@ -188,7 +188,7 @@ export function StoryPlayer({ branch, petals }: { branch: ReactNode; petals: Rea
           <div className="pb-[8svh]">
             <p className="label text-blossom">About five minutes{STORY_AUDIO ? " · narrated" : ""}</p>
             <h1 className="display mt-4 text-[clamp(2.8rem,8vw,6rem)] leading-[0.95]">
-              The Blossom Festival, <em className="text-blossom">in ten scenes</em>
+              The Blossom Festival in ten scenes
             </h1>
             <p className="mt-6 max-w-xl text-[1.14rem] leading-relaxed text-paper/80">
               Forty-two springs in ten scenes, drawn from the museum&rsquo;s photographs and programs, with the words on screen.

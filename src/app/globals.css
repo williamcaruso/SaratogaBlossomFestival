@@ -331,12 +331,8 @@ body {
   transition: filter 0.5s ease, transform 0.9s var(--ease-bloom);
 }
 @media (hover: hover) {
-  .photo {
-    filter: sepia(0.18) contrast(1.02);
-  }
   .group:hover .photo {
-    filter: sepia(0) contrast(1.05);
-    transform: scale(1.025);
+        transform: scale(1.025);
   }
 }
 

@@ -10,23 +10,22 @@ export function Orchard() {
   return (
     <section id="blossoms" className="relative py-28 sm:py-36">
       <GalleryHeading
-        number="II"
         kicker="The orchard in bloom"
         title={
           <>
-            Six trees, <em className="text-blossom-ink">one long spring</em>
+            What was in bloom, and when
           </>
         }
       >
         <p>
-          The festival had no fixed date. It was held when the orchards said so, and
-          they spoke in sequence, one species after another, from the first almond in
-          February to the last pear in April. Click any sprig to watch it open.
+          The festival had no fixed date. Each year it was set by the state of the
+          bloom, which moved through the valley from the first almond in February to
+          the last pear in April. Click any sprig to watch it open.
         </p>
       </GalleryHeading>
 
       <div data-stop className="mx-auto mt-16 grid max-w-7xl gap-x-6 gap-y-14 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
-        {BLOSSOMS.map((b, i) => (
+        {BLOSSOMS.map((b) => (
           <Reveal
             as="article"
             key={b.species}
@@ -38,9 +37,6 @@ export function Orchard() {
               className="relative overflow-hidden rounded-[2px] px-10 pb-2 pt-8 transition-colors duration-700"
               style={{ background: b.tint }}
             >
-              <span className="label absolute left-5 top-5 text-ink-faint">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <Sprig species={b.species} name={b.name} />
             </div>
 
@@ -123,7 +119,7 @@ export function Orchard() {
       <p className="mx-auto mt-16 max-w-7xl px-5 text-[1.05rem] text-ink-soft sm:px-8">
         Whose trees were they?{" "}
         <a href="/orchards" className="text-blossom-ink underline decoration-blossom/60 underline-offset-4 hover:text-ink">
-          See the orchards on the map, and the families who grew them →
+          See the orchards on the map, and the families who grew them
         </a>
       </p>
     </section>

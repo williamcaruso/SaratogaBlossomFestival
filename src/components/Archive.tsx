@@ -12,16 +12,15 @@ export function Archive() {
   return (
     <section id="archive" className="relative bg-paper-deep/60 py-28 sm:py-36">
       <GalleryHeading
-        number="V"
         kicker="The archive"
         title={
           <>
-            Paper, silver <em className="text-blossom-ink">&amp; celluloid</em>
+            Programs, photographs and film
           </>
         }
       >
         <p>
-          Three original programs, the photographs and three reels of film. Open
+          Three original programs, the photographs and three films. Open
           anything to look closely. The programs can be read page by page.
         </p>
       </GalleryHeading>
@@ -37,18 +36,9 @@ export function Archive() {
           >
             <div className={`md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : ""}`}>
               <Zoomable plates={p.pages} label={`Open the ${p.year} program`} className="relative mx-auto w-full max-w-md">
-                {/* the pages behind the cover */}
-                <span
-                  aria-hidden
-                  className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2.5deg] bg-paper-soft shadow-sm transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:translate-x-5 group-hover:rotate-[4.5deg]"
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-[1.2deg] bg-paper-soft shadow-sm transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:translate-x-2.5 group-hover:rotate-[2.2deg]"
-                />
                 <span
                   data-reveal="image"
-                  className="relative block overflow-hidden bg-paper-soft shadow-[0_18px_40px_-18px_rgba(43,34,29,0.45)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:-translate-y-1 group-hover:-rotate-[0.6deg]"
+                  className="relative block overflow-hidden bg-paper-soft shadow-[0_18px_40px_-18px_rgba(43,34,29,0.45)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:-translate-y-1"
                 >
                   <Image
                     src={p.pages[0].src}
@@ -86,7 +76,6 @@ export function Archive() {
                     style={{ "--i": 4 + j } as CSSProperties}
                     className="flex gap-4 border-b border-rule py-3 text-[1.02rem]"
                   >
-                    <span className="label mt-1.5 text-ink-faint">{String(j + 1).padStart(2, "0")}</span>
                     {h}
                   </li>
                 ))}
@@ -231,7 +220,7 @@ export function Archive() {
 
       {/* Film */}
       <div id="film" className="mt-28 scroll-mt-16 bg-night py-24 text-paper sm:py-32">
-        <p className="label mx-auto max-w-7xl px-5 text-blossom sm:px-8">The screening room · {FILMS.length} reels</p>
+        <p className="label mx-auto max-w-7xl px-5 text-blossom sm:px-8">Films</p>
         {FILMS.map((film, i) => (
           <Reveal
             key={film.id}
@@ -240,11 +229,8 @@ export function Archive() {
             className={`mx-auto grid max-w-7xl scroll-mt-20 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 ${i === 0 ? "mt-10" : "mt-24 sm:mt-32"}`}
           >
             <div className={`lg:col-span-4 ${i % 2 ? "lg:order-2" : ""}`}>
-              <p data-reveal className="label text-paper/65">
-                Reel {i + 1}
-              </p>
               <h3 data-reveal style={{ "--i": 1 } as CSSProperties} className="display mt-4 text-[clamp(2.2rem,4.4vw,3.6rem)]">
-                {film.heading[0]} <em className="text-blossom">{film.heading[1]}</em>
+                {film.heading[0]} {film.heading[1]}
               </h3>
               <p data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-5 text-paper/75">
                 {film.description}
