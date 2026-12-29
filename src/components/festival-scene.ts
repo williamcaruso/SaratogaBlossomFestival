@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import SITES from "@/content/festival-grounds.json";
 import { SHOWS, type Ground, type Show } from "@/content/festival-scenes";
+import type { P3, Part } from "@/content/film";
+import { makeActor, makeSapling, makeSkin, type Actor } from "./film-actors";
 
 /** Everything here is in metres round the middle of the ground: x east, z south. */
 export const RADIUS = 370;
@@ -38,6 +40,12 @@ class Kit {
   drum(x: number, y: number, z: number, r1: number, r0: number, h: number, color: C | readonly number[], tint = 0, seg = 7) { return this.add(new THREE.CylinderGeometry(r1, r0, h, seg).translate(x, y + h / 2, z), color, tint); }
   wheel(x: number, z: number, r: number, w = 0.12, color: C = "dark") { return this.add(new THREE.CylinderGeometry(r, r, w, 10).rotateX(Math.PI / 2).translate(x, r, z), color); }
   ball(x: number, y: number, z: number, r: number, color: C | readonly number[], tint = 0, detail = 0, sy = 1) { return this.add(new THREE.IcosahedronGeometry(r, detail).scale(1, sy, 1).translate(x, y, z), color, tint); }
+  egg(x: number, y: number, z: number, a: number, b: number, c: number, color: C | readonly number[], tint = 0) { return this.add(new THREE.SphereGeometry(1, 12, 9).scale(a, b, c).translate(x, y, z), color, tint); }
+  leg(x: number, z: number) { return this.drum(x, 0.08, z, 0.1, 0.055, 1, "ox", 1, 7).drum(x, 0, z, 0.06, 0.075, 0.1, "dark", 0, 7); }
+  arm(s: number) { return this.add(new THREE.CylinderGeometry(0.06, 0.048, 0.52, 9).rotateX(s * -0.14).rotateZ(0.12).translate(0.02, 1.06, s * 0.235), "dark", 1).egg(0.06, 0.78, s * 0.27, 0.042, 0.055, 0.035, "skin"); }
+  eyes(y: number) { return this.egg(0.106, y, 0.04, 0.01, 0.014, 0.011, "dark").egg(0.106, y, -0.04, 0.01, 0.014, 0.011, "dark").egg(0.118, y - 0.03, 0, 0.018, 0.018, 0.014, "skin"); }
+  posts() { for (let i = 0; i <= 12; i++) this.box(-6.3 + i * 1.05, 1.75, 0, i % 12 ? 0.16 : 0.3, 0.95, 2.46, "red"); return this; }
+  hoop(x: number) { return this.add(new THREE.TorusGeometry(0.87, 0.025, 5, 22).rotateY(Math.PI / 2).translate(x, 1.72, 0), "white"); }
   gable(x: number, y: number, z: number, w: number, h: number, d: number, color: C) {
     const g = new THREE.BufferGeometry(), a = w / 2, b = d / 2;
     g.setAttribute("position", new THREE.Float32BufferAttribute([-a, 0, b, a, 0, b, a, h, 0, -a, 0, b, a, h, 0, -a, h, 0, a, 0, -b, -a, 0, -b, -a, h, 0, a, 0, -b, -a, h, 0, a, h, 0, a, 0, b, a, 0, -b, a, h, 0, -a, 0, -b, -a, 0, b, -a, h, 0], 3));
@@ -82,15 +90,18 @@ const SHAPES: Record<string, () => Kit> = {
   // Two suits of clothes: trousers, and a long skirt. Tint 1 is the clothes, 2 the hat.
   man: () => new Kit().drum(0, 0, 0, 0.2, 0.17, 0.85, "dark", 0, 6).drum(0, 0.8, 0, 0.17, 0.25, 0.68, "dark", 1, 6).ball(0, 1.62, 0, 0.15, "skin").drum(0, 1.7, 0, 0.26, 0.26, 0.03, "dark", 2, 8).drum(0, 1.72, 0, 0.14, 0.16, 0.14, "dark", 2, 7),
   woman: () => new Kit().drum(0, 0, 0, 0.16, 0.4, 0.95, "white", 1, 7).drum(0, 0.92, 0, 0.19, 0.17, 0.5, "white", 1, 6).ball(0, 1.54, 0, 0.14, "skin").drum(0, 1.62, 0, 0.3, 0.32, 0.05, "straw", 2, 8).drum(0, 1.65, 0, 0.12, 0.16, 0.12, "straw", 2, 6),
+  // The same two for the front of a close picture, with arms and a face looking toward plus x.
+  man2: () => new Kit().drum(0, 0.03, 0.09, 0.1, 0.075, 0.85, "dark", 0, 9).drum(0, 0.03, -0.09, 0.1, 0.075, 0.85, "dark", 0, 9).egg(0.05, 0.04, 0.09, 0.13, 0.05, 0.07, "dark").egg(0.05, 0.04, -0.09, 0.13, 0.05, 0.07, "dark").drum(0, 0.62, 0, 0.17, 0.22, 0.62, "dark", 1, 14).egg(0, 1.27, 0, 0.17, 0.16, 0.22, "dark", 1).egg(0.12, 1.24, 0, 0.06, 0.12, 0.05, "white").arm(1).arm(-1).egg(0, 1.57, 0, 0.115, 0.145, 0.108, "skin").egg(-0.03, 1.6, 0, 0.118, 0.13, 0.112, "bark").eyes(1.59).drum(0, 1.66, 0, 0.24, 0.24, 0.02, "dark", 2, 18).drum(0, 1.67, 0, 0.115, 0.13, 0.12, "dark", 2, 14),
+  woman2: () => new Kit().drum(0, 0, 0, 0.15, 0.37, 0.95, "white", 1, 18).drum(0, 0.9, 0, 0.16, 0.13, 0.32, "white", 1, 14).egg(0, 1.2, 0, 0.15, 0.17, 0.18, "white", 1).drum(0, 0.92, 0, 0.14, 0.145, 0.05, "dark", 0, 14).arm(1).arm(-1).egg(0, 1.5, 0, 0.108, 0.135, 0.102, "skin").egg(-0.035, 1.53, 0, 0.12, 0.13, 0.12, "bark").eyes(1.52).drum(0, 1.6, 0, 0.26, 0.27, 0.025, "straw", 2, 18).drum(0, 1.61, 0, 0.11, 0.14, 0.09, "straw", 2, 14).egg(0.06, 1.65, 0.11, 0.07, 0.05, 0.05, "pink"),
   seated: () => new Kit().drum(0, 0, 0, 0.3, 0.45, 0.4, "dark", 1, 7).drum(0, 0.36, 0, 0.16, 0.25, 0.55, "dark", 1, 6).ball(0, 1.04, 0, 0.15, "skin").drum(0, 1.12, 0, 0.26, 0.28, 0.05, "straw", 2, 8).drum(0, 1.15, 0, 0.13, 0.15, 0.11, "straw", 2, 6),
   tree: () => new Kit().drum(0, 0, 0, 0.1, 0.17, 1.5, "bark", 0, 5).ball(0, 2.7, 0, 1.45, "bloom", 1, 1, 0.8).ball(1, 2.3, 0.4, 1.05, "bloom", 2, 1, 0.8).ball(-0.8, 2.35, 0.7, 1.05, "bloom", 1, 1, 0.8).ball(-0.2, 2.3, -1, 1.1, "bloom", 2, 1, 0.8),
   oak: () => new Kit().drum(0, 0, 0, 0.3, 0.5, 3, "bark", 0, 6).ball(0, 5.2, 0, 3, "leaf", 1, 1, 0.75).ball(2.3, 4.4, 0.8, 2.2, "leaf", 2, 1, 0.75).ball(-1.9, 4.5, 1.4, 2.3, "leaf", 1, 1, 0.75).ball(-0.4, 4.5, -2.3, 2.3, "leaf", 2, 1, 0.75),
   auto: () => new Kit().box(0, 0.5, 0, 3.4, 0.45, 1.35, "dark", 1).box(-1.15, 0.9, 0, 0.9, 0.25, 0.95, "dark", 1).box(0.55, 0.9, 0, 1.9, 0.3, 1.4, "dark", 1).box(0.6, 1.75, 0, 2.1, 0.08, 1.45, "canvas", 2).box(-0.4, 1.15, 0, 0.05, 0.6, 1.3, "glass").box(1.6, 1.15, 0, 0.06, 0.62, 1.35, "canvas", 2).wheel(-1.2, 0.7, 0.42).wheel(-1.2, -0.7, 0.42).wheel(1.2, 0.7, 0.42).wheel(1.2, -0.7, 0.42),
   sedan: () => new Kit().box(0, 0.45, 0, 4, 0.6, 1.5, "dark", 1).box(0.45, 1.05, 0, 2.2, 0.68, 1.4, "glass").box(0.45, 1.68, 0, 2.3, 0.1, 1.45, "dark", 1).wheel(-1.3, 0.75, 0.38).wheel(-1.3, -0.75, 0.38).wheel(1.3, 0.75, 0.38).wheel(1.3, -0.75, 0.38),
-  horse: () => new Kit().box(0, 0.85, 0, 1.6, 0.65, 0.5, "ox", 1).box(-0.95, 1.25, 0, 0.35, 0.8, 0.28, "ox", 1).box(-1.2, 1.8, 0, 0.6, 0.27, 0.24, "ox", 1).box(-0.65, 0, 0.17, 0.14, 0.9, 0.14, "ox", 1).box(-0.65, 0, -0.17, 0.14, 0.9, 0.14, "ox", 1).box(0.65, 0, 0.17, 0.14, 0.9, 0.14, "ox", 1).box(0.65, 0, -0.17, 0.14, 0.9, 0.14, "ox", 1),
+  horse: () => new Kit().egg(0, 1.18, 0, 0.86, 0.38, 0.33, "ox", 1).egg(-0.62, 1.24, 0, 0.36, 0.38, 0.28, "ox", 1).egg(0.6, 1.24, 0, 0.36, 0.36, 0.31, "ox", 1).add(new THREE.CylinderGeometry(0.12, 0.25, 0.9, 10).scale(1, 1, 0.75).rotateZ(0.5).translate(-0.98, 1.62, 0), "ox", 1).egg(-1.2, 2.0, 0, 0.17, 0.15, 0.12, "ox", 1).add(new THREE.CylinderGeometry(0.075, 0.13, 0.5, 10).scale(1, 1, 0.85).rotateZ(2.2).translate(-1.37, 1.86, 0), "ox", 1).egg(-1.55, 1.72, 0, 0.09, 0.08, 0.07, "dark").egg(-1.12, 2.15, 0.06, 0.025, 0.07, 0.02, "ox", 1).egg(-1.12, 2.15, -0.06, 0.025, 0.07, 0.02, "ox", 1).add(new THREE.CylinderGeometry(0.03, 0.09, 0.7, 6).rotateZ(-0.35).translate(1, 0.98, 0), "dark").add(new THREE.SphereGeometry(1, 10, 8).scale(0.07, 0.42, 0.035).rotateZ(0.5).translate(-0.86, 1.72, 0), "dark").leg(-0.62, 0.17).leg(-0.55, -0.17).leg(0.62, 0.17).leg(0.68, -0.17),
   wagon: () => new Kit().box(0, 0.85, 0, 3.2, 0.6, 1.4, "wood", 1).wheel(-1.1, 0.8, 0.5, 0.1, "wood").wheel(-1.1, -0.8, 0.5, 0.1, "wood").wheel(1.1, 0.8, 0.62, 0.1, "wood").wheel(1.1, -0.8, 0.62, 0.1, "wood").box(-2.6, 0.75, 0, 2.4, 0.08, 0.1, "wood"),
-  hood: () => new Kit().add(new THREE.CylinderGeometry(1, 1, 3.2, 10, 1, true, 0, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI / 2).rotateX(-Math.PI / 2).translate(0, 1.5, 0), "canvas").box(0, 1.4, 0, 3.2, 0.6, 1.6, "canvas").box(0, 2, 0, 3.1, 0.35, 1.3, "canvas"),
-  trolley: () => new Kit().box(0, 0.7, 0, 13, 1.1, 2.5, "red").box(0, 1.8, 0, 12.8, 0.85, 2.4, "glass").box(0, 2.65, 0, 13.4, 0.35, 2.6, "cream").box(0, 3, 0, 11, 0.3, 1.5, "cream").box(1, 3.3, 0, 0.08, 1.6, 0.08, "dark").box(-4, 0.2, 0, 2.2, 0.5, 1.8, "dark").box(4, 0.2, 0, 2.2, 0.5, 1.8, "dark"),
+  hood: () => new Kit().add(new THREE.CylinderGeometry(0.86, 0.86, 3.2, 20, 1, true).rotateZ(Math.PI / 2).translate(0, 1.72, 0), "canvas").add(new THREE.CircleGeometry(0.8, 20).rotateY(Math.PI / 2).translate(1.5, 1.72, 0), "straw").add(new THREE.CircleGeometry(0.8, 20).rotateY(-Math.PI / 2).translate(-0.9, 1.72, 0), "ox").hoop(-1.6).hoop(-0.53).hoop(0.53).hoop(1.6),
+  trolley: () => new Kit().box(0, 0.7, 0, 13, 1.1, 2.5, "red").box(0, 1.8, 0, 12.8, 0.85, 2.36, "glass").posts().box(0, 1.62, 0, 13.05, 0.16, 2.56, "cream").box(0, 2.65, 0, 13.4, 0.35, 2.6, "cream").box(0, 3, 0, 11, 0.3, 1.5, "cream").box(1, 3.3, 0, 0.08, 1.6, 0.08, "dark").box(-4, 0.2, 0, 2.2, 0.5, 1.8, "dark").box(4, 0.2, 0, 2.2, 0.5, 1.8, "dark"),
   pole: () => new Kit().drum(0, 0, 0, 0.1, 0.14, 7.5, "wood", 0, 5).box(0, 6.8, 0, 0.1, 0.1, 1.7, "wood"),
   bench: () => new Kit().box(0, 0.35, 0, 0.35, 0.08, 5, "wood").box(0, 0, 2, 0.3, 0.35, 0.1, "wood").box(0, 0, -2, 0.3, 0.35, 0.1, "wood"),
   blanket: () => new Kit().box(0, 0.05, 0, 2.6, 0.04, 2.2, "white", 1).box(0.4, 0.08, 0.2, 0.5, 0.3, 0.35, "straw"),
@@ -121,7 +132,12 @@ const GOWNS = [[0.95, 0.93, 0.88], [0.93, 0.89, 0.8], [0.86, 0.82, 0.8], [0.62, 
 const BRIGHT = [[0.83, 0.55, 0.55], [0.5, 0.63, 0.69], [0.86, 0.77, 0.5], [0.56, 0.66, 0.5], [0.93, 0.9, 0.83], [0.32, 0.31, 0.38]];
 const HATS = [[0.85, 0.75, 0.52], [0.2, 0.18, 0.17], [0.93, 0.89, 0.8], [0.45, 0.34, 0.26], [0.75, 0.55, 0.56]];
 
-export type Festival = { group: THREE.Group; show: (year: number) => void; update: (t: number, dt: number) => boolean; site: () => Ground; sky: () => Show["sky"]; dispose: () => void };
+/** March 31, 1912: neighbors round a young oak at the school. The numbers are a guess. */
+const PLANTING: Show = { ...SHOWS[1911], crowd: 150, stage: "none", chorus: 0, band: 0, dancers: 0, props: ["planting"] };
+
+export type Festival = { group: THREE.Group; show: (year: number, o?: { cast?: Part[]; planting?: boolean; rain?: boolean }) => void;
+  /** A place by the stage, or by someone in the cast, in the units of the wide view. */
+  point: (p: P3, on?: string) => THREE.Vector3; talk: (id: string | null) => void; update: (t: number, dt: number) => boolean; site: () => Ground; sky: () => Show["sky"]; dispose: () => void };
 type Tools = { common: string; shared: Record<string, THREE.IUniform>; flat: string; ground: string; groundVert: string; textures: Record<string, THREE.IUniform>; M: number; stretch: number; W: number; D: number; world: (lon: number, lat: number) => P2; height: (x: number, z: number) => number; orchard: ArrayBuffer; trees: ArrayBuffer; y0: number; small: boolean; still: boolean };
 
 export function makeFestival(k: Tools): Festival {
@@ -137,7 +153,11 @@ export function makeFestival(k: Tools): Festival {
   paint.flipY = false;
   paint.premultiplyAlpha = true;
   const patchMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: k.groundVert, fragmentShader: k.ground, defines: { PATCH: 1 }, uniforms: { ...k.shared, ...k.textures, uPaint: { value: paint }, uDark: uni.uDark } });
-  let live: THREE.Mesh[] = [], movers: { m: Mover; at: THREE.InstancedBufferAttribute }[] = [], now: Ground = "school", weather: Show["sky"] = "sun";
+  const skin = makeSkin(uni);
+  let chased = -1;
+  let ride: (t: number) => void = () => {};
+  let where: (p: P3) => THREE.Vector3 = () => new THREE.Vector3();
+  let live: THREE.Mesh[] = [], actors: { a: Actor; part: Part }[] = [], speaker: string | null = null, movers: { m: Mover; at: THREE.InstancedBufferAttribute }[] = [], now: Ground = "school", weather: Show["sky"] = "sun";
 
   // Rain, drawn round the ground.
   const drops = new Float32Array((k.small ? 1500 : 4000) * 6), rr = rng(5);
@@ -147,10 +167,10 @@ export function makeFestival(k: Tools): Festival {
   const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: "#dfe8ea", transparent: true, opacity: 0.7 }));
   rain.frustumCulled = false;
 
-  const clear = () => { for (const m of live) { group.remove(m); m.geometry.dispose(); } live = []; movers = []; };
+  const clear = () => { for (const m of live) { group.remove(m); m.geometry.dispose(); } live = []; movers = []; chased = -1; for (const { a } of actors) { group.remove(a.group); a.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); } actors = []; };
 
-  const show = (year: number) => {
-    const S = SHOWS[year], site = SITE[S.ground], L = LAY[S.ground], R = rng(year * 7919);
+  const show: Festival["show"] = (year, o = {}) => {
+    const S: Show = o.planting ? PLANTING : o.rain ? { ...SHOWS[year], sky: "rain", crowd: 90 } : SHOWS[year], site = SITE[S.ground], L = LAY[S.ground], R = rng(year * 7919);
     clear();
     now = S.ground; weather = S.sky;
     uni.uDark.value = S.sky === "rain" ? 0.66 : S.sky === "cloud" ? 0.83 : 1;
@@ -165,6 +185,8 @@ export function makeFestival(k: Tools): Festival {
     // The stage and its floor stand on level ground.
     const natural = (x: number, z: number) => (k.height(wx + x * k.M, wz + z * k.M) - h0) / k.M;
     const g = (x: number, z: number) => { const r = Math.hypot(x, z), f = 1 - smooth(9, 26, r); return natural(x, z) * (1 - f) + lift(x, z); };
+
+    where = ([out, off, up]) => { const [x, z] = at(out, off); return new THREE.Vector3(x, g(x, z) + up, z); };
 
     const put = (shape: string, list: Put[], step?: Mover["step"]) => {
       if (!list.length) return;
@@ -248,7 +270,7 @@ export function makeFestival(k: Tools): Festival {
     for (let i = 0, tries = 0; i < want && tries < want * 6; tries++) {
       const wander = R() < (inStage ? 0.05 : 0.2), spread = inStage ? 1.02 : 3.14, a = (R() - 0.5) * 2 * spread;
       // Rows on the slope; closer rows fill first.
-      const r = wander ? 30 + R() * R() * 120 : inStage ? (S.band ? 25 : 18) + Math.round((Math.pow(R(), 0.72) * Math.min(72, 20 + want / 34)) / 1.7) * 1.7 : (S.props.includes("pageant") ? 29 : 19) + Math.pow(R(), 1.3) * 34;
+      const r = wander ? 30 + R() * R() * 120 : inStage ? (S.band ? 25 : 18) + Math.round((Math.pow(R(), 0.72) * Math.min(72, 20 + want / 34)) / 1.7) * 1.7 : S.props.includes("planting") ? 5.5 + Math.pow(R(), 1.2) * 9 : (S.props.includes("pageant") ? 29 : 19) + Math.pow(R(), 1.3) * 34;
       const t = wander ? R() * 6.283 : a, [x, z] = at(Math.cos(t) * r, Math.sin(t) * r);
       if (gap(x, z, wet) < 5 || (wander && (parked(x, z) || Math.hypot(x, z) < 26)) || (S.ground === "school" && Math.hypot(x + 34, z - 6) < 17)) continue;
       if (!wander && Math.abs(Math.sin(t) * r) < 1.6) continue; // the aisle
@@ -291,7 +313,7 @@ export function makeFestival(k: Tools): Festival {
 
     // --- the school house, for the years when it was all held there
     if (S.ground === "school") put("school", [{ x: -34, z: 6, turn: -0.75, shade: 14 }]);
-    if (S.ground === "school" && !S.props.includes("indoors") && S.sky !== "rain") {
+    if (S.ground === "school" && !S.props.includes("indoors") && !S.props.includes("planting") && S.sky !== "rain") {
       const rugs: Put[] = [];
       for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = 40 + R() * 58, x = Math.cos(a) * r, z = Math.sin(a) * r; if (Math.hypot(x + 34, z - 6) < 20 || gap(x, z, segs) < 8 || gap(x, z, wet) < 6) continue; rugs.push({ x, z, turn: R() * 3, a: pick([COL.white, COL.red, COL.blue, COL.cream]) }); for (let j = 0; j < 3 + R() * 3; j++) { const b = R() * 6.28; person(x + Math.cos(b) * 1.5, z + Math.sin(b) * 1.5, b + 3.14, { sit: true }); } }
       put("blanket", rugs);
@@ -306,7 +328,7 @@ export function makeFestival(k: Tools): Festival {
     const file = (shape: string, n: number, from: number, step: number, speed: number, off: number, o: (i: number) => Partial<Put> = () => ({}), high = 0) =>
       put(shape, Array.from({ length: n }, (_, i) => ({ x: 0, z: 0, ...o(i) })), (t, p, i) => { const d = d0 + ((((from + i * step + (k.still ? 0 : t * speed)) % span) + span) % span), [x, z, a] = along(d, off); p.x = x; p.z = z; p.y = g(x, z) + high; p.turn = speed < 0 ? a : a + Math.PI; });
     const ox = { a: COL.ox }, bay = (i: number) => ({ a: [[0.35, 0.22, 0.15], [0.25, 0.19, 0.17], [0.62, 0.55, 0.47]][i % 3], s: 1.05 });
-    if (year < 1912 && S.sky !== "rain") { const n = year < 1904 ? 12 : 7, rest = Array.from({ length: n }, (_, i) => { const [x, z] = at(6 - i * 5.2, 40 + (i % 2)); return { x, z, turn: face + 1.4 + (R() - 0.5) * 0.3 }; }); put("wagon", rest.map((p) => ({ ...p, s: 1.1, shade: 2 }))); for (const d of [-0.5, 0.5]) put("horse", rest.map((p, i) => ({ ...p, x: p.x - Math.cos(p.turn) * 3.9 + Math.sin(p.turn) * d, z: p.z - Math.sin(p.turn) * 3.9 - Math.cos(p.turn) * d, ...bay(i) }))); }
+    if (year < 1912 && !o.planting && S.sky !== "rain") { const n = year < 1904 ? 12 : 7, rest = Array.from({ length: n }, (_, i) => { const [x, z] = at(6 - i * 5.2, 40 + (i % 2)); return { x, z, turn: face + 1.4 + (R() - 0.5) * 0.3 }; }); put("wagon", rest.map((p) => ({ ...p, s: 1.1, shade: 2 }))); for (const d of [-0.5, 0.5]) put("horse", rest.map((p, i) => ({ ...p, x: p.x - Math.cos(p.turn) * 3.9 + Math.sin(p.turn) * d, z: p.z - Math.sin(p.turn) * 3.9 - Math.cos(p.turn) * d, ...bay(i) }))); }
     if (year < 1912) { const n = year < 1904 ? 9 : 4; file("wagon", n, 8, 22, 1.5, -2.5, () => ({ s: 1.1 })); file("horse", n, 11.9, 22, 1.5, -2, bay); file("horse", n, 11.9, 22, 1.5, -3, bay); for (const [a, b] of [[-0.8, -2.2], [0.2, -2.8], [0.9, -2.2]]) file("man", n, 8 + a, 22, 1.5, b, () => ({ s: 1.05, a: pick(GOWNS), b: pick(HATS) }), 0.7); }
     if (S.props.includes("pageant")) {
       // Round the Green, as in the photographs of 1912: riders first, then the wagons, then the padres on foot.
@@ -339,23 +361,48 @@ export function makeFestival(k: Tools): Festival {
     if (S.props.includes("bower")) put("arch", Array.from({ length: 12 }, (_, i) => { const [x, z] = at(30 + i * 1.6, -58 + i * 0.5); return { x, z, turn: face, shade: 2 }; }));
     if (S.props.includes("gate")) { let best = d0; for (const d of inside) { const [x, z] = along(d), [bx, bz] = along(best); if (Math.hypot(x, z) < Math.hypot(bx, bz)) best = d; } const [x, z, a] = along(best, 0), out = Math.hypot(x, z), mx = x - (x / out) * 12, mz = z - (z / out) * 12; put("gate", [{ x: mx, z: mz, turn: a + Math.PI / 2, s: 1.15, shade: 7 }]); }
 
-    put("man", men); put("woman", women); put("seated", sat);
+    // Close to the film's camera, the crowd is drawn with more care.
+    const close = (p: Put) => !!o.cast && Math.hypot(p.x, p.z) < (k.small ? 20 : 36);
+    put("man", men.filter((p) => !close(p))); put("man2", men.filter(close)); put("woman", women.filter((p) => !close(p))); put("woman2", women.filter(close)); put("seated", sat);
+    if (S.props.includes("planting")) { const m = makeSapling(skin); m.position.set(0, g(0, 0), 0); group.add(m); live.push(m); }
+    for (const part of o.cast ?? []) {
+      const a = makeActor(part, skin), [x, z] = part.x !== undefined ? [part.x, part.z ?? 0] : at(part.out ?? 0, part.off ?? 0);
+      a.group.position.set(x, g(x, z), z);
+      a.group.rotation.y = -(part.x !== undefined ? part.faces ?? 0 : face + (part.faces ?? 0));
+      group.add(a.group); actors.push({ a, part });
+    }
+    /** Those in a wagon go round the Green with the first one. */
+    ride = (t) => { for (const { a, part } of actors) if (part.rides) { const w = (k.still ? 0 : t * 1.1) / 24, x = Math.cos(w) * 24, z = Math.sin(w) * 24, turn = w - Math.PI / 2; a.group.position.set(x - Math.cos(turn) * 2.15, g(x, z) + 1.5, z - Math.sin(turn) * 2.15); a.group.rotation.y = -(turn + Math.PI); } };
     group.remove(rain);
     if (S.sky === "rain") group.add(rain);
     step(0);
   };
-  const step = (t: number) => { for (const { m, at } of movers) { m.list.forEach((p, i) => { m.step(t, p, i); at.setXYZW(i, p.x, p.y ?? 0, p.z, p.turn ?? 0); }); at.needsUpdate = true; } };
+  const step = (t: number) => { ride(t); for (const { m, at } of movers) { m.list.forEach((p, i) => { m.step(t, p, i); at.setXYZW(i, p.x, p.y ?? 0, p.z, p.turn ?? 0); }); at.needsUpdate = true; } };
 
   return {
-    group, show, site: () => now, sky: () => weather,
+    group, show, talk: (id) => { speaker = id; },
+    point: (p, on) => {
+      const who = on && actors.find((x) => x.part.id === on)?.a.group;
+      // A wagon or an electric car: the one nearest the middle when the shot begins. Its front is toward minus x.
+      const file = on ? movers.find((x) => x.m.shape === on) : undefined;
+      if (file) {
+        if (chased < 0) chased = file.m.list.reduce((b, q, i, l) => (Math.hypot(q.x, q.z) < Math.hypot(l[b].x, l[b].z) ? i : b), 0);
+        const q = file.m.list[chased], a = (q.turn ?? 0) + Math.PI, c = Math.cos(a), d = Math.sin(a);
+        return new THREE.Vector3(q.x + p[0] * c - p[1] * d, (q.y ?? 0) + p[2], q.z + p[0] * d + p[1] * c).multiplyScalar(k.M).add(group.position);
+      }
+      const v = who ? new THREE.Vector3(p[0], 0, p[1]).applyAxisAngle(new THREE.Vector3(0, 1, 0), who.rotation.y).add(who.position).add(new THREE.Vector3(0, p[2], 0)) : where(p);
+      return v.multiplyScalar(k.M).add(group.position);
+    },
+    site: () => now, sky: () => weather,
     update: (t, dt) => {
+      for (const { a, part } of actors) a.update(t, k.still ? 0.02 : dt, part.id === speaker);
       const u = uni.uShow, grow = u.value < 1;
       u.value = k.still ? 1 : Math.min(1, u.value + dt / 1.1);
       if (k.still) return grow;
       uni.uTime.value = t; step(t); rain.position.y = -((t * 60) % 30);
       return true;
     },
-    dispose: () => { clear(); mat.dispose(); shadeMat.dispose(); patchMat.dispose(); paint.dispose(); rainGeo.dispose(); (rain.material as THREE.Material).dispose(); },
+    dispose: () => { clear(); mat.dispose(); skin.dispose(); shadeMat.dispose(); patchMat.dispose(); paint.dispose(); rainGeo.dispose(); (rain.material as THREE.Material).dispose(); },
   };
 }
 

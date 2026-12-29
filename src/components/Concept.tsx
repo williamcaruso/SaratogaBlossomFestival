@@ -34,7 +34,7 @@ function Step({ id, children, tall = "min-h-[150svh]" }: { id: string; children:
   return (
     <section id={id} data-step className={`pointer-events-none relative flex ${tall} items-center`}>
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <div className="pointer-events-auto max-w-md rounded-sm bg-paper/92 p-6 sm:p-8">{children}</div>
+        <div data-card className="pointer-events-auto max-w-md rounded-sm bg-paper/92 p-6 sm:p-8">{children}</div>
       </div>
     </section>
   );
@@ -61,6 +61,8 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
       if (!s || !el) return;
       const mid = window.innerHeight / 2;
       const c = [...el.querySelectorAll<HTMLElement>("[data-step]")].map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+      // Each card comes up as it nears the middle, and goes as it leaves.
+      for (const card of el.querySelectorAll<HTMLElement>("[data-card]")) { const r = card.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid) / window.innerHeight; card.style.opacity = String(Math.max(0, Math.min(1, (0.5 - d) / 0.16))); }
       let k = 0;
       while (k < c.length - 2 && c[k + 1] < mid) k++;
       const t = Math.max(0, Math.min(1, (mid - c[k]) / (c[k + 1] - c[k])));
@@ -74,8 +76,8 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
       }
       if (here) return;
       // Rest a little on each step before moving on.
-      const e = Math.max(0, Math.min(1, (t - 0.22) / 0.56)), u = e * e * (3 - 2 * e), a = STEPS[k], b = STEPS[k + 1];
-      s.setYear(k === FEST - 1 ? a.year : k === FEST ? 1941 + (b.year - 1941) * u : a.year + (b.year - a.year) * u);
+      const e = Math.max(0, Math.min(1, (t - 0.12) / 0.76)), u = e * e * e * (e * (e * 6 - 15) + 10), a = STEPS[k], b = STEPS[k + 1];
+      s.setYear(k === FEST - 1 ? a.year : k === FEST ? 1941 + (b.year - 1941) * u : a.year + (b.year - a.year) * u, true);
       s.glide(a.view, b.view, u);
     };
     const queue = () => { raf ||= requestAnimationFrame(read); };
@@ -139,7 +141,7 @@ export function Concept({ years, rooms }: { years: Year[]; rooms: readonly (read
           <header className="pointer-events-auto absolute inset-x-0 top-0 z-10">
             <nav aria-label="Museum" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
               <span className="font-display text-[1.05rem] text-ink">Saratoga Blossom Festival</span>
-              <Link href="/story" className={pill}>Watch the story</Link>
+              <Link href="/concept/film" className={pill}>Watch the film</Link>
             </nav>
           </header>
 

@@ -3,7 +3,7 @@
  * (see timeline.ts for the sources); `guess` is what we had to fill in.
  */
 export type Ground = "school" | "green" | "glen" | "knolls";
-export type Prop = "balloon" | "kites" | "maypole" | "throne" | "pageant" | "ships" | "horn" | "stand" | "gate" | "bower" | "flag" | "games" | "indoors" | "autos";
+export type Prop = "balloon" | "kites" | "maypole" | "throne" | "pageant" | "ships" | "horn" | "stand" | "gate" | "bower" | "flag" | "games" | "indoors" | "autos" | "planting";
 export type Show = {
   ground: Ground;
   /** The newspapers or programs say it was here that year. */

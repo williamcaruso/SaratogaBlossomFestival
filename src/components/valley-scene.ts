@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import META from "@/content/valley.json";
+import type { P3, Shot } from "@/content/film";
 import { eyeOf, makeFestival, placeOf, RADIUS, type Festival } from "./festival-scene";
 
 /** One unit is 100 metres. Heights are stretched so the hills read from above. */
@@ -154,12 +155,16 @@ const FLAT_F = /* glsl */ `
 `;
 
 export type Scene = {
-  setYear: (y: number) => void;
+  /** `soft` lets the years run on to the one asked for. */
+  setYear: (y: number, soft?: boolean) => void;
   fly: (i: number, now?: boolean) => void;
   zoom: (by: number) => void;
   wheel: (on: boolean) => void;
   /** Stages the festival of a year and goes there, or clears it away. */
   festival: (year: number | null) => void;
+  /** Puts up one shot of the film, and then moves along it from 0 to 1. */
+  shot: (s: Shot, secs: number) => void;
+  along: (u: number, speaker: string | null) => void;
   /** Glides to a point between two views. */
   glide: (a: View, b: View, t: number) => void;
   /** Lets the visitor turn the land, or leaves the pointer to the page. */
@@ -321,8 +326,25 @@ export async function makeScene(
   if (opts.small) renderer.domElement.style.touchAction = "pan-y";
   const spot = (p: readonly [number, number, number]) => new THREE.Vector3((p[0] - META.west) * KX * M - W / 2, p[2] * M * STRETCH, D / 2 - (p[1] - META.south) * KY * M);
   let goal: { p: THREE.Vector3; t: THREE.Vector3 } | null = null, sway = false, fest: Festival | null = null, on = false, spotted = "";
+  let jump = false, yearGoal = 1920;
   let trip: { a: THREE.Vector3; b: THREE.Vector3; c: THREE.Vector3; d: THREE.Vector3; t: number } | null = null;
-  let dirty = 3;
+ let dirty = 3;
+  // Dissolves: the last picture is held on top and fades while the next one is already moving below.
+  const veil = document.createElement("canvas");
+  veil.setAttribute("aria-hidden", "true");
+  Object.assign(veil.style, { position: "absolute", inset: "0", width: "100%", height: "100%", opacity: "0", pointerEvents: "none" });
+  host.appendChild(veil);
+  let fade = 0, drawn = false, cut = false, rail: { shot: Shot; u: number } | null = null, settle = 3.2;
+  const dissolve = (secs: number) => {
+    if (!drawn) return;
+    const src = renderer.domElement;
+    renderer.render(scene, cam);
+    const k = Math.min(1, 1600 / Math.max(src.width, src.height));
+    veil.width = Math.round(src.width * k); veil.height = Math.round(src.height * k);
+    veil.getContext("2d")!.drawImage(src, 0, 0, veil.width, veil.height);
+    veil.style.transition = "none"; veil.style.opacity = "1";
+    fade = opts.still ? 0.25 : secs; cut = true;
+  };
   const pull = () => (cam.aspect < 0.9 ? 1.45 : 1);
   const fly = (i: number, now = false) => {
     const v = opts.views[i], to = spot(v.at), from = spot(v.from).sub(to).multiplyScalar(pull()).add(to);
@@ -332,7 +354,24 @@ export async function makeScene(
   ctl.addEventListener("start", () => { trip = null; goal = null; });
   ctl.addEventListener("change", () => (dirty = 2));
   /** At the festival the panel covers the foot of the picture, so the middle of the scene is moved up. */
-  const frame = () => { const w = host.clientWidth, h = host.clientHeight; if (on) cam.setViewOffset(w, h, 0, Math.round(h * (cam.aspect < 0.9 ? 0.16 : 0.13)), w, h); else cam.clearViewOffset(); };
+  const frame = () => { const w = host.clientWidth, h = host.clientHeight; if (on && !rail) cam.setViewOffset(w, h, 0, Math.round(h * (cam.aspect < 0.9 ? 0.16 : 0.13)), w, h); else cam.clearViewOffset(); };
+  /** Sets the camera for the film. */
+  const aim = () => {
+    const { shot: s, u } = rail!, e = u + 0.09 * Math.sin(u * Math.PI * 2 - Math.PI) * -1 * 0.6, c = s.cam, tall = cam.aspect < 0.9;
+    const v = opts.still ? 0.6 : e;
+    shared.uYear.value = s.to ? s.year + (s.to - s.year) * u * u * (3 - 2 * u) : s.year;
+    if (c.kind === "valley") {
+      const t = spot(c.a.at).lerp(spot(c.b.at), v), p = spot(c.a.from).lerp(spot(c.b.from), v);
+      cam.position.copy(p.sub(t).multiplyScalar(pull()).add(t)); ctl.target.copy(t);
+    } else {
+      const mid = (a: P3, b: P3): P3 => [a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v, a[2] + (b[2] - a[2]) * v];
+      const who = c.kind === "person" ? c.on : undefined, see = mid(c.look, c.lookB ?? c.look), t = fest!.point(tall && who ? [see[0] * 0.4, see[1] * 0.25, see[2] - 0.22] : see, who), p = fest!.point(mid(c.a, c.b), who);
+      // On an upright phone, stand further back.
+      if (tall) p.sub(t).multiplyScalar(who ? 1.3 : 1.45).add(t);
+      cam.position.copy(p); ctl.target.copy(t);
+    }
+    cam.lookAt(ctl.target);
+  };
   const size = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
@@ -361,8 +400,11 @@ export async function makeScene(
     last = t;
     if (!seen) return;
     if (fest && on && fest.update(t / 1000, dt)) dirty = 2;
-    if (goal) {
-      const k = opts.still ? 1 : 1 - Math.exp(-dt * 3.2), to = goal.p.clone();
+    if (rail) { aim(); dirty = 2; }
+    if (!on && !rail && Math.abs(yearGoal - shared.uYear.value) > 0.02) { shared.uYear.value += (yearGoal - shared.uYear.value) * (1 - Math.exp(-dt * 5)); dirty = 2; }
+    if (goal && !rail) {
+      settle = Math.min(3.2, settle + dt * 0.9);
+      const k = opts.still ? 1 : 1 - Math.exp(-dt * settle), to = goal.p.clone();
       if (sway && !opts.still) to.sub(goal.t).applyAxisAngle(up, Math.sin(t / 9000) * 0.16).add(goal.t);
       if (cam.position.distanceToSquared(to) + ctl.target.distanceToSquared(goal.t) > 1e-7) dirty = 2;
       cam.position.lerp(to, k);
@@ -376,17 +418,19 @@ export async function makeScene(
       if (trip.t === 1) trip = null;
       dirty = 2;
     }
-    ctl.update();
+    if (!rail) ctl.update();
     // Stay above the ground, and over the model.
     ctl.target.x = Math.max(-W / 2, Math.min(W / 2, ctl.target.x));
     ctl.target.z = Math.max(-D / 2, Math.min(D / 2, ctl.target.z));
     const under = height(cam.position.x, cam.position.z) + (on ? 0.07 : 0.6);
-    if (cam.position.y < under) cam.position.y = under;
-    const near = Math.max(0.03, Math.min(0.2, cam.position.distanceTo(ctl.target) * 0.05));
-    if (Math.abs(near - cam.near) > 0.004) { cam.near = near; cam.updateProjectionMatrix(); }
+    if (cam.position.y < under && !rail) cam.position.y = under;
+    const near = Math.max(rail ? 0.004 : 0.03, Math.min(0.2, cam.position.distanceTo(ctl.target) * 0.05));
+    if (Math.abs(near - cam.near) > (rail ? 0.0005 : 0.004)) { cam.near = near; cam.updateProjectionMatrix(); }
     if (dirty <= 0) return;
     dirty--;
     renderer.render(scene, cam);
+    drawn = true;
+    if (cut) { cut = false; requestAnimationFrame(() => { veil.style.transition = `opacity ${fade}s cubic-bezier(0.45, 0, 0.4, 1)`; veil.style.opacity = "0"; }); }
     const w = host.clientWidth, h = host.clientHeight;
     marks.forEach((v, i) => { tmp.copy(v).project(cam); opts.onPlace(i, ((tmp.x + 1) / 2) * w, ((1 - tmp.y) / 2) * h, tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05); });
     // On a slow machine, draw fewer pixels and then fewer trees.
@@ -399,8 +443,10 @@ export async function makeScene(
   };
   raf = requestAnimationFrame(tick);
 
+  const festive = () => { fest ??= makeFestival({ common: COMMON, shared, flat: FLAT_F, ground: GROUND_F, groundVert: GROUND_V, textures: { uGround: { value: ground }, uLines: { value: lines } }, M, stretch: STRETCH, W, D, world: (lon, lat) => { const v = spot([lon, lat, 0]); return [v.x, v.z]; }, height, orchard, trees, y0: META.y0, small: opts.small, still: opts.still }); };
+
   return {
-    setYear: (y) => { shared.uYear.value = y; dirty = 2; },
+    setYear: (y, soft) => { yearGoal = y; if (!soft || jump || opts.still) shared.uYear.value = y; dirty = 2; },
     fly,
     zoom: (by) => { trip = null; const d = cam.position.clone().sub(ctl.target); d.setLength(Math.max(ctl.minDistance, Math.min(ctl.maxDistance, d.length() * by))); cam.position.copy(ctl.target).add(d); dirty = 3; },
     wheel: (v) => { ctl.enableZoom = v; },
@@ -408,17 +454,23 @@ export async function makeScene(
     drift: (v) => { sway = v; },
     glide: (a, b, t) => {
       const mix = (p: readonly [number, number, number], q: readonly [number, number, number]) => spot(p).lerp(spot(q), t), to = mix(a.at, b.at);
+      const from = goal;
       goal = { p: mix(a.from, b.from).sub(to).multiplyScalar(pull()).add(to), t: to };
+      // After the festival, start from the wide view and not from the middle of the crowd.
+      if (jump) { jump = false; settle = 3.2; cam.position.copy(goal.p).sub(goal.t).multiplyScalar(0.86).add(goal.t); ctl.target.copy(goal.t); }
+      else if (!from) settle = 1.2;
       trip = null; dirty = 2;
     },
     festival: (year) => {
       if (year === null) {
-        if (on) { on = false; spotted = ""; scene.remove(fest!.group); shared.uHide.value.z = 0; ctl.minDistance = 3; frame(); dirty = 3; }
+        if (on) { dissolve(1.1); jump = true; on = false; spotted = ""; scene.remove(fest!.group); shared.uHide.value.z = 0; ctl.minDistance = 3; frame(); dirty = 3; }
         return;
       }
-      fest ??= makeFestival({ common: COMMON, shared, flat: FLAT_F, ground: GROUND_F, groundVert: GROUND_V, textures: { uGround: { value: ground }, uLines: { value: lines } }, M, stretch: STRETCH, W, D, world: (lon, lat) => { const v = spot([lon, lat, 0]); return [v.x, v.z]; }, height, orchard, trees, y0: META.y0, small: opts.small, still: opts.still });
-      if (!on) scene.add(fest.group);
-      if (!on) { on = true; frame(); }
+      festive();
+      if (!fest) return;
+      const arriving = !on;
+      dissolve(arriving ? 1.2 : 0.8);
+      if (arriving) { scene.add(fest.group); on = true; frame(); }
       fest.show(year);
       shared.uYear.value = year;
       const g = fest.site(), at = placeOf(g), c = spot([at.lon, at.lat, 0]);
@@ -431,9 +483,29 @@ export async function makeScene(
         c.y += 0.05;
         goal = { t: c, p: new THREE.Vector3(c.x + Math.cos(a) * far, c.y + 0.235 * (far / 0.98), c.z + Math.sin(a) * far) };
         trip = null;
+        // Come down from above, or closer in, once the picture has begun to change.
+        const start = goal.p.clone().sub(c).multiplyScalar(arriving ? 2.1 : 1.22);
+        if (arriving) start.y *= 1.25;
+        if (!opts.still) { cam.position.copy(c).add(start); ctl.target.copy(c); settle = arriving ? 0.5 : 0.9; }
       }
       dirty = 3;
     },
+    shot: (s, secs) => {
+      dissolve(s.scene ? 1.3 : 0.55);
+      void secs;
+      ctl.enabled = false; goal = null; trip = null; spotted = "";
+      if (s.festival) {
+        festive();
+        if (!on) { scene.add(fest!.group); on = true; }
+        fest!.show(s.year, { cast: s.cast, planting: s.planting, rain: s.rain });
+        fest!.update(performance.now() / 1000, 9);
+        const at = placeOf(fest!.site()), c = spot([at.lon, at.lat, 0]);
+        shared.uHide.value.set(c.x, c.z, RADIUS * M);
+      } else if (on) { on = false; scene.remove(fest!.group); shared.uHide.value.z = 0; }
+      rail = { shot: s, u: 0 };
+      frame(); aim(); dirty = 3;
+    },
+    along: (u, speaker) => { if (rail) rail.u = Math.max(0, Math.min(1, u)); fest?.talk(speaker); },
     dispose: () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -445,6 +517,7 @@ export async function makeScene(
       lines.dispose();
       renderer.dispose();
       renderer.domElement.remove();
+      veil.remove();
     },
   };
 }

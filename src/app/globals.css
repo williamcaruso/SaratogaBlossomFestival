@@ -943,3 +943,9 @@ html.still .book-in {
     animation: none;
   }
 }
+
+/* The short film */
+@keyframes film-title { 0% { opacity: 0; transform: translateY(10px); } 14%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes film-line { from { opacity: 0; transform: translateY(6px); } }
+.film-title { animation: film-title 5.4s ease-in-out both; }
+.film-line { animation: film-line 0.6s ease-out both; }
