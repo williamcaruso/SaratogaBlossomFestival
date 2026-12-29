@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 const TABS = [
   ["/orchards", "Map & list"],
+  ["/orchards/valley", "3D valley"],
   ["/orchards/fruit", "Fruit & labels"],
   ["/orchards/work", "The work"],
   ["/orchards/people", "The people"],

@@ -18,6 +18,7 @@ const FRUITS = ["prunes", "apricots", "cherries", "peaches", "pears", "apples", 
 
 const M = "/archive/orchards/media/";
 const DOORS = [
+  ["/orchards/valley", "The valley in 3D", "Watch the orchards come and go", "/archive/valley/view-1920.jpg"],
   ["/orchards/fruit", "Fruit & labels", "What the blossom became", `${M}prune-imperiale-1897.jpg`],
   ["/orchards/work", "The work", "From tree to tray, with two films", `${M}work-cutting-shed.jpg`],
   ["/orchards/people", "The people", "Faces behind the names", "/archive/orchards/1922_portrait-warner-hutton_historyofsantacl00sawy-n527.jpg"],
@@ -98,9 +99,9 @@ export default function OrchardsPage() {
       </section>
 
       <nav aria-label="More about the orchards" className="mt-20">
-        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
           {DOORS.map(([href, name, line, src]) => (
-            <li key={href}>
+            <li key={href} className="first:col-span-2 lg:first:col-span-1">
               <Link href={href} className="group block">
                 <span className="relative block aspect-[4/3] overflow-hidden bg-paper-deep">
                   <Image src={src} fill alt="" sizes="(min-width: 1024px) 300px, 46vw" className="object-cover object-top transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:scale-[1.04] motion-reduce:transition-none" />
