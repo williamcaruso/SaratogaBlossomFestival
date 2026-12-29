@@ -2,7 +2,8 @@ import * as THREE from "three";
 import SITES from "@/content/festival-grounds.json";
 import { SHOWS, type Ground, type Show } from "@/content/festival-scenes";
 import type { P3, Part } from "@/content/film";
-import { makeActor, makeSapling, makeSkin, type Actor } from "./film-actors";
+import { makeActor, makeNeighbor, makePaints, makeSapling, neighborFace, type Actor } from "./film-actors";
+import { SHUT, type Mouth } from "@/content/film-mouths";
 
 /** Everything here is in metres round the middle of the ground: x east, z south. */
 export const RADIUS = 370;
@@ -42,9 +43,8 @@ class Kit {
   ball(x: number, y: number, z: number, r: number, color: C | readonly number[], tint = 0, detail = 0, sy = 1) { return this.add(new THREE.IcosahedronGeometry(r, detail).scale(1, sy, 1).translate(x, y, z), color, tint); }
   egg(x: number, y: number, z: number, a: number, b: number, c: number, color: C | readonly number[], tint = 0) { return this.add(new THREE.SphereGeometry(1, 12, 9).scale(a, b, c).translate(x, y, z), color, tint); }
   leg(x: number, z: number) { return this.drum(x, 0.08, z, 0.1, 0.055, 1, "ox", 1, 7).drum(x, 0, z, 0.06, 0.075, 0.1, "dark", 0, 7); }
-  arm(s: number) { return this.add(new THREE.CylinderGeometry(0.06, 0.048, 0.52, 9).rotateX(s * -0.14).rotateZ(0.12).translate(0.02, 1.06, s * 0.235), "dark", 1).egg(0.06, 0.78, s * 0.27, 0.042, 0.055, 0.035, "skin"); }
-  eyes(y: number) { return this.egg(0.106, y, 0.04, 0.01, 0.014, 0.011, "dark").egg(0.106, y, -0.04, 0.01, 0.014, 0.011, "dark").egg(0.118, y - 0.03, 0, 0.018, 0.018, 0.014, "skin"); }
   posts() { for (let i = 0; i <= 12; i++) this.box(-6.3 + i * 1.05, 1.75, 0, i % 12 ? 0.16 : 0.3, 0.95, 2.46, "red"); return this; }
+  spoked(x: number, z: number, r: number) { this.add(new THREE.TorusGeometry(r - 0.04, 0.042, 6, 26).translate(x, r, z), "wood").add(new THREE.CylinderGeometry(0.085, 0.085, 0.17, 10).rotateX(Math.PI / 2).translate(x, r, z), "wood"); for (let i = 0; i < 5; i++) this.add(new THREE.BoxGeometry(0.045, r * 2 - 0.1, 0.04).rotateZ((i / 5) * Math.PI).translate(x, r, z), "wood"); return this; }
   hoop(x: number) { return this.add(new THREE.TorusGeometry(0.87, 0.025, 5, 22).rotateY(Math.PI / 2).translate(x, 1.72, 0), "white"); }
   gable(x: number, y: number, z: number, w: number, h: number, d: number, color: C) {
     const g = new THREE.BufferGeometry(), a = w / 2, b = d / 2;
@@ -67,16 +67,25 @@ const VERT = (common: string) => /* glsl */ `
   uniform float uTime; uniform float uShow; uniform float uDark;
   in vec3 color; in float tint; in vec4 iP; in vec4 iS; in vec3 iA; in vec3 iB;
   out vec3 vC; out float vD; out float vL;
+#ifdef FACE
+  in vec2 uv; out vec2 vU;
+#endif
   void main() {
     vec3 p = position * iS.xyz;
+#ifdef FACE
+    vU = vec2((uv.x - 0.25) * 2.0, uv.y);
+#endif
     float pop = smoothstep(0.0, 1.0, clamp(uShow * 1.6 - hash(iP.xz) * 0.6, 0.0, 1.0));
     p.y *= pop;
     if (iS.w > 0.0) { p.x += sin(uTime * 1.7 + iS.w) * 0.05 * p.y; p.y += abs(sin(uTime * 2.3 + iS.w)) * 0.03; }
     float c = cos(iP.w), s = sin(iP.w); mat2 R = mat2(c, s, -s, c);
     p.xz = R * p.xz; vec3 n = normal; n.xz = R * n.xz;
     vec4 m = modelViewMatrix * vec4(iP.xyz + p, 1.0);
-    vC = tint < 0.5 ? color : tint < 1.5 ? iA : iB;
+    float who = hash(iP.xz + 7.0);
+    vec3 skin = who < 0.7 ? mix(vec3(0.95, 0.77, 0.65), vec3(0.88, 0.68, 0.54), who / 0.7) : mix(vec3(0.80, 0.59, 0.44), vec3(0.56, 0.38, 0.28), (who - 0.7) / 0.3);
+    vC = tint < 0.5 ? color : tint < 1.5 ? iA : tint < 2.5 ? iB : skin;
     vL = (0.56 + 0.55 * max(0.0, dot(normalize(n), uSun)) + 0.1 * n.y) * uDark;
+    if (tint > 2.5) vL = mix(vL, 1.0, 0.45);
     vD = -m.z; gl_Position = projectionMatrix * m;
   }
 `;
@@ -90,17 +99,14 @@ const SHAPES: Record<string, () => Kit> = {
   // Two suits of clothes: trousers, and a long skirt. Tint 1 is the clothes, 2 the hat.
   man: () => new Kit().drum(0, 0, 0, 0.2, 0.17, 0.85, "dark", 0, 6).drum(0, 0.8, 0, 0.17, 0.25, 0.68, "dark", 1, 6).ball(0, 1.62, 0, 0.15, "skin").drum(0, 1.7, 0, 0.26, 0.26, 0.03, "dark", 2, 8).drum(0, 1.72, 0, 0.14, 0.16, 0.14, "dark", 2, 7),
   woman: () => new Kit().drum(0, 0, 0, 0.16, 0.4, 0.95, "white", 1, 7).drum(0, 0.92, 0, 0.19, 0.17, 0.5, "white", 1, 6).ball(0, 1.54, 0, 0.14, "skin").drum(0, 1.62, 0, 0.3, 0.32, 0.05, "straw", 2, 8).drum(0, 1.65, 0, 0.12, 0.16, 0.12, "straw", 2, 6),
-  // The same two for the front of a close picture, with arms and a face looking toward plus x.
-  man2: () => new Kit().drum(0, 0.03, 0.09, 0.1, 0.075, 0.85, "dark", 0, 9).drum(0, 0.03, -0.09, 0.1, 0.075, 0.85, "dark", 0, 9).egg(0.05, 0.04, 0.09, 0.13, 0.05, 0.07, "dark").egg(0.05, 0.04, -0.09, 0.13, 0.05, 0.07, "dark").drum(0, 0.62, 0, 0.17, 0.22, 0.62, "dark", 1, 14).egg(0, 1.27, 0, 0.17, 0.16, 0.22, "dark", 1).egg(0.12, 1.24, 0, 0.06, 0.12, 0.05, "white").arm(1).arm(-1).egg(0, 1.57, 0, 0.115, 0.145, 0.108, "skin").egg(-0.03, 1.6, 0, 0.118, 0.13, 0.112, "bark").eyes(1.59).drum(0, 1.66, 0, 0.24, 0.24, 0.02, "dark", 2, 18).drum(0, 1.67, 0, 0.115, 0.13, 0.12, "dark", 2, 14),
-  woman2: () => new Kit().drum(0, 0, 0, 0.15, 0.37, 0.95, "white", 1, 18).drum(0, 0.9, 0, 0.16, 0.13, 0.32, "white", 1, 14).egg(0, 1.2, 0, 0.15, 0.17, 0.18, "white", 1).drum(0, 0.92, 0, 0.14, 0.145, 0.05, "dark", 0, 14).arm(1).arm(-1).egg(0, 1.5, 0, 0.108, 0.135, 0.102, "skin").egg(-0.035, 1.53, 0, 0.12, 0.13, 0.12, "bark").eyes(1.52).drum(0, 1.6, 0, 0.26, 0.27, 0.025, "straw", 2, 18).drum(0, 1.61, 0, 0.11, 0.14, 0.09, "straw", 2, 14).egg(0.06, 1.65, 0.11, 0.07, 0.05, 0.05, "pink"),
   seated: () => new Kit().drum(0, 0, 0, 0.3, 0.45, 0.4, "dark", 1, 7).drum(0, 0.36, 0, 0.16, 0.25, 0.55, "dark", 1, 6).ball(0, 1.04, 0, 0.15, "skin").drum(0, 1.12, 0, 0.26, 0.28, 0.05, "straw", 2, 8).drum(0, 1.15, 0, 0.13, 0.15, 0.11, "straw", 2, 6),
   tree: () => new Kit().drum(0, 0, 0, 0.1, 0.17, 1.5, "bark", 0, 5).ball(0, 2.7, 0, 1.45, "bloom", 1, 1, 0.8).ball(1, 2.3, 0.4, 1.05, "bloom", 2, 1, 0.8).ball(-0.8, 2.35, 0.7, 1.05, "bloom", 1, 1, 0.8).ball(-0.2, 2.3, -1, 1.1, "bloom", 2, 1, 0.8),
   oak: () => new Kit().drum(0, 0, 0, 0.3, 0.5, 3, "bark", 0, 6).ball(0, 5.2, 0, 3, "leaf", 1, 1, 0.75).ball(2.3, 4.4, 0.8, 2.2, "leaf", 2, 1, 0.75).ball(-1.9, 4.5, 1.4, 2.3, "leaf", 1, 1, 0.75).ball(-0.4, 4.5, -2.3, 2.3, "leaf", 2, 1, 0.75),
   auto: () => new Kit().box(0, 0.5, 0, 3.4, 0.45, 1.35, "dark", 1).box(-1.15, 0.9, 0, 0.9, 0.25, 0.95, "dark", 1).box(0.55, 0.9, 0, 1.9, 0.3, 1.4, "dark", 1).box(0.6, 1.75, 0, 2.1, 0.08, 1.45, "canvas", 2).box(-0.4, 1.15, 0, 0.05, 0.6, 1.3, "glass").box(1.6, 1.15, 0, 0.06, 0.62, 1.35, "canvas", 2).wheel(-1.2, 0.7, 0.42).wheel(-1.2, -0.7, 0.42).wheel(1.2, 0.7, 0.42).wheel(1.2, -0.7, 0.42),
   sedan: () => new Kit().box(0, 0.45, 0, 4, 0.6, 1.5, "dark", 1).box(0.45, 1.05, 0, 2.2, 0.68, 1.4, "glass").box(0.45, 1.68, 0, 2.3, 0.1, 1.45, "dark", 1).wheel(-1.3, 0.75, 0.38).wheel(-1.3, -0.75, 0.38).wheel(1.3, 0.75, 0.38).wheel(1.3, -0.75, 0.38),
   horse: () => new Kit().egg(0, 1.18, 0, 0.86, 0.38, 0.33, "ox", 1).egg(-0.62, 1.24, 0, 0.36, 0.38, 0.28, "ox", 1).egg(0.6, 1.24, 0, 0.36, 0.36, 0.31, "ox", 1).add(new THREE.CylinderGeometry(0.12, 0.25, 0.9, 10).scale(1, 1, 0.75).rotateZ(0.5).translate(-0.98, 1.62, 0), "ox", 1).egg(-1.2, 2.0, 0, 0.17, 0.15, 0.12, "ox", 1).add(new THREE.CylinderGeometry(0.075, 0.13, 0.5, 10).scale(1, 1, 0.85).rotateZ(2.2).translate(-1.37, 1.86, 0), "ox", 1).egg(-1.55, 1.72, 0, 0.09, 0.08, 0.07, "dark").egg(-1.12, 2.15, 0.06, 0.025, 0.07, 0.02, "ox", 1).egg(-1.12, 2.15, -0.06, 0.025, 0.07, 0.02, "ox", 1).add(new THREE.CylinderGeometry(0.03, 0.09, 0.7, 6).rotateZ(-0.35).translate(1, 0.98, 0), "dark").add(new THREE.SphereGeometry(1, 10, 8).scale(0.07, 0.42, 0.035).rotateZ(0.5).translate(-0.86, 1.72, 0), "dark").leg(-0.62, 0.17).leg(-0.55, -0.17).leg(0.62, 0.17).leg(0.68, -0.17),
-  wagon: () => new Kit().box(0, 0.85, 0, 3.2, 0.6, 1.4, "wood", 1).wheel(-1.1, 0.8, 0.5, 0.1, "wood").wheel(-1.1, -0.8, 0.5, 0.1, "wood").wheel(1.1, 0.8, 0.62, 0.1, "wood").wheel(1.1, -0.8, 0.62, 0.1, "wood").box(-2.6, 0.75, 0, 2.4, 0.08, 0.1, "wood"),
-  hood: () => new Kit().add(new THREE.CylinderGeometry(0.86, 0.86, 3.2, 20, 1, true).rotateZ(Math.PI / 2).translate(0, 1.72, 0), "canvas").add(new THREE.CircleGeometry(0.8, 20).rotateY(Math.PI / 2).translate(1.5, 1.72, 0), "straw").add(new THREE.CircleGeometry(0.8, 20).rotateY(-Math.PI / 2).translate(-0.9, 1.72, 0), "ox").hoop(-1.6).hoop(-0.53).hoop(0.53).hoop(1.6),
+  wagon: () => new Kit().box(0, 0.85, 0, 3.2, 0.6, 1.4, "wood", 1).spoked(-1.1, 0.8, 0.5).spoked(-1.1, -0.8, 0.5).spoked(1.1, 0.8, 0.62).spoked(1.1, -0.8, 0.62).box(-2.6, 0.75, 0, 2.4, 0.08, 0.1, "wood"),
+  hood: () => new Kit().add(new THREE.CylinderGeometry(0.86, 0.86, 3.2, 20, 1, true).rotateZ(Math.PI / 2).translate(0, 1.72, 0), "canvas").add(new THREE.CircleGeometry(0.8, 20).rotateY(Math.PI / 2).translate(1.5, 1.72, 0), "straw").add(new THREE.CircleGeometry(0.8, 20).rotateY(-Math.PI / 2).translate(-0.9, 1.72, 0), "ox").box(-1.86, 1.42, 0, 0.5, 0.08, 1.5, "wood").box(-2.3, 0.86, 0, 0.5, 0.07, 1.4, "wood").box(-2.52, 0.86, 0, 0.06, 0.3, 1.4, "wood").hoop(-1.6).hoop(-0.53).hoop(0.53).hoop(1.6),
   trolley: () => new Kit().box(0, 0.7, 0, 13, 1.1, 2.5, "red").box(0, 1.8, 0, 12.8, 0.85, 2.36, "glass").posts().box(0, 1.62, 0, 13.05, 0.16, 2.56, "cream").box(0, 2.65, 0, 13.4, 0.35, 2.6, "cream").box(0, 3, 0, 11, 0.3, 1.5, "cream").box(1, 3.3, 0, 0.08, 1.6, 0.08, "dark").box(-4, 0.2, 0, 2.2, 0.5, 1.8, "dark").box(4, 0.2, 0, 2.2, 0.5, 1.8, "dark"),
   pole: () => new Kit().drum(0, 0, 0, 0.1, 0.14, 7.5, "wood", 0, 5).box(0, 6.8, 0, 0.1, 0.1, 1.7, "wood"),
   bench: () => new Kit().box(0, 0.35, 0, 0.35, 0.08, 5, "wood").box(0, 0, 2, 0.3, 0.35, 0.1, "wood").box(0, 0, -2, 0.3, 0.35, 0.1, "wood"),
@@ -137,7 +143,7 @@ const PLANTING: Show = { ...SHOWS[1911], crowd: 150, stage: "none", chorus: 0, b
 
 export type Festival = { group: THREE.Group; show: (year: number, o?: { cast?: Part[]; planting?: boolean; rain?: boolean }) => void;
   /** A place by the stage, or by someone in the cast, in the units of the wide view. */
-  point: (p: P3, on?: string) => THREE.Vector3; talk: (id: string | null) => void; update: (t: number, dt: number) => boolean; site: () => Ground; sky: () => Show["sky"]; dispose: () => void };
+  point: (p: P3, on?: string) => THREE.Vector3; talk: (id: string | null, mouth?: Mouth) => void; update: (t: number, dt: number) => boolean; site: () => Ground; sky: () => Show["sky"]; dispose: () => void };
 type Tools = { common: string; shared: Record<string, THREE.IUniform>; flat: string; ground: string; groundVert: string; textures: Record<string, THREE.IUniform>; M: number; stretch: number; W: number; D: number; world: (lon: number, lat: number) => P2; height: (x: number, z: number) => number; orchard: ArrayBuffer; trees: ArrayBuffer; y0: number; small: boolean; still: boolean };
 
 export function makeFestival(k: Tools): Festival {
@@ -145,6 +151,8 @@ export function makeFestival(k: Tools): Festival {
   group.scale.setScalar(k.M);
   const uni = { ...k.shared, uTime: { value: 0 }, uShow: { value: 0 }, uDark: { value: 1 }, uSoft: { value: 0.42 } };
   const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT(k.common), fragmentShader: k.flat, uniforms: uni, side: THREE.DoubleSide });
+  const faces = [false, true].map((f) => { let m: THREE.ShaderMaterial | null = null; return () => (m ??= new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, defines: { FACE: 1 }, vertexShader: VERT(k.common).replace("in vec2 uv;", ""), fragmentShader: k.flat.replace("void main()", "uniform sampler2D uFace; in vec2 vU; void main()").replace("vC * vL", "vC * texture(uFace, clamp(vU, 0.002, 0.998)).rgb * vL"), uniforms: { ...uni, uFace: { value: neighborFace(f) } } })); });
+  let used = false;
   const shadeMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: SHADE_V, fragmentShader: SHADE_F, uniforms: uni, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = k.small ? 1024 : 2048;
@@ -153,7 +161,8 @@ export function makeFestival(k: Tools): Festival {
   paint.flipY = false;
   paint.premultiplyAlpha = true;
   const patchMat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: k.groundVert, fragmentShader: k.ground, defines: { PATCH: 1 }, uniforms: { ...k.shared, ...k.textures, uPaint: { value: paint }, uDark: uni.uDark } });
-  const skin = makeSkin(uni);
+  const skin = makePaints(uni, !k.small);
+  let lips: Mouth = SHUT;
   let chased = -1;
   let ride: (t: number) => void = () => {};
   let where: (p: P3) => THREE.Vector3 = () => new THREE.Vector3();
@@ -167,7 +176,7 @@ export function makeFestival(k: Tools): Festival {
   const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: "#dfe8ea", transparent: true, opacity: 0.7 }));
   rain.frustumCulled = false;
 
-  const clear = () => { for (const m of live) { group.remove(m); m.geometry.dispose(); } live = []; movers = []; chased = -1; for (const { a } of actors) { group.remove(a.group); a.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); } actors = []; };
+  const clear = () => { for (const m of live) { group.remove(m); m.geometry.dispose(); } live = []; movers = []; chased = -1; for (const { a } of actors) { group.remove(a.group); a.dispose(); } actors = []; };
 
   const show: Festival["show"] = (year, o = {}) => {
     const S: Show = o.planting ? PLANTING : o.rain ? { ...SHOWS[year], sky: "rain", crowd: 90 } : SHOWS[year], site = SITE[S.ground], L = LAY[S.ground], R = rng(year * 7919);
@@ -190,12 +199,16 @@ export function makeFestival(k: Tools): Festival {
 
     const put = (shape: string, list: Put[], step?: Mover["step"]) => {
       if (!list.length) return;
-      const geo = SHAPES[shape]().geo(), n = list.length, P = new Float32Array(n * 4), Z = new Float32Array(n * 4), A = new Float32Array(n * 3), B = new Float32Array(n * 3);
-      list.forEach((p, i) => { P.set([p.x, p.y ?? g(p.x, p.z), p.z, p.turn ?? 0], i * 4); const s = p.s ?? 1; Z.set([s * (p.sx ?? 1), s * (p.sy ?? 1), s * (p.sz ?? 1), p.sway && !k.still ? 1 + R() * 6 : 0], i * 4); A.set(p.a ?? COL.white, i * 3); B.set(p.b ?? COL.straw, i * 3); });
+      if (shape === "man2" || shape === "woman2") { used = true; const f = shape === "woman2", { body, face } = makeNeighbor(f); lay(body, mat, shape, list, step); return lay(face, faces[+f](), shape, list.map((p) => ({ ...p, shade: 0 })), step); }
+      lay(SHAPES[shape]().geo(), mat, shape, list, step);
+    };
+    const lay = (geo: THREE.InstancedBufferGeometry, paintwork: THREE.ShaderMaterial, shape: string, list: Put[], step?: Mover["step"]) => {
+      const n = list.length, P = new Float32Array(n * 4), Z = new Float32Array(n * 4), A = new Float32Array(n * 3), B = new Float32Array(n * 3);
+      list.forEach((p, i) => { P.set([p.x, p.y ?? g(p.x, p.z), p.z, p.turn ?? 0], i * 4); const s = p.s ?? 1; Z.set([s * (p.sx ?? 1), s * (p.sy ?? 1), s * (p.sz ?? 1), p.sway && !k.still ? 1 + (Math.abs(p.x * 7.3 + p.z * 3.1) % 6) : 0], i * 4); A.set(p.a ?? COL.white, i * 3); B.set(p.b ?? COL.straw, i * 3); });
       const iP = new THREE.InstancedBufferAttribute(P, 4);
       geo.setAttribute("iP", iP); geo.setAttribute("iS", new THREE.InstancedBufferAttribute(Z, 4)); geo.setAttribute("iA", new THREE.InstancedBufferAttribute(A, 3)); geo.setAttribute("iB", new THREE.InstancedBufferAttribute(B, 3));
       geo.instanceCount = n;
-      const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; group.add(m); live.push(m);
+      const m = new THREE.Mesh(geo, paintwork); m.frustumCulled = false; group.add(m); live.push(m);
       if (step) movers.push({ m: { shape, list, step }, at: iP });
       const dark = list.filter((p) => p.shade && !step);
       if (dark.length) {
@@ -329,7 +342,7 @@ export function makeFestival(k: Tools): Festival {
       put(shape, Array.from({ length: n }, (_, i) => ({ x: 0, z: 0, ...o(i) })), (t, p, i) => { const d = d0 + ((((from + i * step + (k.still ? 0 : t * speed)) % span) + span) % span), [x, z, a] = along(d, off); p.x = x; p.z = z; p.y = g(x, z) + high; p.turn = speed < 0 ? a : a + Math.PI; });
     const ox = { a: COL.ox }, bay = (i: number) => ({ a: [[0.35, 0.22, 0.15], [0.25, 0.19, 0.17], [0.62, 0.55, 0.47]][i % 3], s: 1.05 });
     if (year < 1912 && !o.planting && S.sky !== "rain") { const n = year < 1904 ? 12 : 7, rest = Array.from({ length: n }, (_, i) => { const [x, z] = at(6 - i * 5.2, 40 + (i % 2)); return { x, z, turn: face + 1.4 + (R() - 0.5) * 0.3 }; }); put("wagon", rest.map((p) => ({ ...p, s: 1.1, shade: 2 }))); for (const d of [-0.5, 0.5]) put("horse", rest.map((p, i) => ({ ...p, x: p.x - Math.cos(p.turn) * 3.9 + Math.sin(p.turn) * d, z: p.z - Math.sin(p.turn) * 3.9 - Math.cos(p.turn) * d, ...bay(i) }))); }
-    if (year < 1912) { const n = year < 1904 ? 9 : 4; file("wagon", n, 8, 22, 1.5, -2.5, () => ({ s: 1.1 })); file("horse", n, 11.9, 22, 1.5, -2, bay); file("horse", n, 11.9, 22, 1.5, -3, bay); for (const [a, b] of [[-0.8, -2.2], [0.2, -2.8], [0.9, -2.2]]) file("man", n, 8 + a, 22, 1.5, b, () => ({ s: 1.05, a: pick(GOWNS), b: pick(HATS) }), 0.7); }
+    if (year < 1912) { const n = year < 1904 ? 9 : 4; file("wagon", n, 8, 22, 1.5, -2.5, () => ({ s: 1.1 })); file("horse", n, 11.9, 22, 1.5, -2, bay); file("horse", n, 11.9, 22, 1.5, -3, bay); for (const [a, b] of [[-0.8, -2.2], [0.2, -2.8], [0.9, -2.2]]) file(o.cast ? (a < 0.5 && a > 0 ? "man2" : "woman2") : "man", n, 8 + a, 22, 1.5, b, () => ({ s: 1.05, a: pick(GOWNS), b: pick(HATS) }), 0.95); }
     if (S.props.includes("pageant")) {
       // Round the Green, as in the photographs of 1912: riders first, then the wagons, then the padres on foot.
       const ringed = (shape: string, n: number, from: number, gapM: number, off: number, o: (i: number) => Partial<Put>, high = 0) =>
@@ -380,7 +393,7 @@ export function makeFestival(k: Tools): Festival {
   const step = (t: number) => { ride(t); for (const { m, at } of movers) { m.list.forEach((p, i) => { m.step(t, p, i); at.setXYZW(i, p.x, p.y ?? 0, p.z, p.turn ?? 0); }); at.needsUpdate = true; } };
 
   return {
-    group, show, talk: (id) => { speaker = id; },
+    group, show, talk: (id, mouth = SHUT) => { speaker = id; lips = mouth; },
     point: (p, on) => {
       const who = on && actors.find((x) => x.part.id === on)?.a.group;
       // A wagon or an electric car: the one nearest the middle when the shot begins. Its front is toward minus x.
@@ -395,14 +408,14 @@ export function makeFestival(k: Tools): Festival {
     },
     site: () => now, sky: () => weather,
     update: (t, dt) => {
-      for (const { a, part } of actors) a.update(t, k.still ? 0.02 : dt, part.id === speaker);
+      for (const { a, part } of actors) a.update(t, k.still ? 0.02 : dt, part.id === speaker, lips);
       const u = uni.uShow, grow = u.value < 1;
       u.value = k.still ? 1 : Math.min(1, u.value + dt / 1.1);
       if (k.still) return grow;
       uni.uTime.value = t; step(t); rain.position.y = -((t * 60) % 30);
       return true;
     },
-    dispose: () => { clear(); mat.dispose(); skin.dispose(); shadeMat.dispose(); patchMat.dispose(); paint.dispose(); rainGeo.dispose(); (rain.material as THREE.Material).dispose(); },
+    dispose: () => { clear(); mat.dispose(); skin.plain.dispose(); skin.blob.dispose(); if (used) for (const f of faces) { (f().uniforms.uFace.value as THREE.Texture).dispose(); f().dispose(); } shadeMat.dispose(); patchMat.dispose(); paint.dispose(); rainGeo.dispose(); (rain.material as THREE.Material).dispose(); },
   };
 }
 

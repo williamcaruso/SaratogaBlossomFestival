@@ -5,10 +5,19 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CAST, FILM, type Shot } from "@/content/film";
 import SECS from "@/content/film-audio.json";
+import LIPS from "@/content/film-lips.json";
+import { MOUTHS } from "@/content/film-mouths";
 import type { Scene } from "./valley-scene";
 
 const LEAD = 0.9, GAP = 0.5, TAIL = 0.8;
 const say = (s: Shot, n: number) => (SECS as Record<string, number>)[`${s.id}-${n + 1}`] ?? Math.max(2.4, s.lines[n].text.split(/\s+/).length * 0.4);
+/** The shape of the speaker's mouth a moment into a line, a touch early, as real lips are. */
+const lipsAt = (s: Shot, n: number, t: number) => {
+  const keys = (LIPS as unknown as Record<string, [number, string][]>)[`${s.id}-${n + 1}`] ?? [];
+  let k = "x";
+  for (const [at, shape] of keys) { if (at > t + 0.05) break; k = shape; }
+  return MOUTHS[k] ?? MOUTHS.x;
+};
 /** When each line starts, and when the shot is over, in seconds. */
 const PLAN = FILM.map((s) => {
   let t = s.scene ? LEAD + 0.7 : 0.5;
@@ -46,7 +55,7 @@ export function ShortFilm() {
         s.shot(FILM[0], PLAN[0].end);
         setReady(true);
         // For checking the pictures: /concept/film?review holds any shot at any moment.
-        if (location.search === "?review") Object.assign(window, { __film: { shots: FILM, hold: (n: number, u: number) => { setMode("pause"); if (clock.current.i !== n || clock.current.line < 0) { s.shot(FILM[n], 1); setI(n); } const k = u < 0.5 ? 0 : FILM[n].lines.length - 1; setLine(k); clock.current = { i: n, t: u * PLAN[n].end, line: k, spoke: false }; s.along(u, FILM[n].lines[k].who); } } });
+        if (location.search === "?review") Object.assign(window, { __film: { shots: FILM, hold: (n: number, u: number, shape?: string) => { setMode("pause"); if (clock.current.i !== n || clock.current.line < 0) { s.shot(FILM[n], 1); setI(n); } const k = u < 0.5 ? 0 : FILM[n].lines.length - 1; setLine(k); clock.current = { i: n, t: u * PLAN[n].end, line: k, spoke: false }; s.along(u, FILM[n].lines[k].who, MOUTHS[shape ?? (u < 0.5 ? "a" : "e")]); } } });
       } catch {
         if (!dead) setFailed(true);
       }
@@ -81,7 +90,7 @@ export function ShortFilm() {
         if (el && soundOn.current) { el.src = `/film/${s.id}-${next + 1}.mp3`; el.muted = false; c.spoke = true; el.play().catch(() => { c.spoke = false; }); }
       }
       const l = c.line >= 0 ? s.lines[c.line] : null, talking = !!l && l.who !== "narrator" && c.t < p.at[c.line] + say(s, c.line) - 0.1;
-      scene.current?.along(c.t / p.end, talking ? l!.who : null);
+      scene.current?.along(c.t / p.end, talking ? l!.who : null, talking ? lipsAt(s, c.line, speaking && el ? el.currentTime : c.t - p.at[c.line]) : undefined);
       if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, c.t / p.end)})`;
       if (c.t >= p.end) { if (c.i < FILM.length - 1) cue(c.i + 1); else setMode("end"); }
     };

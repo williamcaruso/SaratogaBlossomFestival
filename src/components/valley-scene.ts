@@ -3,6 +3,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import META from "@/content/valley.json";
 import type { P3, Shot } from "@/content/film";
 import { eyeOf, makeFestival, placeOf, RADIUS, type Festival } from "./festival-scene";
+import type { Mouth } from "@/content/film-mouths";
 
 /** One unit is 100 metres. Heights are stretched so the hills read from above. */
 const M = 0.01;
@@ -164,7 +165,7 @@ export type Scene = {
   festival: (year: number | null) => void;
   /** Puts up one shot of the film, and then moves along it from 0 to 1. */
   shot: (s: Shot, secs: number) => void;
-  along: (u: number, speaker: string | null) => void;
+  along: (u: number, speaker: string | null, mouth?: Mouth) => void;
   /** Glides to a point between two views. */
   glide: (a: View, b: View, t: number) => void;
   /** Lets the visitor turn the land, or leaves the pointer to the page. */
@@ -505,7 +506,7 @@ export async function makeScene(
       rail = { shot: s, u: 0 };
       frame(); aim(); dirty = 3;
     },
-    along: (u, speaker) => { if (rail) rail.u = Math.max(0, Math.min(1, u)); fest?.talk(speaker); },
+    along: (u, speaker, mouth) => { if (rail) rail.u = Math.max(0, Math.min(1, u)); fest?.talk(speaker, mouth); },
     dispose: () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
