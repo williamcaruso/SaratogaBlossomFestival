@@ -38,7 +38,9 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { rootMargin: margin, threshold: 0.05 },
+      // Show a block as soon as its top edge is on screen, whatever margin was asked for,
+      // so nobody who jumps or scrolls quickly is left looking at an empty page.
+      { rootMargin: "0px 0px -3% 0px", threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();

@@ -99,13 +99,13 @@ export function Nav() {
             ))}
             <circle r="1.8" fill="#e3a03f" />
           </svg>
-          <span className="font-display text-[1.02rem] tracking-tight">
+          <span className="whitespace-nowrap font-display text-[1.02rem] tracking-tight">
             Saratoga Blossom Festival
             <span className="ml-2 hidden text-ink-faint sm:inline">· Virtual Museum</span>
           </span>
         </a>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           <ul className="flex items-center gap-6">
             {ROOMS.map((r) => (
               <li key={r.id}>
@@ -147,7 +147,7 @@ export function Nav() {
           aria-expanded={menu}
           aria-controls="mobile-menu"
           onClick={() => setMenu((m) => !m)}
-          className="label -mr-2 flex h-11 items-center gap-2 px-2 text-ink lg:hidden"
+          className="label -mr-2 flex h-11 items-center gap-2 px-2 text-ink xl:hidden"
         >
           {menu ? "Close" : "Menu"}
           <span aria-hidden className="relative block h-3 w-4">
@@ -165,7 +165,7 @@ export function Nav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-            className="overflow-hidden border-t border-rule lg:hidden"
+            className="overflow-hidden border-t border-rule xl:hidden"
           >
             <ul className="px-5 py-3 sm:px-8">
               {ROOMS.map((r) => (

@@ -88,7 +88,8 @@ export function Origins() {
           <div key={s.label} data-reveal style={{ "--i": i } as CSSProperties} className="px-2 lg:border-l lg:border-rule lg:px-8 lg:first:border-l-0 lg:first:pl-0">
             <p className="display text-[clamp(2.6rem,5.4vw,4.4rem)] text-ink">
               {s.prefix}
-              <Counter to={s.value} from={s.from} format={s.format ?? true} />
+              {/* A year is never counted up to: a museum must not show a wrong date, even for a moment. */}
+              {s.format === false ? <span className="tabular-nums">{s.value}</span> : <Counter to={s.value} from={s.from} format />}
               {s.suffix}
             </p>
             <p className="mt-2 max-w-[15rem] text-[1rem] leading-snug text-ink-soft">{s.label}</p>

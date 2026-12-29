@@ -106,9 +106,9 @@ body {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 0.7s var(--ease-bloom),
-    transform 0.7s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+    opacity 0.35s var(--ease-bloom),
+    transform 0.35s var(--ease-bloom);
+  transition-delay: min(calc(var(--i, 0) * 30ms), 150ms);
 }
 .js [data-in="true"] [data-reveal],
 .js [data-in="true"][data-reveal] {
@@ -124,8 +124,8 @@ body {
   opacity: 1;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.9s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transition: transform 0.5s var(--ease-bloom);
+  transition-delay: min(calc(var(--i, 0) * 30ms), 150ms);
 }
 .js [data-in="true"] [data-reveal="rule"] {
   transform: scaleX(1);
@@ -136,10 +136,10 @@ body {
   transform: scale(1.03);
   clip-path: inset(0 0 100% 0);
   transition:
-    clip-path 0.9s var(--ease-bloom),
-    opacity 0.5s ease,
-    transform 1.4s var(--ease-bloom);
-  transition-delay: calc(var(--i, 0) * 70ms);
+    clip-path 0.5s var(--ease-bloom),
+    opacity 0.3s ease,
+    transform 0.8s var(--ease-bloom);
+  transition-delay: min(calc(var(--i, 0) * 30ms), 150ms);
 }
 .js [data-in="true"] [data-reveal="image"],
 .js [data-in="true"][data-reveal="image"] {
