@@ -22,11 +22,10 @@ const still = () =>
   document.documentElement.classList.contains("still");
 
 /**
- * Until the large file has loaded the browser may not have laid it out, so give
- * it the size it is going to have: fitted inside its frame, never enlarged.
+ * Size the picture to fill its frame as far as its shape allows. Small scans
+ * are enlarged, so the viewer is never smaller than the picture on the page.
  */
 function settle(img: HTMLElement) {
-  if (!(img instanceof HTMLImageElement) || img.complete) return;
   const box = img.parentElement;
   const w = Number(img.getAttribute("width"));
   const h = Number(img.getAttribute("height"));
@@ -34,17 +33,11 @@ function settle(img: HTMLElement) {
   const cs = getComputedStyle(box);
   const bw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const bh = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const k = Math.min(1, bw / w, bh / h);
+  const k = Math.min(bw / w, bh / h);
   img.style.width = `${w * k}px`;
   img.style.height = `${h * k}px`;
-  img.addEventListener(
-    "load",
-    () => {
-      img.style.width = "";
-      img.style.height = "";
-    },
-    { once: true },
-  );
+  img.style.maxWidth = "none";
+  img.style.maxHeight = "none";
 }
 
 /**
@@ -95,6 +88,7 @@ export function Lightbox({
   const dialog = useRef<HTMLDivElement>(null);
   const hidden = useRef<HTMLElement | null>(null);
   const closing = useRef(false);
+  const [bare, setBare] = useState(false);
 
   const parts = () => {
     const root = dialog.current;
@@ -104,6 +98,16 @@ export function Lightbox({
       chrome: root ? Array.from(root.querySelectorAll<HTMLElement>("[data-chrome]")) : [],
     };
   };
+
+  // Fit every plate to the frame, and again whenever the window changes.
+  const src = index !== null ? plates[index]?.src : null;
+  useLayoutEffect(() => {
+    if (!src) return;
+    const fit = () => dialog.current?.querySelectorAll<HTMLElement>("img[data-shot]").forEach(settle);
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [src]);
 
   // Opening: the picture grows out of the thumbnail that was clicked.
   useLayoutEffect(() => {
@@ -217,11 +221,11 @@ export function Lightbox({
           role="dialog"
           aria-modal="true"
           aria-label={plate.alt}
-          className="fixed inset-0 z-[80] flex flex-col text-paper"
+          className="fixed inset-0 z-[80] text-paper"
           onClick={shut}
         >
           <div data-chrome aria-hidden className="absolute inset-0 bg-night/95 backdrop-blur-sm" />
-          <div data-chrome className="relative flex items-center justify-between px-5 py-4 sm:px-8">
+          <div data-chrome className="absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-night/80 to-transparent px-5 pb-8 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
             <span className="label text-paper/60" aria-live="polite">
               {many ? `${index! + 1} / ${plates.length}` : "\u00a0"}
             </span>
@@ -237,11 +241,11 @@ export function Lightbox({
             </button>
           </div>
 
-          <div className="relative min-h-0 flex-1">
+          <div className="absolute inset-0">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={plate.src}
-                className="absolute inset-0 flex items-center justify-center px-4 sm:px-16"
+                className="absolute inset-0 flex items-center justify-center"
                 initial={{ opacity: 0, scale: 0.985, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.99 }}
@@ -255,7 +259,10 @@ export function Lightbox({
                   alt={plate.alt}
                   sizes="100vw"
                   quality={75}
-                  onClick={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setBare((v) => !v);
+                  }}
                   className="max-h-full w-auto max-w-full object-contain shadow-2xl"
                 />
               </motion.div>
@@ -271,11 +278,15 @@ export function Lightbox({
 
           <div
             data-chrome
-            className="relative mx-auto max-w-3xl px-5 py-5 text-center sm:px-8"
-            onClick={(e) => e.stopPropagation()}
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 ${plate.caption || plate.credit ? "bg-gradient-to-t from-night via-night/85 to-transparent" : ""}`}
           >
-            {plate.caption && <p className="text-[1.02rem] leading-snug text-paper/90">{plate.caption}</p>}
-            {plate.credit && <p className="label mt-2 text-paper/65">{plate.credit}</p>}
+            {/* The caption lies over the foot of the picture. Tapping the picture puts it away. */}
+            <div
+              className={`mx-auto max-w-3xl px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-12 text-center transition-opacity duration-300 sm:px-8 ${bare ? "opacity-0" : ""}`}
+            >
+              {plate.caption && <p className="text-[1.02rem] leading-snug text-paper">{plate.caption}</p>}
+              {plate.credit && <p className="label mt-2 text-paper/75">{plate.credit}</p>}
+            </div>
           </div>
         </div>
       )}
