@@ -12,6 +12,7 @@ import { Reveal } from "./Reveal";
 export function Origins() {
   const birdseye = photo("birdseye");
   const poster = photo("poster");
+  const before = photo("orchard-1888");
 
   return (
     <section id="origins" className="relative py-28 sm:py-36">
@@ -61,6 +62,23 @@ export function Origins() {
             </Parallax>
             <figcaption data-reveal style={{ "--i": 3 } as CSSProperties} className="mt-4 max-w-lg text-[0.94rem] leading-snug text-ink-faint">
               {birdseye.caption} <span>· {birdseye.credit}</span>
+            </figcaption>
+          </Reveal>
+          <Reveal as="figure" className="mt-12">
+            <Zoomable plates={[before]} className="w-full">
+              <span data-reveal="image" className="block overflow-hidden bg-paper-deep shadow-[0_24px_60px_-30px_rgba(43,34,29,0.5)]">
+                <Image
+                  src={before.src}
+                  width={before.w}
+                  height={before.h}
+                  alt={before.alt}
+                  sizes="(min-width: 1024px) 600px, 92vw"
+                  className="photo h-auto w-full"
+                />
+              </span>
+            </Zoomable>
+            <figcaption data-reveal style={{ "--i": 2 } as CSSProperties} className="mt-4 max-w-lg text-[0.94rem] leading-snug text-ink-faint">
+              {before.caption} <span>· {before.credit}</span>
             </figcaption>
           </Reveal>
         </div>

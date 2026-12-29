@@ -95,3 +95,5 @@ The large originals (the program PDF, both films, the two State Library scans an
 ## Program leaves (public/archive/programs/leaves)
 
 Made from the program scans `p1`–`p18` by `node scripts/cut-programs.cjs`: each page cut out along the paper's edge for the 3D reader. The scans themselves are unchanged. The 1912 booklet order (eight pages, staples at pages 4–5, plus a separate landscape sheet) was read from the scans.
+
+**Sourisseau Academy, Fred W. Crandall Photographs, added 2026-12-28 at the site owner's request.** Watermarked viewing copies, unaltered, shown until clean copies arrive. The catalogue says reproduction needs permission; it has not yet been asked. `c1910-tibbitts-blossom-time.jpg` (ecs0783), `1888-largest-prune-orchard.jpg` (ecs0787), `1888-crandall-rice-dryer.jpg` (ecs0791; "Mar. 26" is added in blue, but the trees are in full leaf, so the site gives the year only), `c1890s-sorosis-house.jpg` (ecs0767), `c1890s-sorosis-entry.jpg` (ecs0769). ecs0768 is a duplicate of ecs0767 and is not used.

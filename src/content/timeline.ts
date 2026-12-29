@@ -72,7 +72,10 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
       { role: "Committee", names: "Dr. F. S. Lowell, E. S. Williams, E. J. Lawrence, Geo. O. Kinney, John McElroy" },
       { role: "Address", names: "Rev. Dr. George C. Adams" },
     ],
+    photo: "sorosis-house",
+    photos: ["sorosis-entry"],
     sources: [
+      { label: "Sourisseau Academy: Fred W. Crandall Photographs", url: "https://webkiosk.sourisseauacademy.org/objects-1/portfolio?records=12&query=Portfolios%20%3D%20%22212%22&sort=0" },
       ia("Pacific Rural Press, 1900", "pacrurualpre59unse", "pacrurualpre59unse"),
       ia("The Pacific, Mar. 15, 1900", "the-pacific_1900-03-15_49_11", "pacific-1900-03-15"),
       ia("The Pacific, Apr. 5, 1900", "the-pacific_1900-04-05_49_14", "the-pacific-1900-04-05-49-14"),
@@ -254,7 +257,9 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     people: [
       { role: "Arranged by", names: "Rev. E. Sidney Williams and B. Grant Taylor" },
     ],
+    photo: "blossom-time-c1910",
     sources: [
+      { label: "Sourisseau Academy: Fred W. Crandall Photographs", url: "https://webkiosk.sourisseauacademy.org/objects-1/portfolio?records=12&query=Portfolios%20%3D%20%22212%22&sort=0" },
       { label: "Oakland Tribune, Mar. 27, 1910", url: "https://archive.org/details/oakland-tribune-1910-03-27", scan: "oakland-tribune-1910-03-27" },
       { label: "The Pacific, Mar. 24, 1910", url: "https://archive.org/details/pacific-san-francisco_1910-03-24_60_12", scan: "pacific-san-francisco-1910-03-24-60-12" },
     ],
