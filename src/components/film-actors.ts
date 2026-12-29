@@ -242,18 +242,31 @@ const skirt = (L: Look) => cloth(1024, 512, (cx, w, h) => {
   else { cx.fillStyle = css(L.trim); cx.beginPath(); cx.moveTo(m - 100, 0); cx.lineTo(m + 100, 0); cx.quadraticCurveTo(m + 190, 200, m + 176, h - 96); cx.quadraticCurveTo(m, h - 60, m - 176, h - 96); cx.quadraticCurveTo(m - 190, 200, m - 100, 0); cx.fill(); }
 });
 
-/** A hand with the fingers a little curled, pointing down, palm toward +x. */
-function hand(L: Look, s: number) {
+/**
+ * A hand pointing down with its palm toward +x. The figure's right side is +z (s = 1),
+ * so with the palm forward the thumb is on the outside, next to the first finger.
+ */
+function hand(L: Look, s: number, grip = false) {
   const c = new Clay(), k = L.skin; c.egg(0.002, -0.032, 0, 0.022, 0.046, 0.038, k);
-  for (let i = 0; i < 4; i++) { const z = (i - 1.5) * 0.0185, len = [0.036, 0.044, 0.041, 0.03][s > 0 ? 3 - i : i]; c.add(new THREE.CapsuleGeometry(0.0112, len, 5, 10).rotateZ(0.16).translate(0.007, -0.07 - len / 2, z), k).add(new THREE.CapsuleGeometry(0.0106, 0.018, 5, 10).rotateZ(0.75).translate(0.021, -0.078 - len, z), k); }
-  return c.add(new THREE.CapsuleGeometry(0.0125, 0.036, 5, 10).rotateX(s * -0.62).rotateZ(0.35).translate(0.018, -0.047, -s * 0.044), k);
+  const bone = (r: number, a: number[], b: number[]) => { const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p), n = d.length(), m = p.add(q).multiplyScalar(0.5); c.add(new THREE.CapsuleGeometry(r, n, 5, 10).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(m.x, m.y, m.z), k); };
+  for (let i = 0; i < 4; i++) {
+    const z = (i - 1.5) * 0.0185, len = [0.036, 0.044, 0.041, 0.03][s > 0 ? 3 - i : i];
+    if (grip) { bone(0.0115, [0.004, -0.066, z], [0.03, -0.092, z]); bone(0.0112, [0.03, -0.092, z], [0.058, -0.074, z]); bone(0.0106, [0.058, -0.074, z], [0.056, -0.05, z]); }
+    else { c.add(new THREE.CapsuleGeometry(0.0112, len, 5, 10).rotateZ(0.16).translate(0.007, -0.07 - len / 2, z), k).add(new THREE.CapsuleGeometry(0.0106, 0.018, 5, 10).rotateZ(0.75).translate(0.021, -0.078 - len, z), k); }
+  }
+  if (grip) { bone(0.0128, [0.008, -0.022, s * 0.03], [0.036, -0.036, s * 0.046]); bone(0.012, [0.036, -0.036, s * 0.046], [0.06, -0.056, s * 0.04]); }
+  else { bone(0.0128, [0.006, -0.02, s * 0.028], [0.016, -0.05, s * 0.05]); bone(0.0118, [0.016, -0.05, s * 0.05], [0.026, -0.076, s * 0.054]); }
+  return c;
 }
 
 export type Actor = { group: THREE.Group; update: (t: number, dt: number, talking: boolean, mouth?: Mouth) => void; dispose: () => void };
 
-/** Where the hands go: forward, up from the hip, outward. */
-const POSES: readonly (readonly [number, number, number])[] = [[0.3, 0.17, 0.27], [0.27, 0.12, 0.14], [0.2, 0.3, 0.03], [0.37, 0.25, 0.33], [0.24, 0.06, 0.2]];
-const REST = [0.075, -0.115, 0.255] as const;
+/** Where a hand goes (forward, up from the hip, outward), then which way its palm faces (forward, up, outward). */
+type Pose = readonly [number, number, number, number, number, number];
+const POSES: readonly Pose[] = [[0.3, 0.17, 0.27, 0, 1, -0.7], [0.27, 0.12, 0.14, 0, 1, -0.8], [0.33, 0.21, 0.17, 0, 0.7, -1], [0.37, 0.25, 0.33, 0, 1, -0.5], [0.24, 0.06, 0.2, 0, 0.6, -1]];
+const REST: Pose = [0.075, -0.115, 0.255, -0.15, 0, -1], LAP: Pose = [0.25, 0.2, 0.075, 0.1, -1, 0];
+/** The place a held thing is held at: an umbrella's upright handle, or the bar on top of a spade. */
+const HOLD: Record<"umbrella" | "spade", Pose> = { umbrella: [0.245, 0.17, 0.23, 0, 0, -1], spade: [0.31, 0.17, 0.25, 0, -1, 0] };
 
 export function makeActor(part: Part, paints: Paints): Actor {
   const L = LOOKS[part.look], own: { dispose: () => void }[] = [], sit = !!part.rides, female = !!L.dress, hip = sit ? 0.5 : 0.86, wood: RGB = [0.62, 0.45, 0.3];
@@ -330,9 +343,9 @@ export function makeActor(part: Part, paints: Paints): Actor {
   const sleeve = wear(cloth(256, 256, (c, w, h) => { c.fillStyle = css(L.coat, 0.98); c.fillRect(0, 0, w, h); if (L.dress === "calico") calico(c, w, h, 36); c.fillStyle = "rgba(0,0,0,0.13)"; c.fillRect(0, 6, w, 5); }));
   const arms = [1, -1].map((s) => {
     const t = tube(), palm = new THREE.Group(), cuff = new Clay().add(new THREE.CylinderGeometry(0.045, 0.047, 0.03, 20).translate(0, 0.006, 0), L.dress === "calico" ? L.coat : [0.97, 0.95, 0.9]);
-    palm.add(hand(L, s).mesh(paints.plain), cuff.mesh(paints.plain)); palm.scale.setScalar(female ? 0.98 : 1.12);
+    palm.add(hand(L, s, !!part.holds && s > 0).mesh(paints.plain), cuff.mesh(paints.plain)); palm.scale.setScalar(female ? 0.98 : 1.12);
     body.add(mapped(t.g, sleeve), palm);
-    return { t, palm, s, at: new THREE.Vector3(REST[0], REST[1], REST[2] * s), v: new THREE.Vector3(), twist: 0 };
+    return { t, palm, s, at: new THREE.Vector3(REST[0], REST[1], REST[2] * s), v: new THREE.Vector3(), d: new THREE.Vector3(1, 0, 0), n: new THREE.Vector3(REST[3], REST[4], REST[5] * s), size: female ? 0.98 : 1.12 };
   });
   if (part.holds === "spade") { const g = new Clay().add(new THREE.CylinderGeometry(0.017, 0.017, 0.92, 14).translate(0, 0.55, 0), wood).add(new THREE.CapsuleGeometry(0.018, 0.12, 6, 12).rotateX(Math.PI / 2).translate(0, 1.03, 0), wood).add(new THREE.BoxGeometry(0.022, 0.26, 0.19).translate(0, 0.02, 0), [0.6, 0.61, 0.63]).mesh(paints.plain); g.position.set(0.31, 0, 0.25); group.add(g); }
   if (part.holds === "umbrella") {
@@ -340,7 +353,7 @@ export function makeActor(part: Part, paints: Paints): Actor {
     g.position.set(0.25, 1.0, 0.23); g.rotation.z = 0.05; group.add(g);
   }
 
-  const seed = part.id.length * 1.7 + (part.x ?? 0), mouth: Mouth = { ...SHUT }, A = new THREE.Vector3(), E = new THREE.Vector3(), D = new THREE.Vector3(), O = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0), goal = new THREE.Vector3();
+  const seed = part.id.length * 1.7 + (part.x ?? 0), mouth: Mouth = { ...SHUT }, A = new THREE.Vector3(), E = new THREE.Vector3(), D = new THREE.Vector3(), O = new THREE.Vector3(), M = new THREE.Matrix4(), goal = new THREE.Vector3();
   let loud = 0, painted = "", brow = 0, beat = 0;
   const wrap = (s: number, hx: THREE.Vector3) => {
     // Shoulder, elbow and wrist: two bones that reach for the hand
@@ -363,17 +376,20 @@ export function makeActor(part: Part, paints: Paints): Actor {
       // Hands: one thought at a time, moving on springs
       const beatNo = Math.floor(q / 2.6), pick = (n: number) => { const h = Math.sin(n * 12.9898 + seed) * 43758.5453; return h - Math.floor(h); };
       for (const a of arms) {
-        const busy = loud > 0.3 && !sit && !(part.holds && a.s > 0), r = pick(beatNo + (a.s > 0 ? 0 : 0.5)), p = busy && r > (a.s > 0 ? 0.18 : 0.52) ? POSES[Math.floor(pick(beatNo * 3 + a.s) * POSES.length)] : REST;
+        const held = part.holds && a.s > 0 ? HOLD[part.holds] : null, busy = loud > 0.3 && !sit && !held, r = pick(beatNo + (a.s > 0 ? 0 : 0.5));
+        const p = held ?? (sit ? LAP : busy && r > (a.s > 0 ? 0.18 : 0.52) ? POSES[Math.floor(pick(beatNo * 3 + a.s) * POSES.length)] : REST);
         goal.set(p[0], p[1], p[2] * a.s);
-        if (sit) goal.set(0.29, 0.135, a.s * 0.05); else if (part.holds && a.s > 0) { if (part.holds === "umbrella") goal.set(0.245, 0.27, 0.215); else goal.set(0.28, 0.18, 0.225); }
-        else if (p !== REST) goal.y += Math.sin(q * 2.1 + a.s) * 0.014;
+        // A closed hand stands back from what it holds, so that the thing runs through the fingers
+        if (held) goal.addScaledVector(a.d, -0.062 * a.size).addScaledVector(a.n, -0.034 * a.size);
+        else if (busy && p !== REST) goal.y += Math.sin(q * 2.1 + a.s) * 0.014;
         const steps = Math.max(1, Math.ceil(dt / 0.02)), h = Math.min(dt, 0.4) / steps;
         for (let i = 0; i < steps; i++) { a.v.addScaledVector(D.subVectors(goal, a.at), 26 * h).multiplyScalar(Math.max(0, 1 - 8.6 * h)); a.at.addScaledVector(a.v, h); }
         const w = wrap(a.s, a.at); D.subVectors(w, E).normalize();
         a.t.bend([new THREE.Vector3(0, 0.4, a.s * (female ? 0.09 : 0.11)), new THREE.Vector3(0, 0.378, a.s * (female ? 0.142 : 0.172)).lerp(A, 0.25), A.clone().lerp(E, 0.16), A.clone().lerp(E, 0.55), E.clone().lerp(A, 0.1).lerp(w, 0.1), E.clone().lerp(w, 0.55), w], female ? [0.045, 0.06, 0.07, 0.062, 0.054, 0.05, 0.043] : [0.055, 0.074, 0.08, 0.069, 0.061, 0.057, 0.053]);
-        a.palm.position.copy(w); a.palm.quaternion.setFromUnitVectors(down, D);
-        // Palms turn up as a hand opens out
-        const lift = Math.max(0, Math.min(1, (a.at.y + 0.1) / 0.3)); a.twist += ((sit || (part.holds && a.s > 0) ? -a.s * 1.3 : lift * a.s * 0.9 - a.s * 1.35 * (1 - lift)) - a.twist) * k(5); a.palm.rotateY(a.twist);
+        // Fingers carry on from the forearm; the palm turns toward the way it should face
+        a.palm.position.copy(w); a.d.copy(D); a.n.lerp(goal.set(p[3], p[4], p[5] * a.s).normalize(), k(5));
+        a.n.addScaledVector(D, -0.999 * a.n.dot(D)).normalize();
+        a.palm.quaternion.setFromRotationMatrix(M.makeBasis(a.n, D.negate(), goal.crossVectors(a.n, D)));
       }
       // The face is only painted again when it has changed
       brow += ((talking ? 0.25 + 0.7 * Math.max(0, Math.sin(q * 0.9)) : 0) - brow) * k(4);
