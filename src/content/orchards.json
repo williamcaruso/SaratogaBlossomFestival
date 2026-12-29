@@ -72,7 +72,7 @@
    "grapes"
   ],
   "years": "c.1880s-1900s",
-  "notes": "Cleared from forest (over 7,000 cords of wood cut). Later a 23-acre vineyard and orchard on the Saratoga road. A 'Bonnet' parcel is lettered in sec. 9/16 T8S R2W on the 1890 map (reading uncertain). By 1895 the ranch belonged to 'a Mr. Jordan', from whom Eloi Pourroy bought a portion (see the separate Eloi Pourroy entry; 240 acres by 1922). Listed as a vineyardist at Saratoga in the 1899-1900 county directory (surname printed 'Bonnett').",
+  "notes": "Cleared from forest (over 7,000 cords of wood cut). Later a 23-acre vineyard and orchard on the Saratoga road. A 'Bonnet' parcel is lettered in sec. 9/16 T8S R2W on the 1890 map (reading uncertain). By 1895 the ranch belonged to 'a Mr. Jordan', from whom Eloi Pourroy bought a portion (see the separate Eloi Pourroy entry; 240 acres by 1922). Listed as a vineyardist at Saratoga in the 1899-1900 county directory (surname printed 'Bonnett'). Bonnet was born near Gap, in the Hautes-Alpes of France, and came to San Francisco in 1867. He leased Wildwood Park for four years before buying in the mountains. The Saratoga Historical Foundation says the mountain land later became Sanborn Park.",
   "sources": [
    {
     "label": "Sawyer, History of Santa Clara County (1922)",
@@ -91,6 +91,11 @@
     "url": "https://archive.org/details/bub_gb_aqtKAQAAIAAJ/page/n572",
     "quote": "Bonnett A, vineyardist",
     "scan": "bub_gb_aqtKAQAAIAAJ-n572-0a080f"
+   },
+   {
+    "label": "Saratoga Historical Foundation newsletter, May 2016",
+    "url": "https://www.saratogahistory.com/newsletters/2016_May.pdf",
+    "quote": "This land would later become Sanborn Park."
    }
   ],
   "pictures": [
@@ -1351,7 +1356,7 @@
    "almonds"
   ],
   "years": "1888-1914",
-  "notes": "50-60 acres cleared in 1888; 2-acre vineyard. Sawyer (1922): Nicholas Corpstein came to California 18 May 1864 and homesteaded 160 acres in 1868, 'which the family still own'; Joseph T. was born 'on Pierce Road near Saratoga' in 1866. L. J. Bonnet leased the Corpstein ranch for a year c.1910.",
+  "notes": "50-60 acres cleared in 1888; 2-acre vineyard. Sawyer (1922): Nicholas Corpstein came to California 18 May 1864 and homesteaded 160 acres in 1868, 'which the family still own'; Joseph T. was born 'on Pierce Road near Saratoga' in 1866. Louis J. Bonnet, a grandson, grew up here from the age of five and later leased the ranch for a year.",
   "sources": [
    {
     "label": "Brainard Agricultural Atlas (1885-90), text \"Our County: Saratoga Park\" p.53 (1888), San José Public Library California Room",
@@ -5706,8 +5711,8 @@
   "owners": [
    "Louis Joseph Bonnet (bought 1913)"
   ],
-  "where": "Mt. Eden Road, about four miles north-west of Saratoga.",
-  "placed": "approximate",
+  "where": "Mt. Eden Road, by Azule Springs, about four miles north-west of Saratoga. The 1914 map letters a narrow lot 'L. J. B.' on the east side of the road there, beside Bazata.",
+  "placed": "mapped",
   "acres": 17.1,
   "crops": [
    "prunes",
@@ -5717,14 +5722,25 @@
    "prunes",
    "apricots"
   ],
-  "years": "1913-1922",
-  "notes": "Also leased the Campbell and Kennedy orchards (20 a. each) and earlier Mrs. Elizabeth A. Doidge's orchard on Pierce Road.",
+  "years": "1913-1922+",
+  "notes": "Born near Saratoga on February 9, 1885, a son of Adrien Bonnet and Mary Corpstein. His mother died when he was five, and he grew up on the ranch of his Corpstein grandparents. He leased that ranch for a year, then Mrs. Elizabeth A. Doidge's orchard on Pierce Road from 1911, and bought this place in 1913, the year he married Carrie Thompson of Saratoga. By 1922 it was in full bearing, and he also leased the Campbell and Kennedy orchards, 20 acres each. The book does not say when he left. The 1914 lot carries only initials and no acreage: we matched it by the road, the springs and its size, which measures about 15 to 17 acres.",
   "sources": [
    {
     "label": "Sawyer, History of Santa Clara County (1922)",
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1723",
     "quote": "in 1913 he purchased his present orchard of seventeen and a tenth acres on Mt. Eden Road, about four miles northwest of Saratoga",
     "scan": "historyofsantacl00sawy-n1754-8d3ab9"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1305",
+    "quote": "Louis J., on an orchard at Azule Springs"
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "L. J. B.",
+    "scan": "mcmillan-1914"
    }
   ],
   "pictures": [
@@ -5737,7 +5753,12 @@
     "credit": "Sawyer, History of Santa Clara County (1922), plate at leaf n1724 (between pp. 1524 and 1525). Public domain.",
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1724"
    }
-  ]
+  ],
+  "pin": {
+   "lon": -122.05955,
+   "lat": 37.27,
+   "basis": "Placed from its label on the 1914 county map (initials only)"
+  }
  },
  {
   "name": "Loyst Brothers ranch",
