@@ -270,7 +270,7 @@
   "crops": [],
   "cats": [],
   "years": "to 1953",
-  "notes": "The source does not say what was grown on the Argonaut Ranch; it calls it 'the old Argonaut Ranch' and gives 80 acres. Included because it fixes the pre-subdivision owner of a large block visible on the 1939/1948 aerials. Streets Blauer, Regan, Miljevich and Lepajva are named for the former owners.",
+  "notes": "The source does not say what was grown on the Argonaut Ranch; it calls it 'the old Argonaut Ranch' and gives 80 acres. Included because it fixes the pre-subdivision owner of a large block visible on the 1939/1948 aerials. Streets Blauer, Regan, Miljevich and Lepajva are named for the former owners. The 1914 county map has 'J. W. Blaner Corporation 85.32' on this ground. The place and size fit, so this is probably the Blauer name misspelled. The 1953 government survey shows the whole of it as orchard.",
   "sources": [
    {
     "label": "Saratoga Historical Foundation newsletter, January 2017",
@@ -281,6 +281,12 @@
     "label": "Saratoga Historical Foundation newsletter, January 2017",
     "url": "https://www.saratogahistory.com/newsletters/2017_January.pdf",
     "quote": "Today those families, Blauer, Regan, Miljevich, and Lepajva are memorialized in the streets named after them."
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. W. Blaner Corporation 85.32",
+    "scan": "mcmillan-1914"
    }
   ],
   "pin": {
@@ -3903,7 +3909,7 @@
    "pears"
   ],
   "years": "1884-1914+",
-  "notes": "27 acres bought 1884, 9 added 1887. Sawyer (1922) says 'some forty acres'. Son Dr. Robert L. Hogg has a separate entry. Mrs. Hogg's parents, Matthew and Rebecca (Kelley) Marion, came from Kentucky in 1888 'and resided at their ranch near Saratoga' (see note added to the Heritage Orchard entry).",
+  "notes": "27 acres bought 1884, 9 added 1887. Sawyer (1922) says 'some forty acres'. Son Dr. Robert L. Hogg has a separate entry. Mrs. Hogg's parents, Matthew and Rebecca (Kelley) Marion, came from Kentucky in 1888 'and resided at their ranch near Saratoga' (see note added to the Heritage Orchard entry). 'R. C. Hagg 22.3' on the 1914 map, on Herriman Avenue, is probably Raymond C. Hogg misspelled.",
   "sources": [
    {
     "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
@@ -3934,6 +3940,12 @@
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1194",
     "quote": "purchased a ranch near Saratoga on the road leading from Saratoga to Mountain View, consisting of some forty acres of highly improved orchard.",
     "scan": "historyofsantacl00sawy-n1225-2ea983"
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "R. C. Hagg. 22.3",
+    "scan": "mcmillan-1914"
    }
   ],
   "pin": {
@@ -5117,7 +5129,7 @@
    "apricots"
   ],
   "years": "c.1909-early 1980s",
-  "notes": "Acreage not given ('large'). Theodore Miljevich, uncle of the later owners, had worked as a farmer for Kerr. The 1993 survey dates the house 'about the turn of the century' and calls the wife 'Lou'; the 2009 record says about 1909 and 'Leone'. Fruit was produced here until the early 1980s (1993 survey). A 2017 SHF newsletter says the Lodato family's Argonaut subdivision added land bought from the 'Miljevich and Lepajva families'.",
+  "notes": "Acreage not given ('large'). Theodore Miljevich, uncle of the later owners, had worked as a farmer for Kerr. The 1993 survey dates the house 'about the turn of the century' and calls the wife 'Lou'; the 2009 record says about 1909 and 'Leone'. Fruit was produced here until the early 1980s (1993 survey). A 2017 SHF newsletter says the Lodato family's Argonaut subdivision added land bought from the 'Miljevich and Lepajva families'. The 1914 map also has a second Kerr parcel, 'J. A. Kerr 35', a little farther north at Cox Avenue.",
   "sources": [
    {
     "label": "City of Saratoga, Heritage Resources Inventory: DPR 523 record for 13361 Argonne Drive (Kerr House) (Archives & Architecture, 2009)",
@@ -5138,6 +5150,12 @@
     "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
     "url": "https://purl.stanford.edu/xy392gj7445",
     "quote": "J. A. Kerr 30",
+    "scan": "mcmillan-1914"
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. A. Kerr 35",
     "scan": "mcmillan-1914"
    }
   ],
@@ -5306,7 +5324,7 @@
    "grapes"
   ],
   "years": "before 1889-1922+",
-  "notes": "Klotz set out a twenty-acre vineyard before his death in 1889; by 1922 the home place was twenty acres of full-bearing orchard (fruit not named). That the 1922 home place is the same twenty acres as the vineyard/'Klotz ranch' is an inference from the matching acreage and residence. The heading spells Klotz, the first line 'Koltz'.",
+  "notes": "Klotz set out a twenty-acre vineyard before his death in 1889; by 1922 the home place was twenty acres of full-bearing orchard (fruit not named). That the 1922 home place is the same twenty acres as the vineyard/'Klotz ranch' is an inference from the matching acreage and residence. The heading spells Klotz, the first line 'Koltz'. The 1914 county map has 'Mrs. Harper 20.5' on this ground, which supports reading it as the same place.",
   "sources": [
    {
     "label": "Sawyer, History of Santa Clara County (1922)",
@@ -5331,6 +5349,12 @@
     "url": "https://www.loc.gov/item/2012592102/",
     "quote": "Mrs. E. Klotz 20.45",
     "scan": "herrmann-1890"
+   },
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Mrs. Harper 20.5",
+    "scan": "mcmillan-1914"
    }
   ],
   "pin": {
@@ -9591,5 +9615,824 @@
    "lat": 37.267274,
    "basis": "Placed at Saratoga High School, which the source says stands on the site"
   }
+ },
+ {
+  "name": "Mrs. F. Shay land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Mrs. F. Shay (1914 map)"
+  ],
+  "where": "East of Pierce Road, in the hills north-west of the village.",
+  "placed": "mapped",
+  "acres": 38,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. By the 1961 sheet most of it is gone.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Mrs. F. Shay 38",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.04712,
+   "lat": 37.2623,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "R. Husted land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "R. Husted (1914 map)"
+  ],
+  "where": "West of the Saratoga-Mountain View road, about a mile and a half north of the village, beside L. B. Husted.",
+  "placed": "mapped",
+  "acres": 12,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "R. Husted 12",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.03765,
+   "lat": 37.27747,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "L. B. Husted land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "L. B. Husted (1914 map)"
+  ],
+  "where": "West side of the Saratoga-Mountain View road, about a mile and a half north of the village.",
+  "placed": "mapped",
+  "acres": 20,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "L. B. Husted 20",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.03406,
+   "lat": 37.27943,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "W. Herrold land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "W. Herrold (1914 map)"
+  ],
+  "where": "East side of the Saratoga-Mountain View road, between Mrs. K. C. Post and J. A. Kerr.",
+  "placed": "mapped",
+  "acres": 26.5,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "W. Herrold 26.5",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.0273,
+   "lat": 37.27486,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Mrs. S. Stevens land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Mrs. S. Stevens (1914 map)"
+  ],
+  "where": "West of the Saratoga-Mountain View road, just north of the village.",
+  "placed": "mapped",
+  "acres": 49.1,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Mrs. S. Stevens 49.1",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.03707,
+   "lat": 37.26562,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. Lipcomb land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. Lipcomb (1914 map)"
+  ],
+  "where": "South side of Herriman Avenue at the Saratoga-Mountain View road.",
+  "placed": "mapped",
+  "acres": 28,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. By the 1961 sheet most of it is gone. The surname may be a misspelling of Lipscomb.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. Lipcomb 28.",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.02963,
+   "lat": 37.26593,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Mrs. M. Spangler land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Mrs. M. Spangler (1914 map)"
+  ],
+  "where": "North-east of the village, between John Cox and John Smith.",
+  "placed": "mapped",
+  "acres": 78.5,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. By the 1961 sheet most of it is gone.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Mrs. M. Spangler 78.5",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01965,
+   "lat": 37.27405,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "H. Hansen land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "H. Hansen (1914 map)"
+  ],
+  "where": "North-west side of the Santa Clara and Saratoga road (Saratoga Avenue), opposite the Boyter Tract.",
+  "placed": "mapped",
+  "acres": 45,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968. H. A. Boysen's orchard is marked near this ground on the 1890 county map.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "H. Hansen 45",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01204,
+   "lat": 37.27541,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. Butler land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. Butler (1914 map)"
+  ],
+  "where": "West side of Odd Fellow Avenue (Fruitvale Avenue), between A. J. Hogg and F. Church.",
+  "placed": "mapped",
+  "acres": 15,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. Much of it is still orchard on the 1973 sheet.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. Butler 15",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01717,
+   "lat": 37.26235,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "F. Church land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "F. Church (1914 map)"
+  ],
+  "where": "West side of Odd Fellow Avenue (Fruitvale Avenue), just south of J. Butler.",
+  "placed": "mapped",
+  "acres": 11,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. Much of it is still orchard on the 1973 sheet.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "F. Church 11",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01715,
+   "lat": 37.26137,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. L. Pendleton land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. L. Pendleton (1914 map)"
+  ],
+  "where": "West side of Odd Fellow Avenue (Fruitvale Avenue), north of Farwell Road.",
+  "placed": "mapped",
+  "acres": 32,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1968 sheet, and mostly gone by 1973. The same name is lettered on two more parcels farther east, beyond Quito Road.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. L. Pendleton 32",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01842,
+   "lat": 37.25785,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "A. L. Sobrey land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "A. L. Sobrey (1914 map)"
+  ],
+  "where": "Between Odd Fellow Avenue (Fruitvale Avenue) and Quito Road.",
+  "placed": "mapped",
+  "acres": 58.7,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on a large part of the ground around this label. By the 1961 sheet most of it is gone. The surname may read Sabrey.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "A. L. Sobrey 58.7",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.00033,
+   "lat": 37.25968,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "S. P. Williams land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "S. P. Williams (1914 map)"
+  ],
+  "where": "South side of McCoy Avenue at Quito Road.",
+  "placed": "mapped",
+  "acres": 20,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. By the 1961 sheet most of it is gone. B. Griswold's prune, peach and apricot orchard is marked on about the same ground on Brainard's 1886 map.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "S. P. Williams. 20",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.99238,
+   "lat": 37.27484,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Ellen Smith land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Ellen Smith (1914 map)"
+  ],
+  "where": "South side of McCoy Avenue, two parcels east of S. P. Williams.",
+  "placed": "mapped",
+  "acres": 20,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. By the 1961 sheet most of it is gone.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Ellen Smith 20",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.98636,
+   "lat": 37.27455,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Sarah Young land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Sarah Young (1914 map)"
+  ],
+  "where": "East of San Tomas Aquino Creek, south-east of McCoy Avenue.",
+  "placed": "mapped",
+  "acres": 48.18,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Sarah Young 48.18",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.97937,
+   "lat": 37.27292,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "O. and L. Lefevre land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "O. and L. Lefevre (1914 map)"
+  ],
+  "where": "North of Pollard Road, east of San Tomas Aquino Creek.",
+  "placed": "mapped",
+  "acres": 43,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968. The 1888 county history names Ovid (born 1869) and Louie G. (born 1871) among the children of William Le Fevre, whose family then had thirty-five acres on the Los Gatos to Saratoga road. O. and L. are probably these two brothers, but the map gives only initials.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "O + L. Lefevre 43",
+    "scan": "mcmillan-1914"
+   },
+   {
+    "label": "Foote (ed.), Pen Pictures from the Garden of the World (1888)",
+    "url": "https://archive.org/details/penpicturesfromg00foot/page/n775",
+    "quote": "Some of the land has been sold off, so that the place now contains but thirty-five acres."
+   }
+  ],
+  "pin": {
+   "lon": -121.98582,
+   "lat": 37.27081,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. Zehren land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. Zehren (1914 map)"
+  ],
+  "where": "North of Pollard Road, just south of O. and L. Lefevre.",
+  "placed": "mapped",
+  "acres": 35,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1968 sheet, and mostly gone by 1973.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. Zehren 35.",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.98462,
+   "lat": 37.26781,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "H. L. Guichard land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "H. L. Guichard (1914 map)"
+  ],
+  "where": "North of Pollard Road, on the east bank of San Tomas Aquino Creek.",
+  "placed": "mapped",
+  "acres": 48.7,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "H. L. Guichard 48.7",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.9888,
+   "lat": 37.26615,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "H. C. Hatton land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "H. C. Hatton (1914 map)"
+  ],
+  "where": "West side of Quito Road, south of the railroad line.",
+  "placed": "mapped",
+  "acres": 30.8,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. By the 1961 sheet most of it is gone.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "H. C. Hatton 30.8",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.99553,
+   "lat": 37.26944,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Mrs. M. Pierce land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Mrs. M. Pierce (1914 map)"
+  ],
+  "where": "South of Pollard Road, beside G. Bosworth.",
+  "placed": "mapped",
+  "acres": null,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Mrs. M. Pierce",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.98053,
+   "lat": 37.26271,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "M. L. Santos land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "M. L. Santos (1914 map)"
+  ],
+  "where": "East of San Tomas Aquino Creek, beside Sarah Young.",
+  "placed": "mapped",
+  "acres": 24.4,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "M. L. Santos 24.4",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.97595,
+   "lat": 37.27382,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. Lake land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. Lake (1914 map)"
+  ],
+  "where": "South side of Farwell Road, west of Odd Fellow Avenue (Fruitvale Avenue).",
+  "placed": "mapped",
+  "acres": 17,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968. The 1922 county history says Jacob Lake, who came to San Jose in 1906, had been farming near Saratoga on a ranch he bought. This is probably that ranch, but the map gives only an initial.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. Lake 17",
+    "scan": "mcmillan-1914"
+   },
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1764",
+    "quote": "Since then, Mr. Lake has been farming near Saratoga on a very desirable ranch he acquired by purchase."
+   }
+  ],
+  "pin": {
+   "lon": -122.01797,
+   "lat": 37.25364,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "R. Lovick land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "R. Lovick (1914 map)"
+  ],
+  "where": "East side of Odd Fellow Avenue (Fruitvale Avenue), just south of A. B. Brolly.",
+  "placed": "mapped",
+  "acres": 30,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1968 sheet, and mostly gone by 1973. Fairview Farm, with its prunes and drying yard, is marked on about the same ground on the 1890 county map.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "R. Lovick 30",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01128,
+   "lat": 37.25276,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "E. Rach land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "E. Rach (1914 map)"
+  ],
+  "where": "Between Quito Road and the Odd Fellows Home tract, on the west bank of San Tomas Aquino Creek.",
+  "placed": "mapped",
+  "acres": 32,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "E. Rach 32",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.99642,
+   "lat": 37.25443,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "A. C. Fowler land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "A. C. Fowler (1914 map)"
+  ],
+  "where": "South of E. Rach, on the west bank of San Tomas Aquino Creek.",
+  "placed": "mapped",
+  "acres": 20,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. Much of it is still orchard on the 1973 sheet.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "A. C. Fowler 20",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.99676,
+   "lat": 37.25203,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "G. Smith land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "G. Smith (1914 map)"
+  ],
+  "where": "West side of the Saratoga-Mountain View road, about two miles north of the village.",
+  "placed": "mapped",
+  "acres": 30.8,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968. J. E. Abbott's prune, peach and apricot orchard is marked on about the same ground on the 1890 county map.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "G. Smith 30.8",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.03453,
+   "lat": 37.28498,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Frank Murphy land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "Frank Murphy (1914 map)"
+  ],
+  "where": "East side of the Saratoga-Mountain View road, south of Prospect Road.",
+  "placed": "mapped",
+  "acres": 107.66,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on most of the ground around this label. By the 1961 sheet most of it is gone.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "Frank Murphy 107.66",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.02637,
+   "lat": 37.28754,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "F. F. Cox land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "F. F. Cox (1914 map)"
+  ],
+  "where": "South side of Cox Avenue, west of Saratoga Creek.",
+  "placed": "mapped",
+  "acres": 70,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. It is still mostly orchard on the 1961 sheet, and mostly gone by 1968. One of several Cox holdings here on the 1914 map; how F. F. Cox was related to the others is not recorded in the sources read.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "F. F. Cox. 70.",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -122.01195,
+   "lat": 37.28111,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "J. Legler land (1914)",
+  "kind": "landowner",
+  "owners": [
+   "J. Legler (1914 map)"
+  ],
+  "where": "West side of the Saratoga road (Saratoga Avenue), south of Prospect Road, in the Sorosis Farm subdivision.",
+  "placed": "mapped",
+  "acres": null,
+  "crops": [],
+  "cats": [],
+  "years": "1914",
+  "notes": "A landowner on the 1914 county map, which was compiled from the tax list and does not say what was grown. The 1953 government survey shows orchard on nearly all of the ground around this label. By the 1961 sheet most of it is gone. The name runs across numbered lots of the subdivision, so the acreage is not clear.",
+  "sources": [
+   {
+    "label": "McMillan, Map of Santa Clara County ... tax-list of 1914, Stanford Libraries",
+    "url": "https://purl.stanford.edu/xy392gj7445",
+    "quote": "J. Legler",
+    "scan": "mcmillan-1914"
+   }
+  ],
+  "pin": {
+   "lon": -121.99928,
+   "lat": 37.28804,
+   "basis": "Placed from its label on the 1914 county map"
+  }
+ },
+ {
+  "name": "Ned B. Morgin orchard",
+  "owners": [
+   "Ned B. Morgin (bought 1919)"
+  ],
+  "where": "'On Mountain View and Saratoga avenues', as the 1922 county history puts it. This may mean the Saratoga-Mountain View road; the place has not been found on a map and may lie toward Cupertino.",
+  "placed": "unknown",
+  "acres": 50,
+  "crops": [
+   "prunes",
+   "apricots"
+  ],
+  "cats": [
+   "prunes",
+   "apricots"
+  ],
+  "years": "1919-1922+",
+  "notes": "Born near Ragusa (Dubrovnik), Dalmatia, in 1877; came to the valley in 1902. Bought, cured and sold fruit from Cupertino before 1919. By 1922 the ranch had its own drying and packing plant.",
+  "sources": [
+   {
+    "label": "Sawyer, History of Santa Clara County (1922)",
+    "url": "https://archive.org/details/historyofsantacl00sawy/page/n1842",
+    "quote": "In 1919 he purchased fifty acres on Mountain View and Saratoga avenues, which is devoted to prunes and apricots."
+   }
+  ]
  }
 ]

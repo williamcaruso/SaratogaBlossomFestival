@@ -7,6 +7,8 @@ import { Zoomable } from "./Lightbox";
 
 export type OrchardEntry = {
   name: string;
+  /** "landowner": named on the 1914 owners’ map only; what was grown is not known. */
+  kind?: "landowner";
   owners: string[];
   where: string;
   placed: "mapped" | "approximate" | "unknown";
@@ -37,6 +39,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
   const [lit, setLit] = useState<string | null>(null);
   const [mapped, setMapped] = useState(false);
   const [pictured, setPictured] = useState(false);
+  const [land, setLand] = useState(true);
 
   // The map asks for an entry by name: clear the filters so it is listed, then go to it.
   useEffect(() => {
@@ -46,6 +49,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
       setQ("");
       setMapped(false);
       setPictured(false);
+      setLand(true);
       setLit(name);
       requestAnimationFrame(() => {
         const el = document.getElementById(orchardSlug(name));
@@ -82,9 +86,10 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         (!fruit || e.cats.includes(fruit)) &&
         (!mapped || !!e.pin) &&
         (!pictured || !!e.pictures?.length) &&
+        (land || e.kind !== "landowner") &&
         (!needle || `${e.name} ${e.owners.join(" ")} ${e.where}`.toLowerCase().includes(needle)),
     );
-  }, [entries, fruit, q, mapped, pictured]);
+  }, [entries, fruit, q, mapped, pictured, land]);
 
   const chip = (on: boolean) =>
     `label rounded-full border px-3.5 py-2 transition-colors duration-300 ${
@@ -118,7 +123,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
 
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
         <p aria-live="polite" className="label text-ink-faint">
-          {shown.length} of {entries.length} orchards
+          {shown.length} of {entries.length} entries
         </p>
         <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
           <input type="checkbox" checked={mapped} onChange={(e) => setMapped(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
@@ -127,6 +132,10 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
         <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
           <input type="checkbox" checked={pictured} onChange={(e) => setPictured(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
           Only those with a picture
+        </label>
+        <label className="flex cursor-pointer items-center gap-2.5 text-[0.98rem] text-ink-soft">
+          <input type="checkbox" checked={land} onChange={(e) => setLand(e.target.checked)} className="h-4 w-4 accent-[var(--color-blossom-deep)]" />
+          Include 1914 landowners
         </label>
       </div>
 
@@ -139,7 +148,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
           >
             <h3 tabIndex={-1} className="display text-[1.45rem] leading-tight outline-none">{e.name}</h3>
             <p className="label mt-2 text-blossom-ink">
-              {[e.acres ? `${e.acres} acres` : null, e.years].filter(Boolean).join(" · ")}
+              {[e.kind === "landowner" ? "Landowner" : null, e.acres ? `${e.acres} acres` : null, e.years].filter(Boolean).join(" · ")}
             </p>
             <dl className="mt-3 space-y-2 text-[1rem] leading-snug text-ink-soft">
               <div>
@@ -174,7 +183,7 @@ export function OrchardRegistry({ entries, fruits }: { entries: OrchardEntry[]; 
                 onClick={() => window.dispatchEvent(new CustomEvent("orchard:show", { detail: e.name }))}
                 className="label mt-3 inline-flex items-center gap-2 rounded-full border border-blossom-deep/60 px-3.5 py-2 text-blossom-ink transition-colors duration-300 hover:bg-blossom/15"
               >
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#e0557f]" />
+                <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${e.kind === "landowner" ? "bg-[#f2c14e]" : "bg-[#e0557f]"}`} />
                 Show on the map
               </button>
             )}

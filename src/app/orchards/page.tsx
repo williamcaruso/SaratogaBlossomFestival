@@ -23,6 +23,7 @@ const FRUITS = ["prunes", "apricots", "cherries", "peaches", "pears", "apples", 
 
 export default function OrchardsPage() {
   const entries = ORCHARDS as OrchardEntry[];
+  const landowners = entries.filter((e) => e.kind === "landowner").length;
   const fruits = FRUITS.filter((f) => entries.some((e) => e.cats.includes(f)));
   const counts = Object.fromEntries(FRUITS.map((f) => [f, entries.filter((e) => e.cats.includes(f)).length]));
   const mail = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("For the orchard registry")}`;
@@ -55,7 +56,7 @@ export default function OrchardsPage() {
           about each one: the family, the acreage and the fruit.
         </p>
         <p className="label mt-6 text-ink-faint">
-          {MAPS.length} maps and aerials · {entries.length} orchards and ranches
+          {MAPS.length} maps and aerials · {entries.length - landowners} orchards and ranches · {landowners} landowners of 1914
         </p>
 
         <section aria-labelledby="then-now" className="mt-14">
@@ -68,7 +69,8 @@ export default function OrchardsPage() {
             maps: which stood in an orchard in 1953, and which still did in 1961, 1968 and
             1973. Then lay any of {OVERLAYS.length} old maps, from {OVERLAYS[0].year} to {OVERLAYS[OVERLAYS.length - 1].year}, over
             the present day to see whose land it was. Tap a pink marker for what a named
-            orchard grew, and follow it down to the registry for the sources.
+            orchard grew, and follow it down to the registry for the sources. Gold markers are
+            landowners of 1914 whose crops we do not know.
           </p>
           <div className="mt-8">
             <InteractiveMap overlays={OVERLAYS} orchards={entries} />
@@ -177,6 +179,11 @@ export default function OrchardsPage() {
               the farm press and directories of the day, and the city&rsquo;s heritage
               inventory. Open an entry to read the passages it rests on, or press
               &ldquo;Show on the map&rdquo; to see where it stood.
+            </p>
+            <p>
+              {landowners} entries are marked &ldquo;Landowner&rdquo;. They come from the 1914 county
+              map, which names owners but not crops. We list those whose ground was largely
+              orchard on the 1953 government survey, and we would like to know what they grew.
             </p>
             <p>
               It is a beginning, not a census. The sources favour the large ranches and the
