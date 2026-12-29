@@ -63,6 +63,10 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
     cover[yr] = grid; marks[yr] = spots; const n = [0, 0, 0, 0]; let no = 0; for (const v of grid) v === 255 ? no++ : n[v]++; console.log(yr, "houses marked", spots.length, "open/orchard/woods/built", n.map((v) => (v / grid.length).toFixed(3)).join(" "), "off sheet", (no / grid.length).toFixed(3));
   }));
 
+  const LAST = json(path.join(ROOT, "src/content/orchards-today.json")).orchards;
+  const inside = (ring, x, y) => { let on = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) on = !on; } return on; };
+  const still = (lon, lat) => LAST.some((o) => o.rings.some((r) => inside(r, lon, lat)) && !o.holes.some((r) => inside(r, lon, lat)));
+
   // The first survey on which each place is orchard, and the last; and the first on which it is built up.
   const cell = (lon, lat) => { const i = Math.floor(((lon - W0) / (E0 - W0)) * CW), j = Math.floor(((N0 - lat) / (N0 - S0)) * CH); return i < 0 || j < 0 || i >= CW || j >= CH ? -1 : j * CW + i; };
   const at = (yr, c) => (c < 0 ? 255 : cover[yr][c]);
@@ -117,8 +121,11 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
   const lastSeen = (c) => { let k = -1; const s = [1953, 1961, 1968, 1973]; for (let i = 0; i < 4; i++) if (at(s[i], c) === 1) k = i; return k; };
   const ends = [[1953, 1961], [1961, 1968], [1968, 1973], [1973, 1986]];
   const soon = (x, y, after = 0) => { let g = 9999; const i = Math.floor(x / 60), j = Math.floor(y / 60); for (let p = -1; p < 2; p++) for (let q = -1; q < 2; q++) for (const b of gridB.get(`${i + p},${j + q}`) || []) if (Math.hypot(b.x - x, b.y - y) < (b.when > after ? 40 : 15)) g = Math.min(g, b.when); return g; };
-  const today = json(path.join(ROOT, "src/content/orchards.json")).filter((e) => e.pin && /^(Heritage Orchard|Novakovich)/.test(e.name)).map((e) => [e.name, e.pin.lon, e.pin.lat, Math.sqrt(((e.acres || 8) * 4047) / Math.PI)]);
-  console.log("still orchard", today);
+  // The two orchards still standing keep their true shapes, with trees twice as close, since they are small.
+  // These take over once the orchards around them have gone; until then all are drawn alike.
+  const barn = (x, y) => { const i = Math.floor(x / 60), j = Math.floor(y / 60); for (let p = -1; p < 2; p++) for (let q = -1; q < 2; q++) for (const b of gridB.get(`${i + p},${j + q}`) || []) { const u = (x - b.x) * Math.cos(b.a) + (y - b.y) * Math.sin(b.a), v = (y - b.y) * Math.cos(b.a) - (x - b.x) * Math.sin(b.a); if (Math.abs(u) < b.w / 2 + 5 && Math.abs(v) < b.d / 2 + 5) return true; } return false; };
+  for (let y = 5; y < HM; y += 11) for (let x = 5; x < WM; x += 11) { const lon = W0 + x / KX, lat = S0 + y / KY; if (still(lon, lat) && !barn(x, y)) orch.push({ x, y, from: 1977 + Math.round(3 * rnd(x, y, 5)), to: 2200, s: 0.5 + 0.12 * rnd(x, y, 6), kept: true }); }
+  console.log("trees still standing", orch.length);
   for (let y = ST / 2; y < HM; y += ST) for (let x = ST / 2; x < WM; x += ST) {
     const lon = W0 + x / KX, lat = S0 + y / KY, c = cell(lon, lat), k = lastSeen(c); let from = 0, to = 0;
     if (k >= 0) { from = planted(lon, lat); const [a, b] = ends[k]; to = Math.max(a + 1, Math.min(between(a, b, wob(lon, lat, 7)), soon(x, y, a) - 1)); }
@@ -127,7 +134,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
       const a = (rnd(e.lon * 1e5, e.lat * 1e5, 8) - 0.5) * 0.9, u = Math.abs(p * Math.cos(a) + q * Math.sin(a)), v = Math.abs(q * Math.cos(a) - p * Math.sin(a)), g = 0.75 + 0.5 * rnd(e.lon * 1e5, e.lat * 1e5, 9);
       return Math.max(u * g, v / g) < r * (0.88 + 0.24 * rnd(Math.floor(lon * 1500), Math.floor(lat * 1900), 10));
     })((e.lon - lon) * KX, (e.lat - lat) * KY, Math.sqrt(Math.min(e.acres, 120) * 4047) * 0.42) && soon(x, y, 1953) > e.from + 8) { from = e.from; to = Math.max(from + 25, Math.min(1950, between(1915, 1950, wob(lon, lat, 60)), soon(x, y, 1953) - 1)); break; }
-    if (soon(x, y) > 2100 && today.some(([, a, b, r]) => Math.hypot((a - lon) * KX, (b - lat) * KY) < r)) { from = from || planted(lon, lat); to = 2200; }
+    if (still(lon, lat)) { from = from || planted(lon, lat); to = 1986; }
     if (from) orch.push({ x, y, from: from + Math.round(2 * rnd(x, y, 5)), to, s: 0.85 + 0.3 * rnd(x, y, 6) });
   }
   // Woods of the 1953 survey, and scattered oaks on the open valley floor before the farms.
@@ -139,7 +146,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
     else if (rnd(x, y, 14) < (floor ? 0.17 : 0.12)) wild.push({ x: X, y: Y, from: Y0, to: floor ? between(1848, 1882, rnd(x, y, 15)) : lastSeen(c) >= 0 ? planted(lon, lat) - 1 : Math.min(2200, soon(X, Y) - 1), s: s * 1.15, kind: 0 });
   }
   // Trees in gardens and along streets came with the houses.
-  for (const b of blds) if (b.when > 1880 && rnd(b.x, b.y, 21) < 0.62) { const a = rnd(b.x, b.y, 22) * 6.28, r = Math.hypot(b.w, b.d) / 2 + 3; wild.push({ x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r, from: b.when + 4, to: 2200, s: 0.45 + 0.35 * rnd(b.x, b.y, 23), kind: 2 }); }
+  for (const b of blds) if (b.when > 1880 && rnd(b.x, b.y, 21) < 0.62) { const a = rnd(b.x, b.y, 22) * 6.28, r = Math.hypot(b.w, b.d) / 2 + 3; if (!still(W0 + (b.x + Math.cos(a) * r) / KX, S0 + (b.y + Math.sin(a) * r) / KY)) wild.push({ x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r, from: b.when + 4, to: 2200, s: 0.45 + 0.35 * rnd(b.x, b.y, 23), kind: 2 }); }
   console.log("orchard trees", orch.length, "other trees", wild.length);
 
   // Everything in one small file each: 16-bit places, 8-bit sizes and years.
@@ -148,7 +155,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
   const all = [...blds.map((b) => ({ ...b, gone: 2200 })), ...old].sort((a, b) => rnd(a.x, a.y, 31) - rnd(b.x, b.y, 31));
   fs.writeFileSync(path.join(OUT, "houses.bin"), pack(all, 10, (b, o, t) => { b.writeUInt16LE(U(t.x, WM), o); b.writeUInt16LE(U(t.y, HM), o + 2); b[o + 4] = B8(t.w * 3); b[o + 5] = B8(t.d * 3); b[o + 6] = B8((((t.a % Math.PI) + Math.PI) % Math.PI) / Math.PI * 255); b[o + 7] = B8(t.h * 10); b[o + 8] = enc(t.when); b[o + 9] = t.gone > 2030 ? 255 : enc(t.gone); }));
   const tree = (b, o, t) => { b.writeUInt16LE(U(t.x, WM), o); b.writeUInt16LE(U(t.y, HM), o + 2); b[o + 4] = enc(t.from); b[o + 5] = t.to > 2030 ? 255 : enc(t.to); b[o + 6] = B8(t.s * 150); b[o + 7] = t.kind || 0; };
-  const mix = (l) => l.sort((a, b) => rnd(a.x, a.y, 32) - rnd(b.x, b.y, 32));
+  const mix = (l) => l.sort((a, b) => !!b.kept - !!a.kept || rnd(a.x, a.y, 32) - rnd(b.x, b.y, 32));
   fs.writeFileSync(path.join(OUT, "orchard.bin"), pack(mix(orch), 8, tree)); fs.writeFileSync(path.join(OUT, "trees.bin"), pack(mix(wild), 8, tree));
 
   // Ground: when it was planted, cleared and built on; and how wooded it is.
@@ -158,6 +165,7 @@ const Y0 = 1750, enc = (y) => Math.max(0, Math.min(255, Math.round(y - Y0)));
     const c = j * CW + i, lon = W0 + ((i + 0.5) / CW) * (E0 - W0), lat = N0 - ((j + 0.5) / CH) * (N0 - S0), k = lastSeen(c), t = wob(lon, lat, 7); let built = 255, prev = 1945;
     for (const yr of steps) { const v = at(yr, c); if (v === 3) { built = enc(between(prev, yr, t)); break; } if (v !== 255) prev = yr; }
     px[c * 3] = k < 0 ? 255 : enc(planted(lon, lat)); px[c * 3 + 1] = k < 0 ? 0 : enc(between(...ends[k], t)); px[c * 3 + 2] = built;
+    if (still(lon, lat)) { px[c * 3] = enc(planted(lon, lat)); px[c * 3 + 1] = px[c * 3 + 2] = 255; }
     const d = (CW * CH + c) * 3; px[d] = px[d + 1] = px[d + 2] = at(1953, c) === 2 ? 255 : 0;
   }
   await sharp(px, { raw: { width: CW, height: CH * 2, channels: 3 } }).png({ compressionLevel: 9 }).toFile(path.join(OUT, "ground.png"));

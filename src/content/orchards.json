@@ -4103,9 +4103,9 @@
    }
   ],
   "pin": {
-   "lon": -122.0155,
-   "lat": 37.2705,
-   "basis": "Placed from its present-day address (our estimate)"
+   "lon": -122.016485,
+   "lat": 37.26887,
+   "basis": "Placed from the aerial photograph of the orchard today"
   },
   "pictures": [
    {
@@ -6565,9 +6565,9 @@
    }
   ],
   "pin": {
-   "lon": -122.013,
-   "lat": 37.264,
-   "basis": "Placed from its present-day address (our estimate)"
+   "lon": -122.016992,
+   "lat": 37.261671,
+   "basis": "Placed from the aerial photograph of the orchard today"
   }
  },
  {

@@ -51,8 +51,8 @@ const NEAR: Geo = { at: [-122.034, 37.258, 200], from: [-122.0145, 37.2815, 640]
 const WHOLE: Geo = { at: [-122.036, 37.254, 120], from: [-121.992, 37.311, 2300] };
 const LOW: Geo = { at: [-122.033, 37.257, 150], from: [-122.013, 37.2775, 900] };
 const VILLAGE: Geo = { at: [-122.0325, 37.2572, 150], from: [-122.0225, 37.2665, 420] };
-const TOWN: Geo = { at: [-122.0155, 37.27, 60], from: [-122.031, 37.2615, 560] };
-const HERITAGE: Geo = { at: [-122.0155, 37.2704, 60], from: [-122.0203, 37.2668, 190] };
+const TOWN: Geo = { at: [-122.0165, 37.2686, 60], from: [-122.032, 37.2601, 560] };
+const HERITAGE: Geo = { at: [-122.0166, 37.2687, 60], from: [-122.0216, 37.2649, 210] };
 const OAK: Part[] = [
   { id: "williams", look: "williams-old", x: -1.9, z: 0.9, faces: 0.35 },
   { id: "bell", look: "bell", x: 1.5, z: -1.7, faces: 2.3 },

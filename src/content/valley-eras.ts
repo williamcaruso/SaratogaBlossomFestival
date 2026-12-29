@@ -13,7 +13,7 @@ export const ERAS: Era[] = [
   { year: 1961, name: "1961", title: "Orchards for houses", text: "Saratoga became a city in 1956, mostly to avoid being annexed by San Jose. All around it the trees were coming out.", known: "Known, from the survey of 1961." },
   { year: 1968, name: "1968", title: "Streets where the rows were", text: "In seven more years most of what was left had gone.", known: "Known, from the survey of 1968." },
   { year: 1980, name: "1980", title: "Nearly all gone", text: "Only scattered orchards were left among the houses.", known: "Known, from the surveys of 1973 and 1980." },
-  { year: 2026, name: "Today", title: "What is left", text: "The city\u2019s Heritage Orchard and the Novakovich orchard still flower among the houses.", known: "Known. Houses come from the county\u2019s own outlines." },
+  { year: 2026, name: "Today", title: "What is left", text: "The city\u2019s Heritage Orchard and the Novakovich orchard still flower among the houses.", known: "Known. Houses come from the county\u2019s own outlines, and the two orchards are traced from an aerial photograph." },
 ];
 
 export const PLACES: { name: string; lon: number; lat: number; from: number; to: number }[] = [
@@ -22,8 +22,8 @@ export const PLACES: { name: string; lon: number; lat: number; from: number; to:
   { name: "Glen Una", lon: -122.02582, lat: 37.23359, from: 1883, to: 1945 },
   { name: "Paul Masson\u2019s La Cresta", lon: -122.06377, lat: 37.25477, from: 1896, to: 9999 },
   { name: "Villa Montalvo", lon: -122.02892, lat: 37.2389, from: 1912, to: 9999 },
-  { name: "Heritage Orchard", lon: -122.0155, lat: 37.2705, from: 1974, to: 9999 },
-  { name: "Novakovich orchard", lon: -122.013, lat: 37.264, from: 1925, to: 9999 },
+  { name: "Heritage Orchard", lon: -122.016485, lat: 37.26887, from: 1974, to: 9999 },
+  { name: "Novakovich orchard", lon: -122.016992, lat: 37.261671, from: 1925, to: 9999 },
 ];
 
 /** Where the camera can be sent: the point looked at, and where it looks from, in degrees and metres. */
@@ -31,4 +31,5 @@ export const VIEWS = [
   { name: "The whole valley", at: [-122.036, 37.256, 120], from: [-121.992, 37.311, 2300] },
   { name: "The village", at: [-122.0345, 37.2567, 140], from: [-122.0235, 37.2665, 400] },
   { name: "From the hills", at: [-122.022, 37.266, 60], from: [-122.056, 37.2445, 900] },
+  { name: "The last orchards", at: [-122.0162, 37.2652, 70], from: [-122.0085, 37.2575, 640] },
 ] as const;

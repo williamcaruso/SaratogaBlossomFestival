@@ -76,7 +76,7 @@ const GROUND_F = /* glsl */ `
     grain *= 1.0 - 0.18 * smoothstep(0.485, 0.497, max(e.x, e.y));
     c = mix(c, grain, field * 0.85);
     // Orchard floor: mustard and grass between the rows.
-    float orch = g.r > 2004.0 ? 0.0 : since(g.r, 4.0) * (1.0 - since(g.g, 1.5));
+    float orch = g.r > 2004.0 ? 0.0 : since(g.r, 4.0) * (g.g > 2004.0 ? 1.0 : 1.0 - since(g.g, 1.5));
     float row = 0.5 + 0.5 * sin(q.x * 52.0);
     vec3 floor_ = mix(vec3(0.55, 0.52, 0.30), vec3(0.67, 0.63, 0.30), mott) * mix(1.0, 0.92 + 0.12 * row, 1.0 - smoothstep(6.0, 22.0, vD));
     // From far off the trees run together, so the ground itself turns the color of the blossom.
