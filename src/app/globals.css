@@ -28,6 +28,8 @@
 }
 
 html {
+  /* Keep the page from shifting sideways when the viewer locks scrolling. */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   background: var(--color-paper);

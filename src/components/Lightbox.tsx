@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, animate, motion } from "motion/react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 export type Plate = {
@@ -14,24 +14,158 @@ export type Plate = {
   credit?: string;
 };
 
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+const FULL = "inset(0% 0% 0% 0%)";
+
+const still = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.classList.contains("still");
+
+/**
+ * Until the large file has loaded the browser may not have laid it out, so give
+ * it the size it is going to have: fitted inside its frame, never enlarged.
+ */
+function settle(img: HTMLElement) {
+  if (!(img instanceof HTMLImageElement) || img.complete) return;
+  const box = img.parentElement;
+  const w = Number(img.getAttribute("width"));
+  const h = Number(img.getAttribute("height"));
+  if (!box || !w || !h) return;
+  const cs = getComputedStyle(box);
+  const bw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const bh = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const k = Math.min(1, bw / w, bh / h);
+  img.style.width = `${w * k}px`;
+  img.style.height = `${h * k}px`;
+  img.addEventListener(
+    "load",
+    () => {
+      img.style.width = "";
+      img.style.height = "";
+    },
+    { once: true },
+  );
+}
+
+/**
+ * Where the large image has to sit, and how it has to be clipped, to lie
+ * exactly over the thumbnail it came from (which may be a cropped view of it).
+ */
+function over(thumb: HTMLElement, img: HTMLElement) {
+  const t = thumb.getBoundingClientRect();
+  const f = img.getBoundingClientRect();
+  if (!t.width || !t.height || !f.width || !f.height) return null;
+  const pos = thumb instanceof HTMLImageElement ? getComputedStyle(thumb).objectPosition.split(" ").map((v) => parseFloat(v) / 100) : [];
+  const px = Number.isFinite(pos[0]) ? pos[0] : 0.5;
+  const py = Number.isFinite(pos[1]) ? pos[1] : 0.5;
+  const scale = Math.max(t.width / f.width, t.height / f.height);
+  const w = f.width * scale;
+  const h = f.height * scale;
+  const hx = 1 - t.width / w;
+  const hy = 1 - t.height / h;
+  const pct = (v: number) => `${(Math.max(0, v) * 100).toFixed(3)}%`;
+  return {
+    x: t.left - (w - t.width) * px + w / 2 - (f.left + f.width / 2),
+    y: t.top - (h - t.height) * py + h / 2 - (f.top + f.height / 2),
+    scale,
+    clipPath: `inset(${pct(hy * py)} ${pct(hx * (1 - px))} ${pct(hy * (1 - py))} ${pct(hx * px)})`,
+  };
+}
+
 /**
  * A full-screen viewer for photographs and program pages.
- * Arrow keys page through, Escape closes.
+ * Arrow keys page through, Escape closes. When `originFor` gives the thumbnail
+ * a plate was opened from, the picture grows out of it and shrinks back into it.
  */
 export function Lightbox({
   plates,
   index,
   onIndex,
   onClose,
+  originFor,
 }: {
   plates: Plate[];
   index: number | null;
   onIndex: (i: number) => void;
   onClose: () => void;
+  originFor?: (i: number) => HTMLElement | null;
 }) {
   const open = index !== null;
   const many = plates.length > 1;
   const dialog = useRef<HTMLDivElement>(null);
+  const hidden = useRef<HTMLElement | null>(null);
+  const closing = useRef(false);
+
+  const parts = () => {
+    const root = dialog.current;
+    return {
+      root,
+      img: root?.querySelector<HTMLElement>("img[data-shot]") ?? null,
+      chrome: root ? Array.from(root.querySelectorAll<HTMLElement>("[data-chrome]")) : [],
+    };
+  };
+
+  // Opening: the picture grows out of the thumbnail that was clicked.
+  useLayoutEffect(() => {
+    if (!open || index === null) return;
+    closing.current = false;
+    const { root, img, chrome } = parts();
+    if (!root || still()) return;
+    animate(chrome, { opacity: [0, 1] }, { duration: 0.35 });
+    const thumb = originFor?.(index) ?? null;
+    if (img) settle(img);
+    const from = thumb && img ? over(thumb, img) : null;
+    if (thumb && img && from) {
+      // Until the large file arrives, show the small one already on screen.
+      const src = thumb instanceof HTMLImageElement ? thumb.currentSrc : "";
+      if (src) {
+        img.style.backgroundImage = `url("${src}")`;
+        img.style.backgroundSize = "100% 100%";
+      }
+      thumb.style.visibility = "hidden";
+      hidden.current = thumb;
+      animate(
+        img,
+        { x: [from.x, 0], y: [from.y, 0], scale: [from.scale, 1], clipPath: [from.clipPath, FULL] },
+        { duration: 0.5, ease: EASE },
+      );
+    } else if (img) {
+      animate(img, { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.3, ease: EASE });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Closing: it shrinks back into the same thumbnail.
+  const shut = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    const done = () => {
+      if (hidden.current) hidden.current.style.visibility = "";
+      hidden.current = null;
+      onClose();
+    };
+    const { root, img, chrome } = parts();
+    if (!root || index === null || still()) return done();
+    animate(chrome, { opacity: 0 }, { duration: 0.3 });
+    const thumb = originFor?.(index) ?? null;
+    const to = thumb && img ? over(thumb, img) : null;
+    if (img && to) {
+      animate(img, to, { duration: 0.42, ease: EASE }).then(done);
+    } else if (img) {
+      animate(img, { opacity: 0, scale: 0.97 }, { duration: 0.25 }).then(done);
+    } else {
+      done();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, onClose, originFor]);
+
+  // If the viewer is taken away some other way, never leave a thumbnail hidden.
+  useEffect(
+    () => () => {
+      if (hidden.current) hidden.current.style.visibility = "";
+    },
+    [],
+  );
 
   const step = useCallback(
     (d: number) => {
@@ -44,7 +178,7 @@ export function Lightbox({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") shut();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
       // Keep Tab inside the viewer while it is open.
@@ -70,34 +204,30 @@ export function Lightbox({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, onClose, step]);
+  }, [open, shut, step]);
 
   if (typeof document === "undefined") return null;
   const plate = index !== null ? plates[index] : null;
 
   return createPortal(
-    <AnimatePresence>
+    <>
       {plate && (
-        <motion.div
-          key="lightbox"
+        <div
           ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label={plate.alt}
-          className="fixed inset-0 z-[80] flex flex-col bg-night/95 text-paper backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          onClick={onClose}
+          className="fixed inset-0 z-[80] flex flex-col text-paper"
+          onClick={shut}
         >
-          <div className="flex items-center justify-between px-5 py-4 sm:px-8">
+          <div data-chrome aria-hidden className="absolute inset-0 bg-night/95 backdrop-blur-sm" />
+          <div data-chrome className="relative flex items-center justify-between px-5 py-4 sm:px-8">
             <span className="label text-paper/60" aria-live="polite">
               {many ? `${index! + 1} / ${plates.length}` : "\u00a0"}
             </span>
             <button
               autoFocus
-              onClick={onClose}
+              onClick={shut}
               className="label flex items-center gap-2 text-paper/80 transition-colors hover:text-paper"
             >
               Close
@@ -118,6 +248,7 @@ export function Lightbox({
                 transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               >
                 <Image
+                  data-shot
                   src={plate.src}
                   width={plate.w}
                   height={plate.h}
@@ -139,15 +270,16 @@ export function Lightbox({
           </div>
 
           <div
-            className="mx-auto max-w-3xl px-5 py-5 text-center sm:px-8"
+            data-chrome
+            className="relative mx-auto max-w-3xl px-5 py-5 text-center sm:px-8"
             onClick={(e) => e.stopPropagation()}
           >
             {plate.caption && <p className="text-[1.02rem] leading-snug text-paper/90">{plate.caption}</p>}
             {plate.credit && <p className="label mt-2 text-paper/65">{plate.credit}</p>}
           </div>
-        </motion.div>
+        </div>
       )}
-    </AnimatePresence>,
+    </>,
     document.body,
   );
 }
@@ -155,6 +287,7 @@ export function Lightbox({
 function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
     <button
+      data-chrome
       aria-label={dir === 1 ? "Next" : "Previous"}
       onClick={(e) => {
         e.stopPropagation();
@@ -187,6 +320,11 @@ export function Zoomable({
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  // Only the plate this thumbnail shows can fly back into it.
+  const originFor = useCallback(
+    (i: number) => (i === start ? (trigger.current?.querySelector<HTMLElement>("img") ?? null) : null),
+    [start],
+  );
   const close = () => {
     setIndex(null);
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
@@ -202,7 +340,7 @@ export function Zoomable({
       >
         {children}
       </button>
-      <Lightbox plates={plates} index={index} onIndex={setIndex} onClose={close} />
+      <Lightbox plates={plates} index={index} onIndex={setIndex} onClose={close} originFor={originFor} />
     </>
   );
 }

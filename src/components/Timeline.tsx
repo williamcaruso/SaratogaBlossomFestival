@@ -309,6 +309,36 @@ function Entry({ f }: { f: Festival }) {
               </figure>
             )}
 
+            {pr && (
+              <figure data-reveal style={{ "--i": 6 } as CSSProperties} className="mt-6 max-w-xl">
+                <figcaption className="label text-ink-faint">
+                  The printed program · {pr.pages.length} {pr.pages.length === 1 ? "page" : "pages"}
+                </figcaption>
+                <div className={`mt-3 grid gap-2 ${pr.pages.length > 2 ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-2"}`}>
+                  {pr.pages.map((pg, k) => (
+                    <Zoomable
+                      key={pg.src}
+                      plates={pr.pages}
+                      start={k}
+                      label={`Open page ${k + 1} of the ${pr.year} program`}
+                      className="w-full self-start"
+                    >
+                      <span className="block overflow-hidden bg-paper-deep">
+                        <Image
+                          src={pg.src}
+                          width={pg.w}
+                          height={pg.h}
+                          alt={pg.alt}
+                          sizes={pr.pages.length > 2 ? "(min-width: 768px) 140px, 30vw" : "(min-width: 768px) 284px, 45vw"}
+                          className="h-auto w-full"
+                        />
+                      </span>
+                    </Zoomable>
+                  ))}
+                </div>
+              </figure>
+            )}
+
             <div
               data-reveal
               style={{ "--i": 7 } as CSSProperties}
@@ -319,7 +349,7 @@ function Entry({ f }: { f: Festival }) {
                   href={`#program-${pr.id}`}
                   className="label link pb-0.5 text-ink"
                 >
-                  Read the {pr.year} program
+                  About the {pr.year} program
                 </a>
               )}
               {f.film && (
