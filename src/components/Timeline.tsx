@@ -99,7 +99,7 @@ export function Timeline() {
           <p data-reveal className="label text-blossom-ink">
             Afterwards
           </p>
-          <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {AFTER.map((a, i) => (
               <li
                 key={a.year}

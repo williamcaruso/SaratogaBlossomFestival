@@ -580,10 +580,12 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1928: {
     status: "held",
-    date: "Announced for Saturday, March 24",
+    ordinal: "Twenty-ninth",
+    date: "Saturday, March 31",
     title: "A new ground near Fruitvale Avenue",
     body: [
-      "The festival moved to a new site “approximately one mile southeast of Saratoga toward Los Gatos … near Fruitvale avenue, just north of the Odd Fellows Home,” with the platform on one knoll and the audience on the one opposite. A fifty-piece band and a parade of Scouts were promised, and the county put up $1,000. These details come from papers printed before the day; we have not yet seen a report from after it.",
+      "The festival moved to a new site “approximately one mile southeast of Saratoga toward Los Gatos … near Fruitvale avenue, just north of the Odd Fellows Home,” with the platform on one knoll and the audience on the one opposite. The county put up $1,000.",
+      "Set for March 24, it was given a week later, “before a large audience, despite the weather bureau's warning of showers for the day.” A fifty-piece band played, and the Vivian Amet Johnson School of Dancers gave a “Persephone” ballet. The audience, “gazing down from a natural amphitheater,” saw a stage backed by Grecian pillars, a permanent setting “made possible through the generosity of Senator Phelan,” with the orchards of the valley beyond.",
     ],
     facts: [
       { label: "Organized by", value: "Saratoga Civic Center Council" },
@@ -591,8 +593,11 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
     people: [
       { role: "Band", names: "George T. Matthews" },
       { role: "Treasurer", names: "F. J. Wessels" },
+      { role: "Stage design", names: "Charles E. Gottschalk" },
+      { role: "Committee", names: "Lyra Mills, Louisa N. Scott, Florence R. Morris, Harry E. Smith, G. E. Tarleton, M. A. Varner, Dr. Louis Mendelsohn, Frederick H. Wessels" },
+      { role: "Grounds lent by", names: "Charles W. Fay and Charles J. Kuhn" },
     ],
-    sources: [
+    sources: [{ label: "Los Gatos Star, Apr. 5, 1928, p. 9", url: "https://cdnc.ucr.edu/?a=d&d=LGS19280405.1.9" }, 
       { label: "Campbell Interurban Press, Mar. 9, 1928", url: "https://archive.org/details/cacblm_000943", scan: "cacblm-000943" },
       { label: "Campbell Interurban Press, Mar. 23, 1928", url: "https://archive.org/details/cacblm_000945", scan: "cacblm-000945" },
       ia("Campbell Interurban Press, Feb. 10, 1928", "cacblm_000939", "cacblm-000939"),
@@ -601,10 +606,21 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1929: {
     status: "held",
     ordinal: "30th Annual",
-    date: "Announced for March 23–24",
-    title: "A pageant and a play",
-    body: ["Announced on March 9 by the committee of arrangements: two days, with “a pageant and play” as the features of the program.", "The weather interfered. A Daly City paper said the festival was “postponed for one week,” yet the same issue, and the Campbell Press, told of people going to it that Sunday. We have not yet settled how much was held, or when."],
-    sources: [{ label: "Daly City Record, Mar. 29, 1929", url: "https://archive.org/details/cdc_002632" }, { label: "Campbell Press, Mar. 29, 1929", url: "https://archive.org/details/cacblm_000997" }, { label: "The Billboard, Mar. 16, 1929, p. 69", url: "https://archive.org/details/sim_billboard_1929-03-16_41_11", scan: "billboard-1929-03-16" }],
+    date: "Sunday, March 24",
+    title: "A wreath for Helen Wills",
+    body: [
+      "Two days were planned, with a pageant and a play. Uncertain weather “at first prompted a week's postponement, and then permitted the combined pageant-concert program on Sunday afternoon.” Between 8,000 and 10,000 people came to the Kuhn-Fay tract. There was “a rift in the clouds,” and only a slight sprinkle fell on the hillside while it rained heavily elsewhere.",
+      "“An unannounced but very popular feature” was the tennis champion Helen Wills, the guest of Senator Phelan. Five Saratoga girls gave her a wreath of flowers: Louise Mendelsohn, Betty and Patricia Fallows, Helen Clark and Virginia Kent.",
+      "A hundred pupils of Vivian Amet Johnson danced “Flora's Awakening.” Visitors walked to their plank seats through a leafy bower built by the Flower Lovers Club, and the sunrise service was held at Three Oaks.",
+    ],
+    facts: [{ label: "Attendance", value: "8,000 to 10,000, by the Star's estimate" }],
+    people: [
+      { role: "Guest of honor", names: "Helen Wills" },
+      { role: "Band", names: "George T. Matthews" },
+      { role: "President, Chamber of Commerce", names: "Dr. Louis Mendelsohn" },
+      { role: "Publicity", names: "J. U. Higinbotham" },
+    ],
+    sources: [{ label: "Los Gatos Star, Mar. 28, 1929, p. 8", url: "https://cdnc.ucr.edu/?a=d&d=LGS19290328.1.8" }, { label: "Daly City Record, Mar. 29, 1929", url: "https://archive.org/details/cdc_002632" }, { label: "Campbell Press, Mar. 29, 1929", url: "https://archive.org/details/cacblm_000997" }, { label: "The Billboard, Mar. 16, 1929, p. 69", url: "https://archive.org/details/sim_billboard_1929-03-16_41_11", scan: "billboard-1929-03-16" }],
   },
   1930: {
     status: "held",
@@ -717,12 +733,21 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   },
   1937: {
     status: "held",
-    title: "The festival in a woodcut",
+    date: "Sunday, April 4",
+    title: "Everything but the mayor",
     body: [
-      "No program or newspaper report of this spring has turned up yet; the Campbell paper mentions only a “blossom festival golf tournament” at La Rinconada. What survives is a picture. Robert W. Thompson cut the scene in wood, a dancer on an open-air stage before a row of columns with the crowd pressed around her, and titled and dated the print “Blossom Festival, Saratoga, 1937.”",
+      "“Everything went off according to schedule at the Saratoga Blossom festival last Sunday except the address of Mayor Angelo Rossi.” San Francisco's mayor could not come, so Alfred Cleary, a city administrator, spoke in his place to a crowd of 3,000 in Festival Glen.",
+      "The soprano Emily Hardy sang with piano and flute, “happily oblivious to the very large hot-dog-and-hamburger stand on top of the knoll she was facing, the only discordant note in the vernal setting.” The Richards Club of San Jose, a men's chorus, sang too.",
+      "A picture from that year survives as well. Robert W. Thompson cut the scene in wood, a dancer on an open-air stage before a row of columns with the crowd pressed around her, and titled and dated the print “Blossom Festival, Saratoga, 1937.”",
+    ],
+    people: [
+      { role: "Speaker", names: "Alfred Cleary" },
+      { role: "Soloist", names: "Emily Hardy, with Margaret Yates and Kathlyn Woolf" },
+      { role: "Chorus director", names: "Dr. Charles M. Richards" },
+      { role: "Introduced by", names: "W. G. Alexander" },
     ],
     photo: "woodcut-1937",
-    sources: [
+    sources: [{ label: "Los Gatos Times, Apr. 9, 1937, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGT19370409.1.1" }, 
       { label: "The Annex Galleries: Robert W. Thompson, “Blossom Festival, Saratoga,” 1937", url: "https://www.annexgalleries.com/inventory/detail/17766/Robert-W-Thompson/Blossom-Festival-Saratoga" },{ label: "Campbell Press, Apr. 15, 1937", url: "https://archive.org/details/cacblm_001414", scan: "cacblm-001414" }],
   },
   1938: {
@@ -763,14 +788,15 @@ const KNOWN: Record<number, Omit<Festival, "year">> = {
   1941: {
     status: "held",
     ordinal: "The last",
-    date: "Announced for March 29–30",
+    date: "Reset for April 19–20",
     title: "The white and gold gate",
     body: [
       "Announced as “California's outstanding orchard festival event,” with music by the Los Gatos High School orchestra, glee clubs and singers of the San Jose Light Opera Association.",
+      "Rain upset the first date, March 29 and 30. The Los Gatos Times said the festival would be held on April 19 and 20 instead, with a horse show on Saturday and the program on Sunday. We have not yet found a report from after the day.",
       "The last festival “as such” was held in the spring of 1941, behind “a large, pillared entrance gate, white with gold lettering” on Saratoga Avenue.",
       "After Pearl Harbor that December, two batteries of field artillery camped on the festival grounds and painted the arch in camouflage brown and green. “So ended the formal trappings of the celebration.”",
     ],
-    sources: [SHF, { label: "The Canning Trade, Mar. 31, 1941", url: "https://archive.org/details/sim_food-production-management_1941-03-31_63_35", scan: "sim-food-production-management-1941-03-31-63-35" }],
+    sources: [{ label: "Los Gatos Times, Apr. 4, 1941, p. 1", url: "https://cdnc.ucr.edu/?a=d&d=LGT19410404.1.1" }, SHF, { label: "The Canning Trade, Mar. 31, 1941", url: "https://archive.org/details/sim_food-production-management_1941-03-31_63_35", scan: "sim-food-production-management-1941-03-31-63-35" }],
   },
 };
 
@@ -787,6 +813,7 @@ export const FESTIVALS: Festival[] = Array.from({ length: 1941 - 1900 + 1 }, (_,
 
 /** What came after 1941. */
 export const AFTER = [
+  { year: "1942", text: "“Saratoga calls off historic blossom fete.” The town decides not to hold the festival “because of the war,” and turns the money over to “war and defense uses,” the Los Gatos Times reports on March 6. People are still urged to drive through the blossoms “just for the joy of the sight.”" },
   { year: "1950–51", text: "The town holds a Blossom Festival again, at Wildwood Park. In 1951 a parade runs up Saratoga Avenue and Big Basin Way on April 14." },
   { year: "1956", text: "Saratoga votes to incorporate as a city." },
   { year: "1960s", text: "Orchards across the valley give way to homes and industry. The Valley of Heart's Delight becomes Silicon Valley." },
