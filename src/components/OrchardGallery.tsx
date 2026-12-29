@@ -118,7 +118,7 @@ export function GrowerWall() {
 }
 
 /** Pictures at their own shapes, in columns. */
-export function PlateWall({ plates }: { plates: MediaPlate[] }) {
+export function PlateWall({ plates, title: Title = "h3" }: { plates: MediaPlate[]; title?: "h3" | "h4" }) {
   return (
     <ul className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
       {plates.map((p, i) => (
@@ -133,7 +133,7 @@ export function PlateWall({ plates }: { plates: MediaPlate[] }) {
               className="h-auto w-full shadow-[0_18px_44px_-28px_rgba(43,34,29,0.6)] transition-transform duration-700 ease-[var(--ease-bloom)] group-hover:-translate-y-1 motion-reduce:transition-none"
             />
           </Zoomable>
-          <h3 className="display mt-3 text-[1.25rem] leading-tight">{p.title}</h3>
+          <Title className="display mt-3 text-[1.25rem] leading-tight">{p.title}</Title>
           <p className="mt-1.5 text-[0.88rem] leading-snug text-ink-soft">
             <Credit p={p} />
           </p>

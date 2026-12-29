@@ -99,7 +99,7 @@ export default function OrchardsPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
             After the blossom came the work: watering, picking, dipping, cutting, drying and
-            packing. Most of these pictures come from elsewhere in the valley, or from California
+            packing. Many of these pictures come from elsewhere in the valley, or from California
             growers at large, and each caption says what is known about the place. The pickers and
             cutters were seldom named. If your family did this work in Saratoga,{" "}
             <a href={mail} className="text-blossom-ink underline underline-offset-2">
@@ -117,7 +117,12 @@ export default function OrchardsPage() {
               </figure>
             ))}
           </div>
-          <PlateWall plates={WORK} />
+          {WORK.map((g) => (
+            <div key={g.name} className="mt-14">
+              <h3 className="label text-blossom-ink">{g.name}</h3>
+              <PlateWall plates={g.plates} title="h4" />
+            </div>
+          ))}
         </section>
 
         <section aria-labelledby="labels" className="mt-28">
@@ -126,7 +131,7 @@ export default function OrchardsPage() {
           </h2>
           <p className="mt-4 max-w-2xl text-ink-soft">
             The valley&rsquo;s fruit went out into the world under paper labels bright enough to
-            stop a shopper. These are from San Jose and Cupertino. We have not yet found one
+            stop a shopper. These are from San Jose, Cupertino and Los Gatos. We have not yet found one
             we can show from a Saratoga packer.{" "}
             <a href={mail} className="text-blossom-ink underline underline-offset-2">
               If you have one, please tell us

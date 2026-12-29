@@ -3345,6 +3345,51 @@
     "caption": "“Prune Orchard in Blossom, Hume Ranch, Los Gatos, Cal.” Photograph, published 1907. Matched to Glen Una by the Hume name.",
     "credit": "Postcard postmarked July 12, 1907, San José Public Library California Room, Historic Postcard Collection, CAL-PC-006. Public domain.",
     "url": "https://digitalcollections.sjlibrary.org/digital/collection/sjplpc/id/64"
+   },
+   {
+    "src": "/archive/orchards/1888-looking-up-canyon-toward-hume-home_los-gatos-library-BER045.jpg",
+    "w": 1700,
+    "h": 1332,
+    "alt": "Young orchard rows in front of farm buildings, with the mountains rising behind.",
+    "caption": "“Looking up canyon towards the Hume Ranch. Annual capacity 1000 tons.” The library dates it 1888.",
+    "credit": "Courtesy of Los Gatos Library, BER045",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/1888-looking-up-canyon-toward-hume-home"
+   },
+   {
+    "src": "/archive/orchards/farmhouse-at-glen-una_los-gatos-library-FAR003.jpg",
+    "w": 1700,
+    "h": 1330,
+    "alt": "A low farmhouse with a tiled hip roof, wrapped in climbing vines, behind a stone border.",
+    "caption": "Farmhouse at Glen Una. Undated.",
+    "credit": "Courtesy of Los Gatos Library, FAR003",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/farmhouse-at-glen-una"
+   },
+   {
+    "src": "/archive/orchards/farmhouse-at-glen-una-1_los-gatos-library-FAR009.jpg",
+    "w": 1700,
+    "h": 1223,
+    "alt": "Closer view of a vine-covered farmhouse porch and steps.",
+    "caption": "Farmhouse at Glen Una, closer. Undated.",
+    "credit": "Courtesy of Los Gatos Library, FAR009",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/farmhouse-at-glen-una-1"
+   },
+   {
+    "src": "/archive/orchards/farwell-j-d_los-gatos-library-FAR025.jpg",
+    "w": 1290,
+    "h": 1800,
+    "alt": "Framed photograph of a person standing under trees and holding a pale, long-haired dog.",
+    "caption": "J. D. Farwell, who managed the ranch for 25 years.",
+    "credit": "Courtesy of Los Gatos Library, FAR025",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/farwell-j.-d."
+   },
+   {
+    "src": "/archive/orchards/glen-una-gathering_los-gatos-library-FAR066.jpg",
+    "w": 1700,
+    "h": 1257,
+    "alt": "Men and women in early twentieth-century dress gathered under blossoming trees.",
+    "caption": "A gathering, “probably at Glen Una Ranch,” the library says. The people are not named.",
+    "credit": "Courtesy of Los Gatos Library, FAR066",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/glen-una-gathering"
    }
   ]
  },
@@ -4496,7 +4541,18 @@
    "lon": -122.04074,
    "lat": 37.25349,
    "basis": "Placed from its label on the 1888 Brainard map"
-  }
+  },
+  "pictures": [
+   {
+    "src": "/archive/orchards/maclay-house-saratoga_sjpl-arbuckle-4323.jpg",
+    "w": 700,
+    "h": 694,
+    "alt": "A white two-story wooden house behind trees and flowers.",
+    "caption": "“Maclay House, Saratoga,” written on the back. Which Maclay is not recorded.",
+    "credit": "Courtesy of the San José Public Library, California Room, Clyde Arbuckle Photograph Collection",
+    "url": "https://digitalcollections.sjlibrary.org/digital/collection/arbuckle/id/4323"
+   }
+  ]
  },
  {
   "name": "J. Thodt (Taudt) winery",
@@ -5593,7 +5649,7 @@
    "A. Malpas (business manager)",
    "H. A. Merriam (superintendent)"
   ],
-  "where": "On the road between Los Gatos and Saratoga (1888). The 1899-1900 directory lists it on 'Saratoga rd' under Los Gatos. Traditionally placed at Austin Corners, but no source read here says so.",
+  "where": "On the road between Los Gatos and Saratoga (1888). The 1899-1900 directory lists it on 'Saratoga rd' under Los Gatos. Los Gatos Library places it at Austin Corners, near Quito Road and Saratoga-Los Gatos Road, and says it was taken down about 1919.",
   "placed": "approximate",
   "acres": null,
   "crops": [
@@ -5622,6 +5678,26 @@
     "url": "https://archive.org/details/pacruralpres33unse/page/n162",
     "quote": "Capt. Warren is treasurer of the Los Gatos and Saratoga Wine and Fruit Company, which made 85,000 gallons of wine last year.",
     "scan": "pacruralpres33unse-n163-27f529"
+   }
+  ],
+  "pictures": [
+   {
+    "src": "/archive/orchards/los-gatos-saratoga-wine-and-fruit-co_los-gatos-library-AG089.jpg",
+    "w": 1700,
+    "h": 1024,
+    "alt": "Wagons loaded with boxes under an arched gate, in front of a long winery building with the company name on its roof line.",
+    "caption": "Wagons at the winery gate. Undated.",
+    "credit": "Courtesy of Los Gatos Library, AG089",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/los-gatos-saratoga-wine-and-fruit-co."
+   },
+   {
+    "src": "/archive/orchards/1885-los-gatos-saratoga-wine-and-fruit-co_los-gatos-library-AG003.jpg",
+    "w": 1700,
+    "h": 1221,
+    "alt": "Winery buildings on a hillside, with a steep ramp running up the slope.",
+    "caption": "The winery from across the yard. The library dates it 1885.",
+    "credit": "Courtesy of Los Gatos Library, AG003",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/1885-los-gatos-saratoga-wine-and-fruit-co."
    }
   ]
  },
@@ -7894,6 +7970,15 @@
     "caption": "Joseph A. Teresi, whose family bought the Sorosis Farm in 1921. From a county history of 1922.",
     "credit": "E. T. Sawyer, History of Santa Clara County, California, 1922, via the Internet Archive",
     "url": "https://archive.org/details/historyofsantacl00sawy/page/n1638"
+   },
+   {
+    "src": "/archive/orchards/crandall-f-w-sorosis-fruit-farm_los-gatos-library-BER059.jpg",
+    "w": 1700,
+    "h": 1281,
+    "alt": "Blue printed card showing a tall Victorian house with palms in front.",
+    "caption": "“Sorosis Fruit Farm. Residence of Mr. and Mrs. F. W. Crandall. Saratoga, California.” Undated card.",
+    "credit": "Courtesy of Los Gatos Library, BER059",
+    "url": "https://hub.catalogit.app/los-gatos-library/folder/entry/crandall-f.-w.-sorosis-fruit-farm"
    }
   ]
  },
