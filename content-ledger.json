@@ -157,7 +157,7 @@
    "line": 0,
    "path": "STATS[Springs from the first festival to the last, in 1941].value",
    "kind": "figure",
-   "text": "41",
+   "text": "42",
    "id": "L00020"
   },
   {
@@ -211,15 +211,15 @@
   {
    "file": "src/content/origins.ts",
    "line": 0,
-   "path": "STATS[Visitors in the busiest year, by the Historical Foundation's account].value",
+   "path": "STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].value",
    "kind": "figure",
-   "text": "20000",
+   "text": "50000",
    "id": "L00027"
   },
   {
    "file": "src/content/origins.ts",
    "line": 0,
-   "path": "STATS[Visitors in the busiest year, by the Historical Foundation's account].from",
+   "path": "STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].from",
    "kind": "figure",
    "text": "0",
    "id": "L00028"
@@ -227,9 +227,9 @@
   {
    "file": "src/content/origins.ts",
    "line": 41,
-   "path": "STATS[Visitors in the busiest year, by the Historical Foundation's account].label",
+   "path": "STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].label",
    "kind": "text",
-   "text": "Visitors in the busiest year, by the Historical Foundation's account",
+   "text": "Visitors in 1921, by a newspaper headline that counted the whole valley",
    "id": "L00029"
   },
   {
@@ -1754,10 +1754,10 @@
   },
   {
    "file": "src/content/timeline.ts",
-   "line": 58,
+   "line": 189,
    "path": "FESTIVALS[1907].status",
    "kind": "text",
-   "text": "held",
+   "text": "not-held",
    "id": "L00220"
   },
   {
@@ -11973,7 +11973,7 @@
    "line": 12,
    "path": "WANTED.title",
    "kind": "text",
-   "text": "Help us find the other thirty-nine",
+   "text": "Help us find the rest",
    "id": "L01497"
   },
   {
@@ -11981,7 +11981,7 @@
    "line": 13,
    "path": "WANTED.lede",
    "kind": "text",
-   "text": "The festival printed a program every spring for forty-two years. We hold three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
+   "text": "The festival ran for forty-two springs. We hold the programs of three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one.",
    "id": "L01498"
   },
   {
@@ -59255,6 +59255,11 @@
    "ctx": "erurban fares into Saratoga on festival day, 1908, a record"
   },
   {
+   "id": "L00029",
+   "n": "1921,",
+   "ctx": "Visitors in 1921, by a newspaper headline that counted the who"
+  },
+  {
    "id": "L00030",
    "n": "1904",
    "ctx": " until the electric cars reached Saratoga in 1904. There the village's own teams and wagons we"
@@ -62445,14 +62450,9 @@
    "ctx": ",” released in 1921, so that footage is from 1921 or earlier."
   },
   {
-   "id": "L01497",
-   "n": "thirty-nine",
-   "ctx": "Help us find the other thirty-nine"
-  },
-  {
    "id": "L01498",
    "n": "forty-two",
-   "ctx": " festival printed a program every spring for forty-two years. We hold three. Somewhere in attics, a"
+   "ctx": "The festival ran for forty-two springs. We hold the programs of three. Some"
   },
   {
    "id": "L01510",
@@ -94772,11 +94772,6 @@
   },
   {
    "file": "src/components/Timeline.tsx",
-   "line": 43,
-   "text": "records wanted"
-  },
-  {
-   "file": "src/components/Timeline.tsx",
    "line": 326,
    "text": "Read the {pr.year} program →"
   },
@@ -94784,6 +94779,11 @@
    "file": "src/components/Timeline.tsx",
    "line": 331,
    "text": "Watch the film →"
+  },
+  {
+   "file": "src/components/Timeline.tsx",
+   "line": 345,
+   "text": "No record"
   },
   {
    "file": "src/components/Today.tsx",

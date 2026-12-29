@@ -39,16 +39,16 @@ Every row must still be on the site, unchanged in substance, after the redesign.
 | L00017 | 26 | ORIGIN.sources[The Pacific, March 14, 1907].url | https://archive.org/details/pacific-san-francisco_1907-03-14_57_11 |
 | L00018 |  | STATS[The first festival: Tuesday, March 20].value | 1900 |
 | L00019 | 38 | STATS[The first festival: Tuesday, March 20].label | The first festival: Tuesday, March 20 |
-| L00020 |  | STATS[Springs from the first festival to the last, in 1941].value | 41 |
+| L00020 |  | STATS[Springs from the first festival to the last, in 1941].value | 42 |
 | L00021 |  | STATS[Springs from the first festival to the last, in 1941].from | 0 |
 | L00022 | 39 | STATS[Springs from the first festival to the last, in 1941].label | Springs from the first festival to the last, in 1941 |
 | L00023 |  | STATS[Interurban fares into Saratoga on festival day, 1908, a record].value | 8000 |
 | L00024 |  | STATS[Interurban fares into Saratoga on festival day, 1908, a record].from | 0 |
 | L00025 | 40 | STATS[Interurban fares into Saratoga on festival day, 1908, a record].suffix | + |
 | L00026 | 40 | STATS[Interurban fares into Saratoga on festival day, 1908, a record].label | Interurban fares into Saratoga on festival day, 1908, a record |
-| L00027 |  | STATS[Visitors in the busiest year, by the Historical Foundation's account].value | 20000 |
-| L00028 |  | STATS[Visitors in the busiest year, by the Historical Foundation's account].from | 0 |
-| L00029 | 41 | STATS[Visitors in the busiest year, by the Historical Foundation's account].label | Visitors in the busiest year, by the Historical Foundation's account |
+| L00027 |  | STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].value | 50000 |
+| L00028 |  | STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].from | 0 |
+| L00029 | 41 | STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].label | Visitors in 1921, by a newspaper headline that counted the whole valley |
 | L00030 | 47 | DAY_1902.intro | The third festival fell on a Tuesday. Guests came down from San Francisco and Oakland by train to Los Gatos, the nearest station until the electric cars reached Saratoga in 1904. There the village's own teams and wagons were waiting to carry them the last miles through the orchards, and then it fed everyone who came. |
 | L00031 | 50 | DAY_1902.steps[0].time | 9 a.m. |
 | L00032 | 51 | DAY_1902.steps[0].what | Committees meet at the Methodist Episcopal church |
@@ -249,7 +249,7 @@ Every row must still be on the site, unchanged in substance, after the redesign.
 | L00217 | 186 | FESTIVALS[1906].sources[The Pacific, Mar. 15, 1906].label | The Pacific, Mar. 15, 1906 |
 | L00218 | 155 | FESTIVALS[1906].sources[The Pacific, Mar. 15, 1906].url | https://archive.org/details/pacific-san-francisco_1906-03-15_56_11 |
 | L00219 |  | FESTIVALS[1907].year | 1907 |
-| L00220 | 58 | FESTIVALS[1907].status | held |
+| L00220 | 189 | FESTIVALS[1907].status | not-held |
 | L00221 | 190 | FESTIVALS[1907].ordinal | Eighth Annual |
 | L00222 | 191 | FESTIVALS[1907].date | Late March |
 | L00223 | 192 | FESTIVALS[1907].title | Washed to shreds |
@@ -1546,8 +1546,8 @@ Every row must still be on the site, unchanged in substance, after the redesign.
 | L01494 |  | HELD[2] | 1913 |
 | L01495 | 7 | ELSEWHERE.1901 | A copy is catalogued on Calisphere |
 | L01496 | 7 | ELSEWHERE.1918 | A copy is catalogued on Calisphere |
-| L01497 | 12 | WANTED.title | Help us find the other thirty-nine |
-| L01498 | 13 | WANTED.lede | The festival printed a program every spring for forty-two years. We hold three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one. |
+| L01497 | 12 | WANTED.title | Help us find the rest |
+| L01498 | 13 | WANTED.lede | The festival ran for forty-two springs. We hold the programs of three. Somewhere in attics, albums and library folders are the rest, and we would like this archive to have every one. |
 | L01499 | 15 | WANTED.asks[Programs].title | Programs |
 | L01500 | 15 | WANTED.asks[Programs].body | Any year, any condition. A phone photograph of each page is enough to start. |
 | L01501 | 16 | WANTED.asks[Photographs & film].title | Photographs & film |
@@ -7665,6 +7665,7 @@ Verbatim. These may not be reworded.
 | L00019 | origins.ts › STATS[The first festival: Tuesday, March 20].label | 20 | …The first festival: Tuesday, March 20… |
 | L00022 | origins.ts › STATS[Springs from the first festival to the last, in 1941].label | 1941 | …ings from the first festival to the last, in 1941… |
 | L00026 | origins.ts › STATS[Interurban fares into Saratoga on festival day, 1908, a record].label | 1908, | …erurban fares into Saratoga on festival day, 1908, a record… |
+| L00029 | origins.ts › STATS[Visitors in 1921, by a newspaper headline that counted the whole valley].label | 1921, | …Visitors in 1921, by a newspaper headline that counted the who… |
 | L00030 | origins.ts › DAY_1902.intro | 1904 | … until the electric cars reached Saratoga in 1904. There the village's own teams and wagons we… |
 | L00031 | origins.ts › DAY_1902.steps[0].time | 9 | …9 a.m.… |
 | L00034 | origins.ts › DAY_1902.steps[1].time | 10 | …10:40… |
@@ -8303,8 +8304,7 @@ Verbatim. These may not be reworded.
 | L01489 | archive.ts › FILMS[crowd].credit | 1920 | …l Films, clip 90003_12801_11, catalogued as “1920s Blossom Festival in Saratoga and the Town o… |
 | L01489 | archive.ts › FILMS[crowd].credit | 1921, | … the Valley of Heart's Delight,” released in 1921, so that footage is from 1921 or earlier.… |
 | L01489 | archive.ts › FILMS[crowd].credit | 1921 | …,” released in 1921, so that footage is from 1921 or earlier.… |
-| L01497 | wanted.ts › WANTED.title | thirty-nine | …Help us find the other thirty-nine… |
-| L01498 | wanted.ts › WANTED.lede | forty-two | … festival printed a program every spring for forty-two years. We hold three. Somewhere in attics, a… |
+| L01498 | wanted.ts › WANTED.lede | forty-two | …The festival ran for forty-two springs. We hold the programs of three. Some… |
 | L01510 | today.ts › TODAY.lede | hundred | …e of Saratoga, beside the library, some nine hundred fruit trees still bloom every spring, and th… |
 | L01511 | today.ts › TODAY.story[0] | 1972 | …der houses. Saratoga kept one piece. Between 1972 and 1977 the city bought the land at Saratog… |
 | L01511 | today.ts › TODAY.story[0] | 1977 | …s. Saratoga kept one piece. Between 1972 and 1977 the city bought the land at Saratoga and Fru… |
@@ -14358,9 +14358,9 @@ Headings, intros, labels and notes that live in the code, not the content module
 | src/components/StoryPlayer.tsx:289 | Next scene |
 | src/components/Timeline.tsx:33 | Every festival,  |
 | src/components/Timeline.tsx:41 | One entry for every spring. Where the record is rich, we tell the |
-| src/components/Timeline.tsx:43 | records wanted |
 | src/components/Timeline.tsx:326 | Read the {pr.year} program → |
 | src/components/Timeline.tsx:331 | Watch the film → |
+| src/components/Timeline.tsx:345 | No record |
 | src/components/Today.tsx:70 | The Heritage Orchard through the year. Photographs by Somesh Kumar. |
 | src/components/Today.tsx:81 | Visit the Heritage Orchard · City of Saratoga |
 | src/components/Today.tsx:92 | Visit, read, take part |
