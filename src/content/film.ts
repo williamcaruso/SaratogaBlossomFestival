@@ -81,7 +81,7 @@ export const FILM: Shot[] = [
     { who: "williams", text: "The day was sunny and warm. No cold wind chilled. No dust disturbed.", cite: "The Pacific, March 21, 1901" },
     { who: "williams", text: "Everybody said the dinner was good, but your busy scribe did not get time to taste it.", cite: "The Pacific, March 21, 1901" },
   ] },
-  { id: "cars", scene: { when: "1904", title: "The electric cars" }, year: 1904, festival: true, cast: [], cam: { kind: "person", on: "trolley", a: [17, 12, 4.5], b: [11, 13, 3.2], look: [0, 0, 1.6] }, still: F(1904), lines: [
+  { id: "cars", scene: { when: "1904", title: "The electric cars" }, year: 1904, festival: true, cast: [], cam: { kind: "person", on: "trolley", a: [19, -9.5, 3.8], b: [12.5, -11, 2.9], look: [0, 0, 1.6] }, still: F(1904), lines: [
     { who: "narrator", text: "In 1904 the electric cars reached Saratoga, and people came by the thousand.", say: "In nineteen oh four the electric cars reached Saratoga, and people came by the thousand." },
   ] },
   { id: "lunch", year: 1904, festival: true, cast: [{ id: "williams", look: "williams", out: 7, off: -3 }], cam: { kind: "person", on: "williams", a: [3.4, -1.5, 1.7], b: [4.6, -0.6, 1.8], look: [0, 0.45, 1.45] }, still: F(1904), lines: [

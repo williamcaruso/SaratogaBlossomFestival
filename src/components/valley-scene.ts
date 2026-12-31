@@ -131,7 +131,7 @@ const TREE_V = /* glsl */ `
 const HOUSE_V = /* glsl */ `
   ${COMMON}
   in vec3 aAt; in vec4 aS; in vec2 aY; in float roof;
-  out vec3 vC; out float vD; out float vL;
+  out vec3 vC; out float vD; out float vL; out vec3 vW; out float vR;
   void main() {
     float old = uHide.z > 0.0 ? 0.72 : aY.y > 2004.5 ? 1.0 : 1.35;
     float up = smoothstep(0.0, 1.4, uYear - aY.x) * (aY.y > 2004.5 ? 1.0 : 1.0 - smoothstep(0.0, 1.0, uYear - aY.y));
@@ -140,6 +140,8 @@ const HOUSE_V = /* glsl */ `
     vec3 p = position; float ridge = p.y > 1.0 ? 1.0 : 0.0;
     p.y = min(p.y, 1.0) * aS.z * mix(0.72, 1.0, big) + ridge * mix(0.028, 0.0, big);
     p.x *= aS.x * old; p.z *= aS.y * old; p.y *= up * old * 1.15;
+    // Metres along the wall, up it, and which house, for the boards and windows
+    vW = vec3((abs(normal.x) > 0.5 ? p.z : p.x) / 0.01, p.y / 0.01, r); vR = roof;
     float c = cos(aS.w), s = sin(aS.w); mat2 R = mat2(c, -s, s, c);
     p.xz = R * p.xz; vec3 n = normal; n.xz = R * n.xz;
     vec4 m = modelViewMatrix * vec4(aAt + p, 1.0);
@@ -155,6 +157,35 @@ const FLAT_F = /* glsl */ `
   ${COMMON}
   in vec3 vC; in float vD; in float vL; out vec4 o;
   void main() { o = vec4(haze(vC * vL, vD), 1.0); }
+`;
+
+const HOUSE_F = /* glsl */ `
+  precision highp float;
+  ${COMMON}
+  in vec3 vC; in float vD; in float vL; in vec3 vW; in float vR; out vec4 o;
+  float box(vec2 p, vec2 h, float e) { vec2 d = abs(p) - h; return 1.0 - smoothstep(-e, e, max(d.x, d.y)); }
+  void main() {
+    vec3 c = vC; float e = max(fwidth(vW.x), fwidth(vW.y)), near = 1.0 - smoothstep(0.12, 0.4, e);
+    if (near > 0.0) {
+      vec3 k = c;
+      if (vR > 0.5) { float row = vW.y / 0.22, s = fract(row); k *= 0.9 + 0.14 * s; k *= 0.94 + 0.1 * hash(vec2(floor(vW.x / 0.3 + 0.5 * mod(floor(row), 2.0)), floor(row))); }
+      else {
+        k *= 1.0 - 0.13 * smoothstep(0.75, 1.0, fract(vW.y / 0.2));
+        // Tall sashes with white frames, and a door in some of the walls
+        float col = floor(vW.x / 2.3 + 0.5), lev = floor(vW.y / 2.7); vec2 q = vec2(vW.x - col * 2.3, vW.y - lev * 2.7 - 1.5);
+        bool door = lev < 0.5 && hash(vec2(col, vW.z * 91.0)) > 0.78;
+        if (door) q.y += 0.42;
+        vec2 h = door ? vec2(0.45, 1.05) : vec2(0.4, 0.68);
+        if (lev < 2.0) {
+          k = mix(k, vec3(0.97, 0.95, 0.9), box(q, h + 0.13, e));
+          vec3 pane = door ? mix(vec3(0.34, 0.27, 0.2), vec3(0.27, 0.36, 0.3), step(0.5, vW.z)) : mix(vec3(0.27, 0.34, 0.38), vec3(0.45, 0.53, 0.56), smoothstep(-0.5, 0.6, q.y + q.x));
+          k = mix(k, pane, box(q, h, e)); if (!door) k = mix(k, vec3(0.95, 0.93, 0.88), max(box(q, vec2(0.4, 0.035), e), box(q, vec2(0.025, 0.68), e)));
+        }
+      }
+      c = mix(c, k, near);
+    }
+    o = vec4(haze(c * vL, vD), 1.0);
+  }
 `;
 
 export type Scene = {
@@ -316,7 +347,7 @@ export async function makeScene(
     g.setAttribute("aAt", new THREE.InstancedBufferAttribute(at, 3));
     g.setAttribute("aS", new THREE.InstancedBufferAttribute(s, 4));
     g.setAttribute("aY", new THREE.InstancedBufferAttribute(y, 2));
-    add(g, n, mat(HOUSE_V, FLAT_F));
+    add(g, n, mat(HOUSE_V, HOUSE_F));
   }
 
   // The camera
@@ -521,7 +552,7 @@ export async function makeScene(
       if (s.festival) {
         festive();
         if (!on) { scene.add(fest!.group); on = true; }
-        fest!.show(s.year, { cast: s.cast, planting: s.planting, rain: s.rain });
+        fest!.show(s.year, { cast: s.cast ?? [], planting: s.planting, rain: s.rain });
         fest!.update(performance.now() / 1000, 9);
         const at = placeOf(fest!.site()), c = spot([at.lon, at.lat, 0]);
         shared.uHide.value.set(c.x, c.z, RADIUS * M);

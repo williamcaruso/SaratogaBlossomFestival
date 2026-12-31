@@ -402,30 +402,60 @@ export function makeActor(part: Part, paints: Paints): Actor {
 }
 
 /** The neighbors standing near: lighter copies made the same way. `tint` 1 is the clothes, 2 the hat, 3 the skin. */
-export function makeNeighbor(female: boolean) {
-  const L = LOOKS[female ? "mrsbell" : "kerr"], p: number[] = [], n: number[] = [], c: number[] = [], t: number[] = [];
-  const add = (g: THREE.BufferGeometry, color: RGB, tint = 0) => { const f = g.index ? g.toNonIndexed() : g; p.push(...f.attributes.position.array); n.push(...f.attributes.normal.array); for (let i = 0; i < f.attributes.position.count; i++) { c.push(...color); t.push(tint); } f.dispose(); g.dispose(); };
+export function makeNeighbor(female: boolean, soldier = false, sits = false) {
+  const L = LOOKS[female ? "mrsbell" : "kerr"], p: number[] = [], n: number[] = [], c: number[] = [], t: number[] = [], r: number[] = [];
+  /** What moves with what: see RIG in festival-shapes. */
+  let joint = [0, 0, 0, 0];
+  const add = (g: THREE.BufferGeometry, color: RGB, tint = 0) => { const f = g.index ? g.toNonIndexed() : g; p.push(...f.attributes.position.array); n.push(...f.attributes.normal.array); for (let i = 0; i < f.attributes.position.count; i++) { c.push(...color); t.push(tint); r.push(...joint); } f.dispose(); g.dispose(); };
   const low = (points: number[][], sx: number, sz: number, y = 0, rows = 7) => { const g = new THREE.LatheGeometry(new THREE.SplineCurve(points.map(([r, h]) => new THREE.Vector2(r, h))).getPoints(rows), 18).scale(sx, 1, sz).translate(0, y, 0); return g; };
-  const arm = (s: number) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 1.235, 0.1], [0, 1.225, 0.2], [-0.015, 1.02, 0.26], [0.045, 0.79, 0.262]].map(([x, y, z]) => new THREE.Vector3(x, y, z * s))), 8, female ? 0.052 : 0.062, 9);
+  const arm = (s: number) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3((sits ? [[0, 1.235, 0.1], [0, 1.225, 0.2], [0.03, 1.0, 0.25], [0.34, 0.97, 0.1]] : [[0, 1.235, 0.1], [0, 1.225, 0.2], [-0.015, 1.02, 0.26], [0.045, 0.79, 0.262]]).map(([x, y, z]) => new THREE.Vector3(x, y, z * s))), 8, female ? 0.052 : 0.062, 9);
   const egg = (x: number, y: number, z: number, a: number, b: number, d: number) => new THREE.SphereGeometry(1, 12, 9).scale(a, b, d).translate(x, y, z), hip = 0.86, shoe: RGB = [0.2, 0.15, 0.13];
-  if (female) { add(low([[0.385, 0.015], [0.33, 0.25], [0.23, 0.62], [0.138, 0.95]], 1, 1), WHITE, 1); add(low([[0.142, 0], [0.16, 0.2], [0.168, 0.32], [0.14, 0.42], [0.075, 0.5], [0.06, 0.58]], 0.9, 1.15, hip), WHITE, 1); add(low([[0.146, 0], [0.143, 0.05]], 0.92, 1.12, hip, 2), [0.35, 0.28, 0.3]); }
-  else {
-    for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(0.105, 0.08, 0.85, 12).translate(0, 0.5, s * 0.095), [0.27, 0.25, 0.27]); add(egg(0.05, 0.045, s * 0.11, 0.13, 0.05, 0.058), shoe); }
-    add(low([[0.262, -0.3], [0.205, 0], [0.206, 0.3], [0.18, 0.42], [0.1, 0.5], [0.072, 0.54]], 0.86, 1.18, hip), WHITE, 1); add(egg(0.105, hip + 0.42, 0, 0.055, 0.115, 0.05), [0.97, 0.95, 0.9]); add(egg(0.157, hip + 0.42, 0, 0.012, 0.08, 0.017), [0.5, 0.25, 0.25]); add(low([[0.074, 0.5], [0.068, 0.575]], 1, 1, hip, 2), [0.97, 0.95, 0.9]);
+  const CLOTH: RGB = [0.5, 0.44, 0.3], trousers: RGB = soldier ? [0.47, 0.41, 0.28] : [0.27, 0.25, 0.27];
+  if (female) {
+    if (!sits) joint = [9, 0, 0, 0];
+    // A flounce and two rows of braid at the hem, soft pleats, full upper sleeves and a high collar
+    add(new THREE.CylinderGeometry(0.352, 0.392, 0.1, 22, 1, true).translate(0, 0.07, 0), [0.84, 0.84, 0.84], 1); for (const y of [0.17, 0.215]) add(new THREE.CylinderGeometry(0.386 - y * 0.24, 0.39 - y * 0.24, 0.014, 22, 1, true).translate(0, y, 0), [0.66, 0.64, 0.66], 1);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; add(new THREE.BoxGeometry(0.008, 0.66, 0.014).rotateZ(0.27).translate(0.262, 0.56, 0).rotateY(a), [0.88, 0.88, 0.88], 1); }
+    joint = [0, 0, 0, 0];
+    for (let i = 0; i < 5; i++) add(egg(0.158 - Math.abs(i - 2) * 0.004, hip + 0.12 + i * 0.075, 0, 0.012, 0.012, 0.012), [0.95, 0.92, 0.84]);
+    add(new THREE.CylinderGeometry(0.063, 0.068, 0.075, 14).translate(0, hip + 0.545, 0), [0.97, 0.95, 0.9]); add(egg(0.07, hip + 0.515, 0, 0.012, 0.018, 0.018), [0.8, 0.62, 0.3]);
+    for (const s of [-1, 1]) { joint = [8, 0, 1.24, s > 0 ? 0.5 : 0]; add(egg(-0.002, 1.2, s * 0.205, 0.088, 0.115, 0.076), WHITE, 1); add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 12).translate(0.04, 0.81, s * 0.262), [0.95, 0.93, 0.88]); }
+    joint = [0, 0, 0, 0];
+  } else if (soldier) {
+    for (const s of [-1, 1]) { joint = sits ? [0, 0, 0, 0] : [7, 0, 0.88, s > 0 ? 0 : 0.5]; add(new THREE.CylinderGeometry(0.103, 0.09, 0.34, 14, 1, true).translate(0, 0.25, s * 0.095), [0.42, 0.37, 0.25]); for (let i = 0; i < 5; i++) add(new THREE.TorusGeometry(0.093 + i * 0.0024, 0.0045, 4, 14).rotateX(Math.PI / 2 + 0.12).translate(0, 0.13 + i * 0.062, s * 0.095), [0.33, 0.28, 0.19]); }
+    joint = [0, 0, 0, 0]; add(low([[0.212, 0], [0.21, 0.05]], 0.9, 1.2, hip + 0.02, 2), [0.35, 0.23, 0.14]);
+    for (let i = 0; i < 5; i++) add(egg(0.183 - i * 0.008, hip + 0.1 + i * 0.085, 0, 0.01, 0.012, 0.012), [0.72, 0.58, 0.32]); for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.02, 0.09, 0.09).translate(0.165, hip + 0.3, s * 0.1), [0.45, 0.39, 0.26]);
+  } else {
+    // Lapels, a waistcoat with its buttons, and a watch chain
+    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.014, 0.25, 0.05).rotateX(s * 0.32).translate(0.152, hip + 0.37, s * 0.072), [0.78, 0.78, 0.78], 1);
+    add(egg(0.12, hip + 0.2, 0, 0.066, 0.15, 0.062), [0.42, 0.38, 0.36]); for (let i = 0; i < 4; i++) add(egg(0.187 - Math.abs(i - 1.5) * 0.004, hip + 0.1 + i * 0.055, 0, 0.007, 0.009, 0.009), [0.14, 0.12, 0.12]);
+    add(new THREE.TorusGeometry(0.05, 0.005, 5, 12, Math.PI).rotateZ(Math.PI).rotateY(Math.PI / 2).translate(0.187, hip + 0.17, 0.045), [0.85, 0.68, 0.32]);
   }
-  for (const s of [-1, 1]) { add(arm(s), WHITE, 1); add(egg(0.055, 0.74, s * 0.262, 0.032, 0.056, 0.036), WHITE, 3); }
+  if (female) { joint = sits ? [0, 0, 0, 0] : [9, 0, 0, 0]; add(low([[0.385, 0.015], [0.33, 0.25], [0.23, 0.62], [0.138, 0.95]], 1, 1), WHITE, 1); joint = [0, 0, 0, 0]; add(low([[0.142, 0], [0.16, 0.2], [0.168, 0.32], [0.14, 0.42], [0.075, 0.5], [0.06, 0.58]], 0.9, 1.15, hip), WHITE, 1); add(low([[0.146, 0], [0.143, 0.05]], 0.92, 1.12, hip, 2), [0.35, 0.28, 0.3]); }
+  else {
+    for (const s of [-1, 1]) { joint = sits ? [0, 0, 0, 0] : [7, 0, 0.88, s > 0 ? 0 : 0.5]; add(new THREE.CylinderGeometry(0.105, 0.08, 0.85, 12, 8).translate(0, 0.5, s * 0.095), trousers); add(egg(0.05, 0.045, s * 0.11, 0.13, 0.05, 0.058), shoe); }
+    joint = [0, 0, 0, 0];
+    add(low([[0.262, -0.3], [0.205, 0], [0.206, 0.3], [0.18, 0.42], [0.1, 0.5], [0.072, 0.54]], 0.86, 1.18, hip), WHITE, 1); if (!soldier) { add(egg(0.105, hip + 0.42, 0, 0.055, 0.115, 0.05), [0.97, 0.95, 0.9]); add(egg(0.157, hip + 0.42, 0, 0.012, 0.08, 0.017), [0.5, 0.25, 0.25]); } add(low([[0.074, 0.5], [0.068, 0.575]], 1, 1, hip, 2), soldier ? CLOTH : [0.97, 0.95, 0.9]);
+  }
+  for (const s of [-1, 1]) { joint = [8, 0, 1.24, s > 0 ? 0.5 : 0]; add(arm(s), WHITE, 1); add(sits ? egg(0.36, 0.97, s * 0.085, 0.045, 0.035, 0.036) : egg(0.055, 0.74, s * 0.262, 0.032, 0.056, 0.036), WHITE, 3); }
+  joint = [0, 0, 0, 0];
   add(new THREE.CylinderGeometry(0.055, 0.06, 0.16, 12).translate(0, hip + 0.59, 0), WHITE, 3);
+  joint = [11, 0, 0, 0];
   const at = hip + 0.735, line = (az: number) => { const a = Math.abs(az); return a < 58 ? 30 : a < 80 ? 30 - (a - 58) * 1.7 : a < 105 ? -7 : -26; };
   add(skull(L, 26, 18, (az, el) => { const on = ease(-4, 6, el - line(az)); return { up: on * 0.02 - (1 - on) * 0.016 }; }).translate(0, at, 0), female ? [0.42, 0.29, 0.2] : [0.36, 0.26, 0.2]);
   if (female) add(egg(-0.17, at, 0, 0.06, 0.06, 0.07), [0.42, 0.29, 0.2]);
   const top = (points: number[][], rows: number) => low(points, 1.03, 0.98, 0, rows).rotateZ(0.09).translate(-0.012, at + 0.1, 0);
-  add(top(female ? [[0.176, -0.008], [0.3, -0.018], [0.305, -0.006], [0.188, 0.02], [0.17, 0.08], [0.1, 0.115], [0, 0.118]] : [[0.178, -0.004], [0.255, 0.004], [0.258, 0.014], [0.182, 0.016], [0.177, 0.09], [0.13, 0.142], [0, 0.146]], 18), WHITE, 2);
-  add(top([[0.184, 0.018], [0.183, 0.052]], 2), female ? [0.75, 0.5, 0.56] : [0.2, 0.17, 0.16]);
+  if (soldier) { add(top([[0.18, -0.012], [0.33, 0.004], [0.332, 0.016], [0.182, 0.02], [0.17, 0.09], [0.125, 0.175], [0.05, 0.2], [0, 0.19]], 18), WHITE, 2); }
+  else add(top(female ? [[0.176, -0.008], [0.3, -0.018], [0.305, -0.006], [0.188, 0.02], [0.17, 0.08], [0.1, 0.115], [0, 0.118]] : [[0.178, -0.004], [0.255, 0.004], [0.258, 0.014], [0.182, 0.016], [0.177, 0.09], [0.13, 0.142], [0, 0.146]], 18), WHITE, 2);
+  add(top([[0.186, 0.018], [0.184, 0.052]], 2), female ? [0.75, 0.5, 0.56] : soldier ? [0.4, 0.33, 0.22] : [0.2, 0.17, 0.16]);
+  if (female) for (let i = 0; i < 7; i++) { const a = 0.5 + i * 0.42; add(egg(Math.cos(a) * 0.2 - 0.012, at + 0.155 + 0.02 * (i % 2) + Math.cos(a) * 0.018, Math.sin(a) * 0.19, 0.042, 0.036, 0.042), i % 3 ? [0.96, 0.87, 0.86] : [0.45, 0.55, 0.34]); }
+  // To sit, the lap comes forward and the shins hang down
+  if (sits) for (let i = 0; i < p.length; i += 3) if (p[i + 1] < 0.86) { const u = (0.86 - p[i + 1]) / 0.86, f = Math.min(1, u / 0.5); p[i] = p[i] * (female ? 0.72 : 0.9) + 0.4 * f * (2 - f); p[i + 1] = 0.86 - 0.1 * f - Math.max(0, u - 0.46) * 0.76; p[i + 2] *= female ? 0.66 : 1; }
   const body = new THREE.InstancedBufferGeometry();
-  body.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); body.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); body.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); body.setAttribute("tint", new THREE.Float32BufferAttribute(t, 1));
+  body.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); body.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); body.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); body.setAttribute("tint", new THREE.Float32BufferAttribute(t, 1)); body.setAttribute("rig", new THREE.Float32BufferAttribute(r, 4));
   const h = skull(L, 30, 22).translate(0, at, 0), face = new THREE.InstancedBufferGeometry(), count = h.attributes.position.count;
   face.index = h.index; for (const k of ["position", "normal", "color", "uv"]) face.setAttribute(k, h.attributes[k] as THREE.BufferAttribute);
-  face.setAttribute("tint", new THREE.Float32BufferAttribute(new Float32Array(count).fill(4), 1));
+  face.setAttribute("rig", new THREE.Float32BufferAttribute(new Float32Array(count * 4).map((_, i) => (i % 4 ? 0 : 11)), 4)); face.setAttribute("tint", new THREE.Float32BufferAttribute(new Float32Array(count).fill(4), 1));
   return { body, face };
 }
 /** One friendly face each for the men and the women nearby, on plain skin that is tinted for each person. */
